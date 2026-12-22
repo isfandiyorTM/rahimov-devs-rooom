@@ -95,6 +95,10 @@ fieldset{border:0;margin:0 0 18px;padding:0}legend{padding:0;margin-bottom:8px;f
 #jobs li.just{animation:just .9s ease-out}@keyframes just{0%{background:#35c25f66;transform:scale(1.04)}100%{background:transparent;transform:none}}
 #throw{position:absolute;right:calc(28px + var(--r));bottom:calc(50px + clamp(92px,17vmin,136px) + var(--b));min-width:92px;height:50px;padding:0 20px;border-radius:25px;background:#fff;color:#111;font-weight:700;pointer-events:auto;touch-action:none}#throw:active{filter:brightness(.9)}#throw.on{background:var(--green);color:var(--dark)}
 @media(max-height:520px){#throw{bottom:calc(108px + var(--b));height:44px}}
+#ask{position:fixed;inset:0;z-index:6;display:grid;place-items:center;padding:20px;background:#05080799}
+#ask .card{width:min(400px,100%);display:grid;gap:8px;padding:22px;border-radius:18px;background:#121916;border:1px solid var(--line);box-shadow:0 20px 60px #000a}
+#ask b{font-size:21px}#ask #askN{color:#fff;font-weight:600}#ask code{font:500 15px ui-monospace,Menlo,Consolas,monospace;color:var(--green);word-break:break-all}#ask small{color:var(--soft);font-size:14px}
+#ask .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}#ask .row button{min-height:50px;border-radius:12px;font-weight:600;border:1px solid var(--line)}#ask #askYes{background:var(--green);border-color:var(--green);color:var(--dark)}
 #oops{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:24px;background:var(--bg)}#oops button{min-height:48px;padding:0 20px;border-radius:12px;background:var(--green);color:var(--dark);font-weight:600}
 #load{position:fixed;inset:0;display:grid;place-content:center;gap:12px;text-align:center;padding:24px;background:var(--bg)}
 #load b{font-size:22px}#load span{color:var(--soft)}
@@ -132,6 +136,9 @@ fieldset{border:0;margin:0 0 18px;padding:0}legend{padding:0;margin-bottom:8px;f
 <div class="panel" id="pkeys" hidden><dl id="keys"></dl></div>
 </div></div>
 <div id="fx" aria-hidden="true"></div>
+<div id="ask" hidden role="dialog" aria-modal="true" aria-labelledby="askT"><div class="card">
+<b id="askT"></b><span id="askN"></span><code id="askU"></code><small id="askI"></small>
+<div class="row"><button id="askNo"></button><button id="askYes"></button></div></div></div>
 <div id="oops" hidden><b data-t="oopsTitle">The picture stopped</b><span data-t="oopsText">The device ran out of graphics memory.</span><button id="again" data-t="startAgain">Start again</button></div>
 <div id="load"><b data-t="opening">Opening the classroom</b><div id="bar"><i></i></div><span id="lt" data-t="loadEngine">Loading the 3D engine</span></div>
 <script>
@@ -168,6 +175,7 @@ en:{
  lookPosters:'Look at the posters',postersText:'60 websites made by the students of this class',lookNew:'Look at the new posters',newText:'11 more projects, and the leaderboard at the end',
  dragLook:'Hold the mouse button and drag to look around',
  freeStart:'Walk around. Sit at any desk to see what a student sees.',gameStart:'The light switch is on the wall behind you, left of the door as you face it',
+ openPoster:n=>`Open project ${n}`,openNamed:s=>`Open “${s}”`,project:n=>`Project ${n}`,noLink:n=>`Project ${n} has no link yet`,openRD:'Open rahimovdevs.tech',askOpen:'Open this website?',askYes:'Open',askNo:'Cancel',askNote:'It opens in a new tab. The game waits for you here.',
  guideLight:'Light switch',guideNext:'Well done! Now do the other jobs in the list at the top left',
  boardTitle:'Your first web page',boardSub:'Type this in index.html, then open it in the browser',scrSite:'Websites built by our students',scrSiteBtn:'See projects',scrLesson:'HTML: tags and structure',scrMySite:'My first site',
  items:{'water bottle':'water bottle',notebook:'notebook','pencil case':'pencil case'}
@@ -201,6 +209,7 @@ uz:{
  lookPosters:'Plakatlarni ko‘rish',postersText:'Shu sinf o‘quvchilari yaratgan 60 ta veb-sayt',lookNew:'Yangi plakatlarni ko‘rish',newText:'Yana 11 ta loyiha va oxirida reyting jadvali',
  dragLook:'Atrofga qarash uchun sichqoncha tugmasini bosib turib suring',
  freeStart:'Aylanib chiqing. O‘quvchi nimani ko‘rishini bilish uchun istalgan partaga o‘tiring.',gameStart:'Chiroq o‘chirgichi orqangizdagi devorda, eshikka qaraganingizda uning chap tomonida',
+ openPoster:n=>`${n}-loyihani ochish`,openNamed:s=>`“${s}” saytini ochish`,project:n=>`${n}-loyiha`,noLink:n=>`${n}-loyihaning havolasi hali qo‘shilmagan`,openRD:'rahimovdevs.tech saytini ochish',askOpen:'Bu veb-saytni ochaymi?',askYes:'Ochish',askNo:'Bekor qilish',askNote:'Sayt yangi oynada ochiladi. O‘yin sizni shu yerda kutib turadi.',
  guideLight:'Chiroq o‘chirgichi',guideNext:'Barakalla! Endi yuqori chapdagi ro‘yxatdagi boshqa vazifalarni bajaring',
  boardTitle:'Birinchi veb-sahifangiz',boardSub:'Buni index.html fayliga yozing va brauzerda oching',scrSite:'O‘quvchilarimiz yaratgan saytlar',scrSiteBtn:'Loyihalarni ko‘rish',scrLesson:'HTML: teglar va tuzilma',scrMySite:'Mening birinchi saytim',
  items:{'water bottle':'suv idishi',notebook:'daftar','pencil case':'qalamdon'}
@@ -220,6 +229,7 @@ setLang(lang);
 })();
 </script>
 
+<script src="sites.js"></script>
 <script src="assets.js"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/jsm/"}}</script>
 <script type="module">
@@ -616,7 +626,7 @@ const boxes={pc:new Map(pcs.map(p=>[p,boxOf(p===laptop||p===board?p:p.children[0
  sw:boxOf(shell['Front wall'].getObjectByName('Light switch').children.find(m=>m.material===M.white),.05),table:new THREE.Box3(V(-2.56,.7,5.52),V(-1.78,1.0,6.86)),lost:new THREE.Box3(V(-2.33,1.46,7.02),V(-2.08,1.79,7.12)),posters:boxOf(shell['Poster wall'].getObjectByName('Student posters'),0),news:boxOf(shell['Right wall'].getObjectByName('New posters'),0),cert:boxOf(shell['Right wall'].getObjectByName('Certificate'))};
 boxes.bin=boxOf(room.getObjectByName('Waste bin'),.05);
 const aircon=shell['Poster wall'].getObjectByName('Air conditioner'),ledOn=new THREE.MeshBasicMaterial({color:'#3dff6e',toneMapped:false}),ledOff=new THREE.MeshBasicMaterial({color:'#2a302d'});
-aircon.userData.led=new THREE.Mesh(new THREE.CircleGeometry(.009,16),ledOff);aircon.userData.led.position.set(-1.77+.36,2.79,.2232);aircon.add(aircon.userData.led);aircon.userData.on=false;aircon.updateMatrixWorld(true);boxes.air=boxOf(aircon,.03);
+aircon.userData.led=new THREE.Mesh(new THREE.CircleGeometry(.009,16),ledOff);aircon.userData.led.position.set(-1.77+.36,2.79,.2232);aircon.add(aircon.userData.led);aircon.userData.on=false;boxes.air=new THREE.Box3(V(-2.27,2.62,0),V(-1.27,3.08,.42)); // the unit itself, not its cable channel down the wall
 function setAir(on){aircon.userData.on=on;aircon.userData.led.material=on?ledOn:ledOff}boxes.ring.min.y=1.45;
 
 /* fewer draw calls: everything that never moves is merged by material */
@@ -727,7 +737,8 @@ function targets(){const L=[];
   for(const s of sashes)L.push({box:boxes.sash.get(s),label:tr(s.userData.shut?'winOpen':'winClose'),use(){s.userData.shut=!s.userData.shut;swing(s,'x',s.userData.shut?0:-s.userData.open);snd.click();if(need.win){count();check('win')}}});
   L.push({box:boxes.door,label:tr('door'),use(){say(tr(G.free?'doorFree':'doorGame'))}});
   L.push({box:boxes.cert,label:tr('lookCert'),use(){say(tr('certText'))}});
-  L.push({box:boxes.posters,label:tr('lookPosters'),far:3,use(){say(tr('postersText'))}},{box:boxes.news,label:tr('lookNew'),use(){say(tr('newText'))}});
+  const ph=posterAt();if(ph){const s=site(ph.no);L.push({box:ph.box,far:3.2,label:s?.name?tr('openNamed',s.name):tr('openPoster',ph.no),use(){if(s)ask(s.url,s.name||tr('project',ph.no));else say(tr('noLink',ph.no),4)}})}
+  L.push({box:boxes.sign,far:3.2,label:tr('openRD'),use(){ask('https://rahimovdevs.tech','Rahimov Devs')}});
   return L}
 const chairBox=c=>{const b=boxOf(c,.0);b.min.y=.36;return b};boxes.chair=new Map(chairs.map(c=>[c,chairBox(c)]));
 const ray=new THREE.Raycaster(),hitP=V(0,0,0),tmp=V(0,0,0),REACH=2.35;let aim=null;
@@ -737,6 +748,19 @@ function look(nx=0,ny=0){ray.setFromCamera(new THREE.Vector2(nx,ny),cam);const o
     if(d<=lim&&d<bd){bd=d;best=t}}
   return best}
 function use(t=aim){if(G.mode!=='play')return;if(!t){throwBall();return}t.use();aim=null;if(touch)try{navigator.vibrate?.(12)}catch{}}
+/* ---------- Student posters open their websites, after asking ---------- */
+const posterMeshes=[shell['Poster wall'].getObjectByName('Student posters'),shell['Right wall'].getObjectByName('New posters')].filter(Boolean),posterList=[];
+for(const m of posterMeshes){m.updateMatrixWorld(true);const p=m.geometry.attributes.position,list=[];
+  for(let q=0;q<p.count/4;q++){const b=new THREE.Box3();for(let k=0;k<4;k++)b.expandByPoint(V(p.getX(q*4+k),p.getY(q*4+k),p.getZ(q*4+k)).applyMatrix4(m.matrixWorld));list.push({mesh:m,quad:q,c:b.getCenter(V(0,0,0)),box:b.expandByScalar(.012)})}
+  const side=m.name==='New posters'?'z':'x';list.sort((a,b)=>Math.abs(a.c.y-b.c.y)>.08?b.c.y-a.c.y:a.c[side]-b.c[side]);list.forEach(e=>{e.no=posterList.length+1;posterList.push(e)})}
+boxes.sign=boxOf(shell['Poster wall'].getObjectByName('Rahimov'),.01).union(boxOf(shell['Poster wall'].getObjectByName('Devs'),.01));
+const posterAt=()=>{const h=ray.intersectObjects(posterMeshes,false)[0];if(!h||h.distance>3.2)return null;const q=Math.floor(h.faceIndex/2);return posterList.find(e=>e.mesh===h.object&&e.quad===q)||null};
+function site(n){const s=window.SITES?.[n],url=typeof s==='string'?s:s?.url;return /^https?:\/\/[^\s]+$/i.test(url||'')?{url,name:typeof s==='object'&&s.name||''}:null}
+function ask(url,name){G.mode='ask';G.askUrl=url;document.exitPointerLock?.();keys.clear();sid=null;thumb=null;drag=null;stick(0,0);arc.visible=false;
+  $('askT').textContent=tr('askOpen');$('askN').textContent=name||'';$('askN').hidden=!name;$('askU').textContent=url.replace(/^https?:\/\//i,'').replace(/\/$/,'');$('askI').textContent=tr('askNote');
+  $('askNo').textContent=tr('askNo');$('askYes').textContent=tr('askYes');$('ask').hidden=false;$('askYes').focus({preventScroll:true})}
+function closeAsk(go){if(G.mode!=='ask')return;$('ask').hidden=true;if(go){try{window.open(G.askUrl,'_blank','noopener')}catch{}menu('pause')}else resume()}
+
 /* ---------- Throwing paper balls at the bin ---------- */
 const flying=[],binC=boxes.bin.getCenter(V(0,0,0)),binR=(boxes.bin.max.x-boxes.bin.min.x)/2-.05,binTop=boxes.bin.max.y-.05,BALL=.04;
 const topOf=b=>b[0]===-1.79?1.02:b[0]===-.52?1.95:.76; // teacher's standing desk, the smart board, the rest are desk height
@@ -854,11 +878,12 @@ const up=e=>{if(thumb?.id===e.pointerId){const tap=!thumb.on;thumb=null;stick(0,
   if(!drag||drag.id!==e.pointerId)return;const tap=drag.m<9;drag=null;if(tap&&!touch&&e.type==='pointerup')lock();if(tap&&e.type==='pointerup')tapUse(e)};
 el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);el.addEventListener('contextmenu',e=>e.preventDefault());
 for(const k of['gesturestart','dblclick'])document.addEventListener(k,e=>e.preventDefault());document.addEventListener('touchmove',e=>{if(!e.target.closest?.('#menu'))e.preventDefault()},{passive:false});
-addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(G.mode!=='play'){return}
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(G.mode==='ask'){if(e.code==='Escape'){e.preventDefault();closeAsk(false)}return}if(G.mode!=='play'){return}
   if(/^(Key[WASDC]|Arrow|Shift)/.test(e.code)){keys.add(e.code);e.preventDefault()}else if(e.code==='KeyE'||e.code==='Enter'||e.code==='Space'){e.preventDefault();if(!e.repeat)use()}else if(e.code==='KeyQ'){if(!e.repeat)throwBall()}else if(e.code==='KeyH'&&!G.free&&!LV[G.lv].noHints)hint(!G.hint);else if(e.code==='Escape'||e.code==='KeyP')menu('pause')});
 addEventListener('keyup',e=>keys.delete(e.code));addEventListener('blur',()=>{keys.clear();if(!touch&&G.mode==='play'&&!G.free)menu('pause')});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&G.mode==='play')menu('pause')});
 $('pause').onclick=()=>menu('pause');$('hint').onclick=()=>hint(!G.hint);
+$('askNo').onclick=()=>closeAsk(false);$('askYes').onclick=()=>closeAsk(true);$('ask').addEventListener('pointerdown',e=>{if(e.target===$('ask'))closeAsk(false)});
 $('do').addEventListener('pointerdown',e=>{e.preventDefault();use()});$('throw').addEventListener('pointerdown',e=>{e.preventDefault();throwBall()});
 for(const[b,p]of[['bset','pset'],['bkeys','pkeys']])$(b).onclick=()=>{const open=$(p).hidden;for(const[b2,p2]of[['bset','pset'],['bkeys','pkeys']]){$(p2).hidden=true;$(b2).setAttribute('aria-expanded',false)}$(p).hidden=!open;$(b).setAttribute('aria-expanded',open)};$('jt').onclick=()=>$('jt').setAttribute('aria-expanded',$('jt').getAttribute('aria-expanded')!=='true');
 
@@ -893,7 +918,7 @@ function tick(n){const raw=(n-last)/1000,dt=Math.min(.12,Math.max(.001,raw));las
   if(G.mode==='play'){aim=look();const can=rubbish()>0&&!me.sit,lab=aim?.label||(can?tr('throwOne'):'');$('dot').className=aim?'on':'';if($('act').dataset.l!==lab){$('act').dataset.l=lab;$('act').innerHTML='<kbd>E</kbd>';$('act').append(lab);$('do').textContent=lab}$('act').hidden=!lab;$('do').hidden=!touch||!aim;$('throw').hidden=!touch||!can;$('throw').classList.toggle('on',showArc(can));mark.visible=!!aim&&aim.box!==boxes.posters&&aim.box!==boxes.news;if(aim)mark.box.copy(aim.box)}
   guide();if(G.mode!=='play')arc.visible=false;if(G.mode!=='end'||frames%2===0)renderer.render(scene,cam);hints();requestAnimationFrame(tick)}
 size();setup(false);cam.position.set(me.x,eye(),me.z);
-window.__game={sound:()=>({ctx:ac?.state,hall:hall?+hall.out.gain.value.toFixed(3):null,hum:hum?+hum.gain.value.toFixed(3):null,tickT:+tickT.toFixed(2)}),throwBall,fly,flying,showArc,G,me,cam,look,use,begin,menu,targets,push,free,items:()=>items,held:()=>held,boxes,chairs,greens,pcs,need,renderer,sitDown,keys,finish,move,block,THREE,scene};
+window.__game={posterList,posterAt,site,ask,closeAsk,sound:()=>({ctx:ac?.state,hall:hall?+hall.out.gain.value.toFixed(3):null,hum:hum?+hum.gain.value.toFixed(3):null,tickT:+tickT.toFixed(2)}),throwBall,fly,flying,showArc,G,me,cam,look,use,begin,menu,targets,push,free,items:()=>items,held:()=>held,boxes,chairs,greens,pcs,need,renderer,sitDown,keys,finish,move,block,THREE,scene};
 S.lights=true;relight();
 await step(100,'Ready');requestAnimationFrame(tick);$('load').remove();menu('menu');
 </script>

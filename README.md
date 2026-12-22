@@ -1,1 +1,33 @@
-# rahimov-devs-rooom
+# Before the bell / Qo‘ng‘iroqdan oldin
+
+A first-person 3D game set in the Rahimov Devs computer room. The lesson starts
+soon: turn on the lights and computers, push in the chairs, throw the paper
+balls into the bin and return lost things before the bell rings. Or just walk
+around and sit at any desk. It works with keyboard and mouse or touch, in Uzbek
+and English.
+
+## Run it
+
+Upload the whole folder to any static host (GitHub Pages, Vercel, Netlify) and
+open `index.html` through its web address. There is nothing to build or install.
+Double-clicking `index.html` on a computer does not work: browsers block the
+game's JavaScript modules in files opened that way.
+
+## Poster links
+
+Every student poster in the room can open that student's website. The player
+is always asked first ("Bu veb-saytni ochaymi?") and the site opens in a new tab.
+The big Rahimov Devs sign opens https://rahimovdevs.tech.
+
+To add a link:
+
+1. Open [docs/poster-numbers.jpg](docs/poster-numbers.jpg) and find the poster's
+   number (1 to 60 on the poster wall, 61 to 71 on the right wall).
+2. Add a line to [sites.js](sites.js), for example
+   `5: {url: 'https://example.com', name: 'Coffee Uzbelas'},`
+3. Push the change. Posters without a link tell the player it is not added yet.
+
+## Credits
+
+3D engine: [three.js](https://threejs.org) (MIT licence, see
+`vendor/three-LICENSE.txt`).
