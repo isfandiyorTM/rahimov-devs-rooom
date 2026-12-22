@@ -158,7 +158,7 @@ en:{
  allDone:'All done',jobDone:j=>`${j}: done`,
  standTouch:'Move the stick to stand up',standKeys:'Press a walking key to stand up',
  pickBall:'Pick up the paper ball',pickUp:n=>`Pick up the ${n}`,toBinKeys:'Throw it at the blue bin by the door with Q, or carry it there',toBinTouch:'Throw it at the blue bin by the door, or carry it there',
- throwOne:'Throw the paper ball',throwBtn:'Throw',hit:'In!',longShot:'Long shot! +5 s',streak:n=>`${n} in a row!`,miss:'Missed! Pick it up and try again',toTable:'Put it on the side table, under “Qoldirilgan buyumlar”',
+ throwOne:'Throw the paper ball',throwBtn:'Throw',hit:'In!',longShot:'Long shot! +5 s',bankShot:'Bank shot! +3 s',teacherShot:'Secret shot from the teacher’s desk! +10 s',teacherHint:'Try a shot from here!',streak:n=>`${n} in a row!`,miss:'Missed! Pick it up and try again',toTable:'Put it on the side table, under “Qoldirilgan buyumlar”',
  laptopClose:'Close the laptop screen',laptopWake:'Wake the laptop',pcOff:'Turn off the computer',pcOn:'Turn on the computer',
  nextSlide:'Next slide',boardOn:'Start the smart board',lightsOff:'Turn off the lights',lightsOn:'Turn on the lights',
  throwBalls:n=>`Throw away ${n} paper ball${n>1?'s':''}`,leaveHere:l=>`Leave the ${l.join(' and ')} here`,
@@ -191,7 +191,7 @@ uz:{
  allDone:'Hammasi bajarildi',jobDone:j=>`${j}: bajarildi`,
  standTouch:'Turish uchun dastakni suring',standKeys:'Turish uchun yurish tugmasini bosing',
  pickBall:'G‘ijim qog‘ozni olish',pickUp:n=>`${up(n)}ni olish`,toBinKeys:'Uni eshik yonidagi ko‘k savatga Q bilan oting yoki olib borib tashlang',toBinTouch:'Uni eshik yonidagi ko‘k savatga oting yoki olib borib tashlang',
- throwOne:'Qog‘ozni otish',throwBtn:'Otish',hit:'Tushdi!',longShot:'Uzoqdan! +5 s',streak:n=>`Ketma-ket ${n} ta!`,miss:'Tegmadi! Olib, yana urinib ko‘ring',toTable:'Uni “Qoldirilgan buyumlar” yozuvi ostidagi yon stolga qo‘ying',
+ throwOne:'Qog‘ozni otish',throwBtn:'Otish',hit:'Tushdi!',longShot:'Uzoqdan! +5 s',bankShot:'Devordan qaytib tushdi! +3 s',teacherShot:'Sirli zarba: o‘qituvchi joyidan! +10 s',teacherHint:'Shu yerdan otib ko‘ring!',streak:n=>`Ketma-ket ${n} ta!`,miss:'Tegmadi! Olib, yana urinib ko‘ring',toTable:'Uni “Qoldirilgan buyumlar” yozuvi ostidagi yon stolga qo‘ying',
  laptopClose:'Noutbuk ekranini yopish',laptopWake:'Noutbukni uyg‘otish',pcOff:'Kompyuterni o‘chirish',pcOn:'Kompyuterni yoqish',
  nextSlide:'Keyingi slayd',boardOn:'Smart doskani yoqish',lightsOff:'Chiroqlarni o‘chirish',lightsOn:'Chiroqlarni yoqish',
  throwBalls:n=>`${n} ta g‘ijim qog‘ozni tashlash`,leaveHere:l=>`${up(l.join(' va '))}ni shu yerga qo‘yish`,
@@ -728,27 +728,31 @@ function use(t=aim){if(G.mode!=='play')return;if(!t){throwBall();return}t.use();
 /* ---------- Throwing paper balls at the bin ---------- */
 const flying=[],binC=boxes.bin.getCenter(V(0,0,0)),binR=(boxes.bin.max.x-boxes.bin.min.x)/2-.05,binTop=boxes.bin.max.y-.05,BALL=.04;
 const topOf=b=>b[0]===-1.79?1.02:b[0]===-.52?1.95:.76; // teacher's standing desk, the smart board, the rest are desk height
-let streak=0;
+let streak=0;const teacherSpot=()=>me.x>-1.95&&me.x<-.75&&me.z>6.15;
 function throwBall(){if(G.mode!=='play'||me.sit||!rubbish())return false;
   let i=held.length-1;while(held[i].kind!=='rubbish')i--;held.splice(i,1);showHand();
   const d=V(0,0,-1).applyQuaternion(cam.quaternion),o=new THREE.Mesh(ballGeo,ballMat);
   o.position.copy(cam.position).addScaledVector(d,.3);o.position.y-=.06;loose.add(o);
-  flying.push({o,v:d.clone().multiplyScalar(6).add(V(0,1.4,0)),far:Math.hypot(me.x-binC.x,me.z-binC.z)>2.6,t:0,still:0});
+  flying.push({o,v:d.clone().multiplyScalar(6).add(V(0,1.4,0)),far:Math.hypot(me.x-binC.x,me.z-binC.z)>2.6,teach:teacherSpot(),t:0,still:0});
   hiss(1400,.14,.14,.8);if(touch)try{navigator.vibrate?.(8)}catch{}return true}
 function scored(f,k){flying.splice(k,1);f.o.removeFromParent();streak++;G.shots++;G.done.trash++;tone(880,.12,.07);tone(1320,.2,.06,.08);
-  if(f.far&&!G.free){G.left=Math.min(G.total,G.left+5);pop(tr('longShot'),'gold')}else pop(streak>1?tr('streak',streak):tr('hit'),'good');check('trash',true)}
+  let bonus=0;
+  if(f.teach&&!G.teachDone){G.teachDone=true;bonus=10;pop(tr('teacherShot'),'gold');confetti(40);store.set('teacherShot',true)}
+  else if(f.bank){bonus=3;pop(tr('bankShot'),'gold')}else if(f.far){bonus=5;pop(tr('longShot'),'gold')}
+  else pop(streak>1?tr('streak',streak):tr('hit'),'good');
+  if(streak===3&&!bonus)confetti(18);if(bonus&&!G.free)G.left=Math.min(G.total,G.left+bonus);check('trash',true)}
 function fly(dt){for(let k=flying.length-1;k>=0;k--){const f=flying[k],p=f.o.position,v=f.v,n=Math.ceil(dt/.006),h=dt/n;let gone=false;f.t+=dt;
   for(let s=0;s<n;s++){const px=p.x,py=p.y,pz=p.z;v.y-=9.8*h;p.addScaledVector(v,h);
     const bd=Math.hypot(p.x-binC.x,p.z-binC.z);
     if(py>=binTop&&p.y<binTop&&bd<binR){scored(f,k);gone=true;break}
     if(p.y<binTop+BALL&&bd>=binR&&bd<binR+BALL+.02){ // the rim or the side of the bin: bounce away from its middle
-      const nx=(p.x-binC.x)/bd,nz=(p.z-binC.z)/bd,vn=v.x*nx+v.z*nz;if(vn<0){v.x-=1.6*vn*nx;v.z-=1.6*vn*nz}p.x=binC.x+nx*(binR+BALL+.021);p.z=binC.z+nz*(binR+BALL+.021)}
+      const nx=(p.x-binC.x)/bd,nz=(p.z-binC.z)/bd,vn=v.x*nx+v.z*nz;if(vn<0){f.bank=1;v.x-=1.6*vn*nx;v.z-=1.6*vn*nz}p.x=binC.x+nx*(binR+BALL+.021);p.z=binC.z+nz*(binR+BALL+.021)}
     let floor=BALL;
     for(const b of block)if(p.x>b[0]-BALL&&p.x<b[1]+BALL&&p.z>b[2]-BALL&&p.z<b[3]+BALL){const top=topOf(b)+BALL;
-      if(py>=top-.002)floor=Math.max(floor,top);else if(p.y<top){if(px<=b[0]-BALL||px>=b[1]+BALL){v.x*=-.4;p.x=px}else{v.z*=-.4;p.z=pz}}}
-    if(p.y<floor){p.y=floor;if(v.y<-.6&&!f.miss)f.miss=1;v.y=-v.y*.38;v.x*=.72;v.z*=.72;if(Math.abs(v.y)<.25)v.y=0}
+      if(py>=top-.002)floor=Math.max(floor,top);else if(p.y<top){f.bank=1;if(px<=b[0]-BALL||px>=b[1]+BALL){v.x*=-.4;p.x=px}else{v.z*=-.4;p.z=pz}}}
+    if(p.y<floor){p.y=floor;if(floor>BALL)f.bank=1;else if(v.y<-.6&&!f.miss)f.miss=1;v.y=-v.y*.38;v.x*=.72;v.z*=.72;if(Math.abs(v.y)<.25)v.y=0}
     if(p.y<=floor+1e-4){const fr=Math.max(0,1-h*4);v.x*=fr;v.z*=fr}
-    const lx=W/2-BALL;if(Math.abs(p.x)>lx){p.x=Math.sign(p.x)*lx;v.x*=-.5}if(p.z<BALL){p.z=BALL;v.z*=-.5}if(p.z>D-BALL){p.z=D-BALL;v.z*=-.5}if(p.y>H-BALL){p.y=H-BALL;v.y*=-.5}}
+    const lx=W/2-BALL;if(Math.abs(p.x)>lx){p.x=Math.sign(p.x)*lx;v.x*=-.5;f.bank=1}if(p.z<BALL){p.z=BALL;v.z*=-.5;f.bank=1}if(p.z>D-BALL){p.z=D-BALL;v.z*=-.5;f.bank=1}if(p.y>H-BALL){p.y=H-BALL;v.y*=-.5;f.bank=1}}
   if(gone)continue;
   const sp=v.length();f.o.rotation.x+=dt*sp*6;f.o.rotation.z+=dt*sp*3;
   if(f.miss===1){f.miss=2;streak=0;pop(tr('miss'))}
@@ -780,7 +784,7 @@ function hint(v){G.hint=v;$('hint').setAttribute('aria-pressed',v)}
 
 /* ---------- Set up a round ---------- */
 function glowLight(){const lit=pcs.filter(p=>p.userData.on).length/pcs.length;glow.forEach(g=>g.intensity=lit*(S.lights?.15:.5))}
-function setup(isFree){const L=LV[G.lv];G.free=isFree;G.total=G.left=isFree?300:L.time;shown=fmt(G.left);$('left').textContent=shown;$('clock').className='';need.chair=L.chair;need.trash=L.trash;G.now='light';Object.assign(G.done,{pc:0,chair:0,trash:0,lost:0,light:0,board:0});items.forEach(i=>i.o.removeFromParent());loose.clear();items=[];held=[];flying.length=0;streak=0;G.shots=0;showHand();hint(!isFree&&!!L.hints);
+function setup(isFree){const L=LV[G.lv];G.free=isFree;G.total=G.left=isFree?300:L.time;shown=fmt(G.left);$('left').textContent=shown;$('clock').className='';need.chair=L.chair;need.trash=L.trash;G.now='light';Object.assign(G.done,{pc:0,chair:0,trash:0,lost:0,light:0,board:0});items.forEach(i=>i.o.removeFromParent());loose.clear();items=[];held=[];flying.length=0;streak=0;G.shots=0;G.teachDone=false;G.teachTold=false;showHand();hint(!isFree&&!!L.hints);
   for(const c of chairs){const[x,z,r]=c.userData.home;c.userData.messy=false;c.position.set(x,0,z);c.rotation.y=r}
   pcs.forEach(p=>{setPc(p,isFree&&p!==board?Math.random()<.6:false)});setPc(laptop,true);board.userData.mat=boardMat;if(isFree)setPc(board,true);ring.userData.on=false;S.lights=isFree;S.night=false;
   if(!isFree){for(const c of shuffle([...greens]).slice(0,need.chair)){const[x,z,r]=c.userData.home,o=.3+Math.random()*.16;c.userData.messy=true;c.position.set(x+Math.sin(r)*o,0,z+Math.cos(r)*o);c.rotation.y=r+(Math.random()<.5?-1:1)*(.35+Math.random()*.6)}
@@ -868,7 +872,7 @@ function size(){renderer.setSize(innerWidth,innerHeight,false);cam.aspect=innerW
 addEventListener('resize',size);addEventListener('orientationchange',()=>setTimeout(size,250));
 let last=0;
 function tick(n){const raw=(n-last)/1000,dt=Math.min(.12,Math.max(.001,raw));last=n;
-  if(G.mode==='play'){for(let q=dt;q>1e-4&&G.mode==='play';q-=.03)move(Math.min(q,.03));fly(dt);humming(dt);
+  if(G.mode==='play'){for(let q=dt;q>1e-4&&G.mode==='play';q-=.03)move(Math.min(q,.03));fly(dt);humming(dt);if(!G.free&&!G.teachTold&&rubbish()&&teacherSpot()){G.teachTold=true;say(tr('teacherHint'),4)}
     if(!G.free){G.left=Math.max(0,G.left-Math.min(raw,.25));const t=fmt(Math.ceil(G.left));if(t!==shown){shown=t;$('left').textContent=t;$('clock').className=G.left<=60?'late':'';if(G.left<=10&&G.left>0)tone(990,.06,.05)}if(G.left<=0)finish(false)}
     if(sayT>0&&(sayT-=dt)<=0)$('say').hidden=true;
     // drop the picture size a little when the device is slow
