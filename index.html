@@ -25,26 +25,27 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 #menu{position:fixed;inset:0;display:grid;align-items:center;padding:calc(20px + var(--t)) calc(clamp(16px,6vw,90px) + var(--r)) calc(20px + var(--b)) calc(clamp(16px,6vw,90px) + var(--l));touch-action:pan-y;-webkit-overflow-scrolling:touch;background:linear-gradient(90deg,#0b110ff2 0,#0b110fd9 min(480px,62%),#0b110f55 100%);overflow-y:auto}
 #menu>div{width:min(440px,100%);margin-block:auto}
 h1{margin:0 0 10px;font-size:clamp(36px,6vw,52px);line-height:1.04;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
-#menu p{margin:0 0 18px;color:#d5ded9}
+#menu p{margin:0 0 22px;color:#d5ded9;font-size:18px}#menu #mx{margin:-12px 0 22px;font-size:15px;color:#ffd34d;font-weight:600}
 fieldset{border:0;margin:0 0 18px;padding:0}legend{padding:0;margin-bottom:8px;font-weight:600}
 .pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .pick label{cursor:pointer}.pick input{position:absolute;opacity:0}
 .pick span{display:block;padding:9px 10px;border-radius:12px;border:1px solid var(--line);background:#18201c;line-height:1.25;font-weight:600}
 .pick small{display:block;font-size:13px;font-weight:400;color:var(--soft)}
 .pick input:checked+span{background:var(--green);border-color:var(--green);color:var(--dark)}.pick input:checked+span small{color:#0b3a1a}
-.go{display:grid;gap:8px;margin-bottom:18px}
-.go button{min-height:52px;padding:0 18px;border-radius:14px;font-weight:600;border:1px solid var(--line);background:#18201c}
-.go button:first-child{background:var(--green);border-color:var(--green);color:var(--dark);font-size:18px}
+.go{display:grid;gap:8px;margin-bottom:14px}
+.go button{min-height:54px;padding:0 18px;border-radius:14px;font-weight:600;border:1px solid var(--line);background:#18201c}
+.go button:first-child{background:var(--green);border-color:var(--green);color:var(--dark);font-size:19px;min-height:60px}.go button:not(:first-child){background:none}
 .go button:hover{filter:brightness(1.1)}
+.more{display:flex;gap:4px;flex-wrap:wrap}
+.more button{display:flex;align-items:center;gap:8px;min-height:42px;padding:0 12px;border-radius:10px;color:var(--soft);font-size:15px;font-weight:500}
+.more button svg{width:18px;height:18px}.more button:hover,.more button[aria-expanded=true]{color:#fff;background:#ffffff12}
+.panel{margin-top:8px;padding:16px;border-radius:14px;background:#121916e6;border:1px solid var(--line)}.panel fieldset{margin-bottom:12px}.panel .opts{margin:0}
+@media(max-height:520px){h1{font-size:32px}#stars{font-size:30px}#menu p{margin-bottom:14px;font-size:16px}.go button,.go button:first-child{min-height:46px}}
 #keys{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0;font-size:14px;color:#d5ded9}
 #keys dt{font-weight:600;color:#fff}#keys dd{margin:0}
 #stars{font-size:46px;line-height:1;letter-spacing:4px;color:#ffd34d;margin-bottom:10px}#stars i{font-style:normal;color:#3b4842}
 .opts{display:flex;gap:16px;flex-wrap:wrap;margin:14px 0 0;font-size:14px}.opts label{display:flex;gap:8px;align-items:center;min-height:36px;cursor:pointer}.opts input{width:18px;height:18px;accent-color:var(--green)}
 @media(max-width:640px) and (orientation:portrait){#menu{background:linear-gradient(#0b110fcc,#0b110ff2 45%);align-items:end}}
-/* a phone on its side: two columns, so nothing important needs scrolling */
-@media(max-height:520px) and (min-width:560px){#menu{padding-top:calc(12px + var(--t));padding-bottom:calc(12px + var(--b));background:#0b110fe0}#menu>div{width:min(860px,100%);margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px;grid-auto-rows:min-content;align-items:start}
- h1{font-size:32px}#stars{font-size:30px}#stars,h1,#mp,#go{grid-column:1}#who,#keys,.opts{grid-column:2}#stars{grid-row:1}h1{grid-row:2}#mp{grid-row:3}#go{grid-row:4/span 3}#who{grid-row:1/span 3}#keys{grid-row:4}.opts{grid-row:5}
- #menu p{font-size:15px;margin-bottom:12px}fieldset{margin-bottom:12px}.go{margin:0}.go button{min-height:46px}}
 </style>
 <div id="stage" tabindex="0" role="application" aria-label="First-person view of the computer room"></div>
 <div id="labels"></div>
@@ -80,6 +81,14 @@ fieldset{border:0;margin:0 0 18px;padding:0}legend{padding:0;margin-bottom:8px;f
 @media(max-height:520px){#jobs{font-size:13px}#jobs ul{gap:1px;padding-bottom:7px}#clock{padding:4px 14px 5px}#clock b{font-size:21px}#stick{--s:112px;bottom:calc(12px + var(--b))}#do{--d:84px;bottom:calc(14px + var(--b))}.touch #say{left:calc(146px + var(--l));right:calc(250px + var(--r));bottom:calc(14px + var(--b));translate:none;width:auto;max-width:none;font-size:15px}}
 @media(min-width:700px) and (min-height:700px){.touch #jobs{font-size:16px;max-width:300px}.touch #clock b{font-size:32px}#top button{width:52px;height:52px}.touch #say{font-size:18px;bottom:calc(30px + var(--b));max-width:calc(100% - 470px)}}
 #menu>#lang{position:absolute;z-index:2;width:max-content;margin:0;align-items:center;top:calc(12px + var(--t));right:calc(12px + var(--r));display:flex;padding:3px;gap:2px;border-radius:12px;background:#18201c;border:1px solid var(--line)}#lang button{min-width:46px;min-height:38px;padding:0 10px;border-radius:9px;font-size:14px;font-weight:600;color:var(--soft)}#lang button[aria-pressed=true]{background:var(--green);color:var(--dark)}
+#pops{position:absolute;left:50%;top:32%;translate:-50% 0;display:grid;justify-items:center;gap:2px;pointer-events:none}
+.pop{font-size:24px;font-weight:800;color:#fff;white-space:nowrap;text-shadow:0 2px 10px #000c;animation:pop 1.3s ease-out forwards}.pop.good{color:#7dff9d}.pop.gold{color:#ffd34d;font-size:28px}
+@keyframes pop{0%{opacity:0;transform:translateY(12px) scale(.7)}12%{opacity:1;transform:scale(1.08)}22%{transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-36px)}}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}#fx i{position:absolute;left:50%;top:42%;width:9px;height:13px;border-radius:2px;animation:boom 1.3s cubic-bezier(.15,.7,.35,1) forwards}
+@keyframes boom{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+#jobs li.just{animation:just .9s ease-out}@keyframes just{0%{background:#35c25f66;transform:scale(1.04)}100%{background:transparent;transform:none}}
+#throw{position:absolute;right:calc(28px + var(--r));bottom:calc(50px + clamp(92px,17vmin,136px) + var(--b));min-width:92px;height:50px;padding:0 20px;border-radius:25px;background:#fff;color:#111;font-weight:700;pointer-events:auto;touch-action:none}#throw:active{filter:brightness(.9)}#throw.on{background:var(--green);color:var(--dark)}
+@media(max-height:520px){#throw{bottom:calc(108px + var(--b));height:44px}}
 #oops{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:24px;background:var(--bg)}#oops button{min-height:48px;padding:0 20px;border-radius:12px;background:var(--green);color:var(--dark);font-weight:600}
 #load{position:fixed;inset:0;display:grid;place-content:center;gap:12px;text-align:center;padding:24px;background:var(--bg)}
 #load b{font-size:22px}#load span{color:var(--soft)}
@@ -88,26 +97,34 @@ fieldset{border:0;margin:0 0 18px;padding:0}legend{padding:0;margin-bottom:8px;f
 <div id="hud" hidden>
 <div id="jobs"><button id="jt" aria-expanded="false" aria-label="Show all jobs" data-ta="showJobs"><span id="jn"></span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><ul id="jl"></ul></div>
 <div id="clock"><b id="left">5:00</b><span data-t="toBell">to the bell</span></div>
-<div id="dot"></div><div id="act" hidden></div><div id="say" role="status" hidden></div>
+<div id="pops" aria-live="polite"></div><div id="dot"></div><div id="act" hidden></div><div id="say" role="status" hidden></div>
 <div id="top">
 <button id="hint" aria-pressed="false" aria-label="Show hints" title="Hints (H)" data-ta="showHints" data-tt="hintsKey"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.700 1-2.500A6 6 0 0 0 12 3z"/></svg></button>
 <button id="pause" aria-label="Pause" title="Pause (Esc)" data-ta="pause" data-tt="pauseKey"><svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button>
 </div>
-<div id="stick" hidden><i></i></div><button id="do" hidden></button>
+<div id="stick" hidden><i></i></div><button id="throw" hidden data-t="throwBtn">Throw</button><button id="do" hidden></button>
 </div>
 <div id="menu" hidden><div id="lang" role="group" aria-label="Til / Language"><button data-l="uz" lang="uz" aria-label="O‘zbekcha">UZ</button><button data-l="en" lang="en" aria-label="English">EN</button></div><div>
 <div id="stars" hidden></div>
 <h1 id="mt">Before the bell</h1>
-<p id="mp">The lesson starts in five minutes and the room isn't ready. Walk in, look around and get everything done before the bell rings.</p>
+<p id="mp"></p>
+<p id="mx" hidden></p>
+<div class="go" id="go"></div>
+<div class="more">
+<button id="bset" aria-expanded="false" aria-controls="pset"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span data-t="settings">Settings</span></button>
+<button id="bkeys" aria-expanded="false" aria-controls="pkeys"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><span data-t="controls">Controls</span></button>
+</div>
+<div class="panel" id="pset" hidden>
 <fieldset id="who"><legend data-t="seeAs">See the room as</legend><div class="pick">
 <label><input type="radio" name="h" id="h1" value="1.76" checked><span data-tn="teacher">Teacher<small data-t="tall176">1.76 m tall</small></span></label>
 <label><input type="radio" name="h" id="h2" value="1.65"><span data-tn="grade9">Grade 9<small data-t="tall165">1.65 m tall</small></span></label>
 <label><input type="radio" name="h" id="h3" value="1.42"><span data-tn="grade5">Grade 5<small data-t="tall142">1.42 m tall</small></span></label>
 </div></fieldset>
-<div class="go" id="go"></div>
-<dl id="keys"></dl>
 <div class="opts"><label data-tn="sound"><input type="checkbox" id="snd" checked>Sound</label><label data-tn="sway"><input type="checkbox" id="bob" checked>Walking sway</label></div>
+</div>
+<div class="panel" id="pkeys" hidden><dl id="keys"></dl></div>
 </div></div>
+<div id="fx" aria-hidden="true"></div>
 <div id="oops" hidden><b data-t="oopsTitle">The picture stopped</b><span data-t="oopsText">The device ran out of graphics memory.</span><button id="again" data-t="startAgain">Start again</button></div>
 <div id="load"><b data-t="opening">Opening the classroom</b><div id="bar"><i></i></div><span id="lt" data-t="loadEngine">Loading the 3D engine</span></div>
 <script>
@@ -122,18 +139,19 @@ en:{
  oopsTitle:'The picture stopped',oopsText:'The device ran out of graphics memory.',startAgain:'Start again',
  showJobs:'Show all jobs',toBell:'to the bell',showHints:'Show hints',hintsKey:'Hints (H)',pause:'Pause',pauseKey:'Pause (Esc)',
  seeAs:'See the room as',teacher:'Teacher',grade9:'Grade 9',grade5:'Grade 5',tall176:'1.76 m tall',tall165:'1.65 m tall',tall142:'1.42 m tall',sound:'Sound',sway:'Walking sway',
- intro:"The lesson starts in five minutes and the room isn't ready. Walk in, look around and get everything done before the bell rings.",
- bestLeft:t=>`Your best: ${t} left.`,paused:'Paused',classReady:'The class is ready',bellRang:'The bell rang',takeTime:'Take your time.',
- leftBefore:t=>`${t} left before the bell.`,finishedWith:t=>`You finished with ${t} left before the bell.`,bestIs:t=>`Your best is ${t}.`,newBest:'That is your best so far.',
+ goal:'The bell rings in 5 minutes. Get the classroom ready!',settings:'Settings',controls:'Controls',record:t=>`🏆 Best: finished with ${t} left`,
+ shotsStat:n=>`${n} paper ball${n>1?'s':''} thrown into the bin`,paused:'Paused',classReady:'The class is ready',bellRang:'The bell rang',takeTime:'Take your time.',
+ leftBefore:t=>`${t} left before the bell.`,finishedWith:t=>`You finished with ${t} left before the bell.`,newBest:'🏆 New record!',
  notFinished:n=>`${n} job${n>1?'s were':' was'} not finished.`,hintTouch:'The light bulb button shows what is left.',hintKeys:'Hints (H) show what is left.',
  stars:n=>`${n} of 3 stars`,
  startGame:'Start the game',lookAround:'Just look around',carryOn:'Carry on',leave:'Leave',playAgain:'Play again',keepWalking:'Keep walking around',
- keysTouch:[['Left thumb','walk, push to the edge to run'],['Right thumb','drag to look around'],['Green button','use what you look at'],['Tap a thing','use it straight away']],
- keysDesk:[['W A S D','walk, hold Shift to run'],['Mouse','look around'],['E or click','use what you look at'],['C','crouch'],['H','show hints'],['Esc','pause']],
+ keysTouch:[['Left thumb','walk, push to the edge to run'],['Right thumb','drag to look around'],['Green button','use what you look at'],['Throw button','throw a paper ball'],['Tap a thing','use it straight away']],
+ keysDesk:[['W A S D','walk, hold Shift to run'],['Mouse','look around'],['E or click','use what you look at'],['Q or right click','throw a paper ball'],['C','crouch'],['H','show hints'],['Esc','pause']],
  job_light:'Turn on the lights',job_pc:'Switch on computers',job_chair:'Push in chairs',job_trash:'Bin the paper balls',job_lost:'Return lost things',job_board:'Start the smart board',
  allDone:'All done',jobDone:j=>`${j}: done`,
  standTouch:'Move the stick to stand up',standKeys:'Press a walking key to stand up',
- pickBall:'Pick up the paper ball',pickUp:n=>`Pick up the ${n}`,toBin:'Take it to the blue bin by the door',toTable:'Put it on the side table, under “Qoldirilgan buyumlar”',
+ pickBall:'Pick up the paper ball',pickUp:n=>`Pick up the ${n}`,toBinKeys:'Throw it at the blue bin by the door with Q, or carry it there',toBinTouch:'Throw it at the blue bin by the door, or carry it there',
+ throwOne:'Throw the paper ball',throwBtn:'Throw',hit:'In!',longShot:'Long shot! +5 s',streak:n=>`${n} in a row!`,miss:'Missed! Pick it up and try again',toTable:'Put it on the side table, under “Qoldirilgan buyumlar”',
  laptopClose:'Close the laptop screen',laptopWake:'Wake the laptop',pcOff:'Turn off the computer',pcOn:'Turn on the computer',
  nextSlide:'Next slide',boardOn:'Start the smart board',lightsOff:'Turn off the lights',lightsOn:'Turn on the lights',
  throwBalls:n=>`Throw away ${n} paper ball${n>1?'s':''}`,leaveHere:l=>`Leave the ${l.join(' and ')} here`,
@@ -152,18 +170,19 @@ uz:{
  oopsTitle:'Tasvir to‘xtab qoldi',oopsText:'Qurilmada grafik xotira yetmay qoldi.',startAgain:'Qaytadan boshlash',
  showJobs:'Barcha vazifalarni ko‘rsatish',toBell:'qo‘ng‘iroqqacha',showHints:'Maslahatlarni ko‘rsatish',hintsKey:'Maslahatlar (H)',pause:'Pauza',pauseKey:'Pauza (Esc)',
  seeAs:'Xonani kim bo‘lib ko‘rasiz',teacher:'O‘qituvchi',grade9:'9-sinf',grade5:'5-sinf',tall176:'bo‘yi 1,76 m',tall165:'bo‘yi 1,65 m',tall142:'bo‘yi 1,42 m',sound:'Ovoz',sway:'Yurganda chayqalish',
- intro:'Dars besh daqiqadan keyin boshlanadi, xona esa hali tayyor emas. Ichkariga kiring, atrofga qarang va qo‘ng‘iroq chalinguncha hammasini bajaring.',
- bestLeft:t=>`Eng yaxshi natijangiz: ${t} qolgan edi.`,paused:'Pauza',classReady:'Sinf tayyor',bellRang:'Qo‘ng‘iroq chalindi',takeTime:'Shoshilmang.',
- leftBefore:t=>`Qo‘ng‘iroqqacha ${t} qoldi.`,finishedWith:t=>`Qo‘ng‘iroqqacha ${t} qolganda tugatdingiz.`,bestIs:t=>`Eng yaxshi natijangiz: ${t}.`,newBest:'Bu hozircha eng yaxshi natijangiz.',
+ goal:'Qo‘ng‘iroqqa 5 daqiqa qoldi. Sinfni darsga tayyorlang!',settings:'Sozlamalar',controls:'Boshqaruv',record:t=>`🏆 Rekord: ${t} vaqt qolganda tugatilgan`,
+ shotsStat:n=>`Savatga ${n} ta qog‘oz otib tushirildi`,paused:'Pauza',classReady:'Sinf tayyor',bellRang:'Qo‘ng‘iroq chalindi',takeTime:'Shoshilmang.',
+ leftBefore:t=>`Qo‘ng‘iroqqacha ${t} qoldi.`,finishedWith:t=>`Qo‘ng‘iroqqacha ${t} qolganda tugatdingiz.`,newBest:'🏆 Yangi rekord!',
  notFinished:n=>`${n} ta vazifa bajarilmay qoldi.`,hintTouch:'Nima qolganini lampochka tugmasi ko‘rsatadi.',hintKeys:'Nima qolganini maslahatlar (H) ko‘rsatadi.',
  stars:n=>`3 tadan ${n} ta yulduz`,
  startGame:'O‘yinni boshlash',lookAround:'Shunchaki aylanib ko‘rish',carryOn:'Davom etish',leave:'Chiqish',playAgain:'Yana o‘ynash',keepWalking:'Aylanishda davom etish',
- keysTouch:[['Chap bosh barmoq','yurish, chetigacha sursangiz yugurasiz'],['O‘ng bosh barmoq','surib atrofga qarash'],['Yashil tugma','qarab turgan narsangizni ishlatish'],['Narsaga bosing','u darhol ishlatiladi']],
- keysDesk:[['W A S D','yurish, yugurish uchun Shift ni bosib turing'],['Sichqoncha','atrofga qarash'],['E yoki bosish','qarab turgan narsangizni ishlatish'],['C','cho‘kkalash'],['H','maslahatlarni ko‘rsatish'],['Esc','pauza']],
+ keysTouch:[['Chap bosh barmoq','yurish, chetigacha sursangiz yugurasiz'],['O‘ng bosh barmoq','surib atrofga qarash'],['Yashil tugma','qarab turgan narsangizni ishlatish'],['Otish tugmasi','qog‘oz otish'],['Narsaga bosing','u darhol ishlatiladi']],
+ keysDesk:[['W A S D','yurish, yugurish uchun Shift ni bosib turing'],['Sichqoncha','atrofga qarash'],['E yoki bosish','qarab turgan narsangizni ishlatish'],['Q yoki o‘ng tugma','qog‘oz otish'],['C','cho‘kkalash'],['H','maslahatlarni ko‘rsatish'],['Esc','pauza']],
  job_light:'Chiroqlarni yoqing',job_pc:'Kompyuterlarni yoqing',job_chair:'Stullarni joyiga suring',job_trash:'G‘ijim qog‘ozlarni tashlang',job_lost:'Yo‘qolgan narsalarni joyiga qo‘ying',job_board:'Smart doskani yoqing',
  allDone:'Hammasi bajarildi',jobDone:j=>`${j}: bajarildi`,
  standTouch:'Turish uchun dastakni suring',standKeys:'Turish uchun yurish tugmasini bosing',
- pickBall:'G‘ijim qog‘ozni olish',pickUp:n=>`${up(n)}ni olish`,toBin:'Uni eshik yonidagi ko‘k chiqindi savatiga olib boring',toTable:'Uni “Qoldirilgan buyumlar” yozuvi ostidagi yon stolga qo‘ying',
+ pickBall:'G‘ijim qog‘ozni olish',pickUp:n=>`${up(n)}ni olish`,toBinKeys:'Uni eshik yonidagi ko‘k savatga Q bilan oting yoki olib borib tashlang',toBinTouch:'Uni eshik yonidagi ko‘k savatga oting yoki olib borib tashlang',
+ throwOne:'Qog‘ozni otish',throwBtn:'Otish',hit:'Tushdi!',longShot:'Uzoqdan! +5 s',streak:n=>`Ketma-ket ${n} ta!`,miss:'Tegmadi! Olib, yana urinib ko‘ring',toTable:'Uni “Qoldirilgan buyumlar” yozuvi ostidagi yon stolga qo‘ying',
  laptopClose:'Noutbuk ekranini yopish',laptopWake:'Noutbukni uyg‘otish',pcOff:'Kompyuterni o‘chirish',pcOn:'Kompyuterni yoqish',
  nextSlide:'Keyingi slayd',boardOn:'Smart doskani yoqish',lightsOff:'Chiroqlarni o‘chirish',lightsOn:'Chiroqlarni yoqish',
  throwBalls:n=>`${n} ta g‘ijim qog‘ozni tashlash`,leaveHere:l=>`${up(l.join(' va '))}ni shu yerga qo‘yish`,
@@ -614,9 +633,14 @@ const snd={step:()=>{hiss(190+Math.random()*90,.09,.34,.8);hiss(1500,.03,.035)},
 const G={mode:'menu',free:false,left:300,hint:false,done:{pc:0,chair:0,trash:0,lost:0,light:0,board:0}};
 const need={light:1,pc:24,chair:6,trash:6,lost:3,board:1};
 const names=k=>tr('job_'+k);
-function jobs(){const d=G.done;const open=Object.keys(need).filter(k=>d[k]<need[k]),k0=open.includes(G.now)?G.now:open[0];$('jn').textContent=k0?names(k0)+(need[k0]>1?` ${d[k0]}/${need[k0]}`:''):tr('allDone');$('jl').replaceChildren(...Object.keys(need).map(k=>{const l=document.createElement('li'),a=document.createElement('span');a.textContent=names(k);l.className=d[k]>=need[k]?'ok':'';l.append(a);if(need[k]>1){const b=document.createElement('b');b.textContent=`${d[k]}/${need[k]}`;l.append(b)}return l}))}
+function jobs(){const d=G.done;const open=Object.keys(need).filter(k=>d[k]<need[k]),k0=open.includes(G.now)?G.now:open[0];$('jn').textContent=k0?names(k0)+(need[k0]>1?` ${d[k0]}/${need[k0]}`:''):tr('allDone');$('jl').replaceChildren(...Object.keys(need).map(k=>{const l=document.createElement('li'),a=document.createElement('span');a.textContent=names(k);l.className=(d[k]>=need[k]?'ok':'')+(G.just===k?' just':'');l.append(a);if(need[k]>1){const b=document.createElement('b');b.textContent=`${d[k]}/${need[k]}`;l.append(b)}return l}));G.just=null}
 let sayT=0;function say(t,s=3){$('say').textContent=t;$('say').hidden=false;sayT=s}
-function check(k){G.now=k;const full=G.done[k]>=need[k];jobs();if(full){snd.done()}if(!G.free&&Object.keys(need).every(q=>G.done[q]>=need[q]))setTimeout(()=>finish(true),700);else if(full&&!G.free)say(tr('jobDone',names(k)))}
+function check(k,quiet){G.now=k;const d=G.done[k],was=G.was?.[k]??0,full=d>=need[k],first=full&&was<need[k];(G.was??={})[k]=d;if(first)G.just=k;jobs();if(full){snd.done()}
+  if(!G.free){if(first){pop('✓ '+names(k),'good');confetti(28)}else if(d>was&&need[k]>1&&!quiet)pop(`+${d-was} · ${d}/${need[k]}`)}
+  if(!G.free&&Object.keys(need).every(q=>G.done[q]>=need[q]))setTimeout(()=>finish(true),700);else if(full&&!G.free)say(tr('jobDone',names(k)))}
+function pop(t,c=''){const b=$('pops'),e=document.createElement('div');e.className='pop '+c;e.textContent=t;b.append(e);while(b.children.length>3)b.firstChild.remove();setTimeout(()=>e.remove(),1300)}
+function confetti(n){if(calm)return;for(let i=0;i<n;i++){const s=document.createElement('i'),a=Math.random()*Math.PI*2,r=90+Math.random()*220;
+  s.style.cssText=`--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r-80}px;--r:${Math.random()*720-360}deg;background:${pick(['#35c25f','#ffd34d','#ffffff','#5aa8ff','#ff7a59'])};animation-delay:${Math.random()*.1}s`;$('fx').append(s);setTimeout(()=>s.remove(),1500)}}
 function count(){G.done.pc=stat.filter(p=>p.userData.on).length;G.done.chair=need.chair-greens.filter(c=>c.userData.messy).length;G.done.light=+S.lights;G.done.board=+board.userData.on}
 
 /* ---------- Player ---------- */
@@ -656,7 +680,7 @@ const swing=(o,ax,v)=>{const a=o.rotation[ax],t0=performance.now();const f=()=>{
 function setPc(p,on){if(on)p.userData.wake?.();p.userData.on=on;p.userData.scr.material=on?p.userData.mat:p.userData.off||M.off}
 const rubbish=()=>held.filter(h=>h.kind==='rubbish').length,lostHeld=()=>held.filter(h=>h.kind==='lost').length;
 function targets(){const L=[];
-  for(const i of items)L.push({box:i.box,near:.075,label:i.kind==='rubbish'?tr('pickBall'):tr('pickUp',window.itemName(i.name)),use(){items.splice(items.indexOf(i),1);i.o.removeFromParent();held.push(i);showHand();snd.paper();renderer.shadowMap.needsUpdate=true;say(tr(i.kind==='rubbish'?'toBin':'toTable'))}});
+  for(const i of items)L.push({box:i.box,near:.075,label:i.kind==='rubbish'?tr('pickBall'):tr('pickUp',window.itemName(i.name)),use(){items.splice(items.indexOf(i),1);i.o.removeFromParent();held.push(i);showHand();snd.paper();renderer.shadowMap.needsUpdate=true;say(tr(i.kind==='rubbish'?(touch?'toBinTouch':'toBinKeys'):'toTable'))}});
   for(const p of pcs)if(p!==board)L.push({box:boxes.pc.get(p),label:tr(p===laptop?(p.userData.on?'laptopClose':'laptopWake'):p.userData.on?'pcOff':'pcOn'),use(){const on=!p.userData.on;setPc(p,on);on?snd.pc():snd.click();glowLight();if(p!==laptop){count();check('pc')}}});
   L.push({box:boxes.pc.get(board),label:tr(board.userData.on?'nextSlide':'boardOn'),use(){const u=board.userData;if(u.on)u.mat=u.slides[(u.slides.indexOf(u.mat)+1)%u.slides.length];const first=!u.on;setPc(board,true);snd.pc();count();if(first)check('board')}});
   L.push({box:boxes.sw,near:.07,label:tr(S.lights?'lightsOff':'lightsOn'),use(){S.lights=!S.lights;relight();snd.click();count();check('light')}});
@@ -676,7 +700,46 @@ function look(nx=0,ny=0){ray.setFromCamera(new THREE.Vector2(nx,ny),cam);const o
     if(d>lim&&t.near){t.box.getCenter(tmp);const q=tmp.distanceTo(o);if(q<lim&&tmp.sub(o).normalize().angleTo(ray.ray.direction)<t.near*(touch?1.7:1))d=q-.25}
     if(d<=lim&&d<bd){bd=d;best=t}}
   return best}
-function use(t=aim){if(G.mode!=='play'||!t)return;t.use();aim=null;if(touch)try{navigator.vibrate?.(12)}catch{}}
+function use(t=aim){if(G.mode!=='play')return;if(!t){throwBall();return}t.use();aim=null;if(touch)try{navigator.vibrate?.(12)}catch{}}
+/* ---------- Throwing paper balls at the bin ---------- */
+const flying=[],binC=boxes.bin.getCenter(V(0,0,0)),binR=(boxes.bin.max.x-boxes.bin.min.x)/2-.05,binTop=boxes.bin.max.y-.05,BALL=.04;
+const topOf=b=>b[0]===-1.79?1.02:b[0]===-.52?1.95:.76; // teacher's standing desk, the smart board, the rest are desk height
+let streak=0;
+function throwBall(){if(G.mode!=='play'||me.sit||!rubbish())return false;
+  let i=held.length-1;while(held[i].kind!=='rubbish')i--;held.splice(i,1);showHand();
+  const d=V(0,0,-1).applyQuaternion(cam.quaternion),o=new THREE.Mesh(ballGeo,ballMat);
+  o.position.copy(cam.position).addScaledVector(d,.3);o.position.y-=.06;loose.add(o);
+  flying.push({o,v:d.clone().multiplyScalar(6).add(V(0,1.4,0)),far:Math.hypot(me.x-binC.x,me.z-binC.z)>2.6,t:0,still:0});
+  hiss(1400,.14,.14,.8);if(touch)try{navigator.vibrate?.(8)}catch{}return true}
+function scored(f,k){flying.splice(k,1);f.o.removeFromParent();streak++;G.shots++;G.done.trash++;tone(880,.12,.07);tone(1320,.2,.06,.08);
+  if(f.far&&!G.free){G.left=Math.min(300,G.left+5);pop(tr('longShot'),'gold')}else pop(streak>1?tr('streak',streak):tr('hit'),'good');check('trash',true)}
+function fly(dt){for(let k=flying.length-1;k>=0;k--){const f=flying[k],p=f.o.position,v=f.v,n=Math.ceil(dt/.006),h=dt/n;let gone=false;f.t+=dt;
+  for(let s=0;s<n;s++){const px=p.x,py=p.y,pz=p.z;v.y-=9.8*h;p.addScaledVector(v,h);
+    const bd=Math.hypot(p.x-binC.x,p.z-binC.z);
+    if(py>=binTop&&p.y<binTop&&bd<binR){scored(f,k);gone=true;break}
+    if(p.y<binTop+BALL&&bd>=binR&&bd<binR+BALL+.02){ // the rim or the side of the bin: bounce away from its middle
+      const nx=(p.x-binC.x)/bd,nz=(p.z-binC.z)/bd,vn=v.x*nx+v.z*nz;if(vn<0){v.x-=1.6*vn*nx;v.z-=1.6*vn*nz}p.x=binC.x+nx*(binR+BALL+.021);p.z=binC.z+nz*(binR+BALL+.021)}
+    let floor=BALL;
+    for(const b of block)if(p.x>b[0]-BALL&&p.x<b[1]+BALL&&p.z>b[2]-BALL&&p.z<b[3]+BALL){const top=topOf(b)+BALL;
+      if(py>=top-.002)floor=Math.max(floor,top);else if(p.y<top){if(px<=b[0]-BALL||px>=b[1]+BALL){v.x*=-.4;p.x=px}else{v.z*=-.4;p.z=pz}}}
+    if(p.y<floor){p.y=floor;if(v.y<-.6&&!f.miss)f.miss=1;v.y=-v.y*.38;v.x*=.72;v.z*=.72;if(Math.abs(v.y)<.25)v.y=0}
+    if(p.y<=floor+1e-4){const fr=Math.max(0,1-h*4);v.x*=fr;v.z*=fr}
+    const lx=W/2-BALL;if(Math.abs(p.x)>lx){p.x=Math.sign(p.x)*lx;v.x*=-.5}if(p.z<BALL){p.z=BALL;v.z*=-.5}if(p.z>D-BALL){p.z=D-BALL;v.z*=-.5}if(p.y>H-BALL){p.y=H-BALL;v.y*=-.5}}
+  if(gone)continue;
+  const sp=v.length();f.o.rotation.x+=dt*sp*6;f.o.rotation.z+=dt*sp*3;
+  if(f.miss===1){f.miss=2;streak=0;pop(tr('miss'))}
+  f.still=sp<.06?f.still+dt:0;
+  if(f.still>.25||f.t>8){flying.splice(k,1);f.o.castShadow=true;items.push({kind:'rubbish',o:f.o,box:boxOf(f.o,.05)});renderer.shadowMap.needsUpdate=true}}}
+// the aiming arc: where a ball would fly, green when it would drop into the bin
+const arcN=48,arcPts=new Float32Array(arcN*3),arcGeo=new THREE.BufferGeometry();arcGeo.setAttribute('position',new THREE.BufferAttribute(arcPts,3));
+const arcMat=new THREE.LineDashedMaterial({color:'#ffffff',dashSize:.07,gapSize:.05,transparent:true,opacity:.8}),arc=new THREE.Line(arcGeo,arcMat);arc.frustumCulled=false;arc.visible=false;scene.add(arc);
+const spotMat=new THREE.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:.85,depthTest:false,side:THREE.DoubleSide}),spot=new THREE.Mesh(new THREE.RingGeometry(.07,.1,32).rotateX(-Math.PI/2),spotMat);spot.renderOrder=2;arc.add(spot);
+function showArc(on){arc.visible=on;if(!on)return false;const d=V(0,0,-1).applyQuaternion(cam.quaternion),p=cam.position.clone().addScaledVector(d,.3),v=d.multiplyScalar(6).add(V(0,1.4,0));p.y-=.06;let n=0,inBin=false,wall=false;
+  for(;n<arcN-1;n++){arcPts.set([p.x,p.y,p.z],n*3);const py=p.y;for(let s=0;s<3;s++){v.y-=9.8*.012;p.addScaledVector(v,.012)}
+    if(py>=binTop&&p.y<binTop&&Math.hypot(p.x-binC.x,p.z-binC.z)<binR){inBin=true;p.y=binTop}
+    let fl=BALL;for(const b of block)if(p.x>b[0]&&p.x<b[1]&&p.z>b[2]&&p.z<b[3])fl=Math.max(fl,topOf(b)+BALL);
+    if(p.y<fl&&!inBin)p.y=fl;wall=Math.abs(p.x)>W/2||p.z<0||p.z>D;if(inBin||p.y<=fl||wall){n++;break}}
+  arcPts.set([p.x,Math.max(p.y,BALL),p.z],n*3);arcGeo.setDrawRange(0,n+1);arcGeo.attributes.position.needsUpdate=true;arc.computeLineDistances();arcMat.color.set(inBin?'#35c25f':'#ffffff');spotMat.color.set(inBin?'#35c25f':'#ffffff');spot.position.set(p.x,Math.max(p.y,BALL)-BALL+.005,p.z);spot.scale.setScalar(inBin?1.4:1);spot.visible=!wall;return inBin}
 const mark=new THREE.Box3Helper(new THREE.Box3(),'#35c25f');mark.visible=false;mark.material.transparent=true;mark.material.opacity=.75;scene.add(mark);
 
 /* ---------- Hints ---------- */
@@ -688,14 +751,14 @@ function hint(v){G.hint=v;$('hint').setAttribute('aria-pressed',v)}
 
 /* ---------- Set up a round ---------- */
 function glowLight(){const lit=pcs.filter(p=>p.userData.on).length/pcs.length;glow.forEach(g=>g.intensity=lit*(S.lights?.15:.5))}
-function setup(isFree){G.free=isFree;G.left=300;G.now='light';Object.assign(G.done,{pc:0,chair:0,trash:0,lost:0,light:0,board:0});items.forEach(i=>i.o.removeFromParent());loose.clear();items=[];held=[];showHand();hint(false);
+function setup(isFree){G.free=isFree;G.left=300;G.now='light';Object.assign(G.done,{pc:0,chair:0,trash:0,lost:0,light:0,board:0});items.forEach(i=>i.o.removeFromParent());loose.clear();items=[];held=[];flying.length=0;streak=0;G.shots=0;showHand();hint(false);
   for(const c of chairs){const[x,z,r]=c.userData.home;c.userData.messy=false;c.position.set(x,0,z);c.rotation.y=r}
   pcs.forEach(p=>{setPc(p,isFree&&p!==board?Math.random()<.6:false)});setPc(laptop,true);board.userData.mat=boardMat;if(isFree)setPc(board,true);ring.userData.on=false;S.lights=isFree;S.night=false;
   if(!isFree){for(const c of shuffle([...greens]).slice(0,need.chair)){const[x,z,r]=c.userData.home,o=.3+Math.random()*.16;c.userData.messy=true;c.position.set(x+Math.sin(r)*o,0,z+Math.cos(r)*o);c.rotation.y=r+(Math.random()<.5?-1:1)*(.35+Math.random()*.6)}
     for(let n=0,g=0;n<need.trash&&g<900;g++){const x=(Math.random()-.5)*(W-.8),z=.9+Math.random()*(D-1.7);if(!free(x,z,.13)||items.some(i=>Math.hypot(i.o.position.x-x,i.o.position.z-z)<.9)||chairs.some(c=>Math.hypot(c.position.x-x,c.position.z-z)<.36)||Math.hypot(me.x-x,me.z-z)<.8)continue;const o=new THREE.Mesh(ballGeo,ballMat);o.position.set(x,.036,z);o.rotation.set(Math.random()*6,Math.random()*6,0);o.castShadow=true;loose.add(o);items.push({kind:'rubbish',o,box:boxOf(o,.05)});n++}
     const desks=shuffle([...stat]);lostKinds.forEach(([name,make],i)=>{const o=make(),p=desks[i];tmp.set(-.3,DESK+.002,-.08).applyAxisAngle(V(0,1,0),p.rotation.y);o.position.copy(p.position).add(tmp);o.rotation.y=p.rotation.y+Math.random();loose.add(o);loose.updateMatrixWorld(true);items.push({kind:'lost',name,make,o,box:boxOf(o,.03)})})}
   room.updateMatrixWorld(true);chairs.forEach(c=>boxes.chair.set(c,chairBox(c)));
-  Object.assign(me,{x:1.5,z:6.3,yaw:.22,pitch:-.04,vx:0,vz:0,duck:0,duckOn:false,sit:null,rise:0});keys.clear();relight();count();jobs()}
+  Object.assign(me,{x:1.5,z:6.3,yaw:.22,pitch:-.04,vx:0,vz:0,duck:0,duckOn:false,sit:null,rise:0});keys.clear();relight();count();G.was={...G.done};jobs()}
 
 /* ---------- Menu, pause and result ---------- */
 const keysHelp=()=>$('keys').innerHTML=tr(touch?'keysTouch':'keysDesk').map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
@@ -704,7 +767,10 @@ function menu(kind,win){G.mode=kind;G.win=win;document.exitPointerLock?.();$('me
   const best=store.get('best',null),B={menu:[[tr('startGame'),()=>begin(false)],[tr('lookAround'),()=>begin(true)]],pause:[[tr('carryOn'),resume],[tr(G.free?'startGame':'startAgain'),()=>begin(false)],[tr(G.free?'leave':'lookAround'),()=>G.free?menu('menu'):begin(true)]],end:[[tr('playAgain'),()=>begin(false)],[tr('keepWalking'),()=>{G.free=true;resume()}]]}[kind];
   $('mt').textContent=tr(kind==='menu'?'title':kind==='pause'?'paused':win?'classReady':'bellRang');
   const jobsLeft=Object.keys(need).filter(k=>G.done[k]<need[k]).length;
-  $('mp').textContent=kind==='menu'?tr('intro')+(best?' '+tr('bestLeft',fmt(best)):''):kind==='pause'?(G.free?tr('takeTime'):tr('leftBefore',fmt(G.left))):win?tr('finishedWith',fmt(G.left))+' '+(best&&best>G.left?tr('bestIs',fmt(best)):tr('newBest')):tr('notFinished',jobsLeft)+' '+tr(touch?'hintTouch':'hintKeys');
+  $('mp').textContent=kind==='menu'?tr('goal'):kind==='pause'?(G.free?tr('takeTime'):tr('leftBefore',fmt(G.left))):win?tr('finishedWith',fmt(G.left)):tr('notFinished',jobsLeft)+' '+tr(touch?'hintTouch':'hintKeys');
+  // one short line under it: the record, a new record, balls thrown in
+  const x=kind==='menu'?(best?tr('record',fmt(best)):''):kind==='end'?[win?(best>G.left?tr('record',fmt(best)):tr('newBest')):'',G.shots?tr('shotsStat',G.shots):''].filter(Boolean).join(' · '):'';
+  $('mx').textContent=x;$('mx').hidden=!x;
   if(kind==='end'){const n=win?G.left>=150?3:G.left>=75?2:1:0;$('stars').innerHTML='★'.repeat(n)+`<i>${'★'.repeat(3-n)}</i>`;$('stars').setAttribute('aria-label',tr('stars',n))}
   $('go').replaceChildren(...B.map(([t,f])=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;return b}))}
 function lock(){if(touch)return;try{const p=el.requestPointerLock?.();p?.catch?.(()=>noLock())}catch{noLock()}}
@@ -714,7 +780,7 @@ let filling=false;function fill(){if(!touch||filling||!document.fullscreenEnable
 document.addEventListener('pointerup',e=>{if(e.pointerType==='touch')fill()},{capture:true,once:true});
 function resume(){fill();me.tall=+document.querySelector('[name=h]:checked').value;store.set('h',me.tall);store.set('snd',soundOn());store.set('bob',$('bob').checked);audio();ac?.resume?.();G.mode='play';$('menu').hidden=true;$('hud').hidden=false;$('clock').hidden=$('jobs').hidden=$('hint').hidden=G.free;lock();el.parentNode.focus({preventScroll:true})}
 function begin(f){setup(f);resume();$('jt').setAttribute('aria-expanded',false);say(tr(f?'freeStart':'gameStart'),6)}
-function finish(win){if(G.mode!=='play'||G.free)return;if(win&&Object.keys(need).some(k=>G.done[k]<need[k]))return;snd.bell();if(win&&G.left>store.get('best',0))store.set('best',G.left);menu('end',win)}
+function finish(win){if(G.mode!=='play'||G.free)return;if(win&&Object.keys(need).some(k=>G.done[k]<need[k]))return;snd.bell();if(win)confetti(80);if(win&&G.left>store.get('best',0))store.set('best',G.left);menu('end',win)}
 
 /* ---------- Input ---------- */
 const el=renderer.domElement;const turnBy=(dx,dy,k)=>{me.yaw-=dx*k;me.pitch=Math.max(-1.45,Math.min(1.4,me.pitch-dy*k))};
@@ -722,7 +788,8 @@ document.addEventListener('mousemove',e=>{if(G.mode==='play'&&document.pointerLo
 document.addEventListener('pointerlockchange',()=>{if(document.pointerLockElement===el)dragLook=false;else if(G.mode==='play'&&!touch&&!dragLook)menu('pause')});
 document.addEventListener('pointerlockerror',()=>noLock());
 let drag=null,thumb=null;const lookSpeed=()=>touch?Math.max(.0024,Math.min(.0058,2.05/Math.min(innerWidth,innerHeight))):.0034;
-el.addEventListener('pointerdown',e=>{if(G.mode!=='play')return;if(document.pointerLockElement===el){if(e.button===0)use();return}
+el.addEventListener('pointerdown',e=>{if(G.mode!=='play')return;if(document.pointerLockElement===el){if(e.button===0)use();else if(e.button===2)throwBall();return}
+  if(e.button===2){throwBall();return}
   // the left thumb can land anywhere in the lower left part of the screen: the stick comes to it
   if(e.pointerType==='touch'&&sid===null&&!thumb&&e.clientX<innerWidth*.42&&e.clientY>innerHeight*.4){thumb={id:e.pointerId,x:e.clientX,y:e.clientY,m:0,on:false};return}
   if(drag)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,m:0};try{el.setPointerCapture(e.pointerId)}catch{}});
@@ -735,11 +802,12 @@ const up=e=>{if(thumb?.id===e.pointerId){const tap=!thumb.on;thumb=null;stick(0,
 el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);el.addEventListener('contextmenu',e=>e.preventDefault());
 for(const k of['gesturestart','dblclick'])document.addEventListener(k,e=>e.preventDefault());document.addEventListener('touchmove',e=>{if(!e.target.closest?.('#menu'))e.preventDefault()},{passive:false});
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(G.mode!=='play'){return}
-  if(/^(Key[WASDC]|Arrow|Shift)/.test(e.code)){keys.add(e.code);e.preventDefault()}else if(e.code==='KeyE'||e.code==='Enter'||e.code==='Space'){e.preventDefault();if(!e.repeat)use()}else if(e.code==='KeyH'&&!G.free)hint(!G.hint);else if(e.code==='Escape'||e.code==='KeyP')menu('pause')});
+  if(/^(Key[WASDC]|Arrow|Shift)/.test(e.code)){keys.add(e.code);e.preventDefault()}else if(e.code==='KeyE'||e.code==='Enter'||e.code==='Space'){e.preventDefault();if(!e.repeat)use()}else if(e.code==='KeyQ'){if(!e.repeat)throwBall()}else if(e.code==='KeyH'&&!G.free)hint(!G.hint);else if(e.code==='Escape'||e.code==='KeyP')menu('pause')});
 addEventListener('keyup',e=>keys.delete(e.code));addEventListener('blur',()=>{keys.clear();if(!touch&&G.mode==='play'&&!G.free)menu('pause')});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&G.mode==='play')menu('pause')});
 $('pause').onclick=()=>menu('pause');$('hint').onclick=()=>hint(!G.hint);
-$('do').addEventListener('pointerdown',e=>{e.preventDefault();use()});$('jt').onclick=()=>$('jt').setAttribute('aria-expanded',$('jt').getAttribute('aria-expanded')!=='true');
+$('do').addEventListener('pointerdown',e=>{e.preventDefault();use()});$('throw').addEventListener('pointerdown',e=>{e.preventDefault();throwBall()});
+for(const[b,p]of[['bset','pset'],['bkeys','pkeys']])$(b).onclick=()=>{const open=$(p).hidden;for(const[b2,p2]of[['bset','pset'],['bkeys','pkeys']]){$(p2).hidden=true;$(b2).setAttribute('aria-expanded',false)}$(p).hidden=!open;$(b).setAttribute('aria-expanded',open)};$('jt').onclick=()=>$('jt').setAttribute('aria-expanded',$('jt').getAttribute('aria-expanded')!=='true');
 
 const st=$('stick'),knob=st.firstElementChild;let sid=null;
 function stick(x,y){joy.x=x;joy.y=y;knob.style.transform=`translate(${x*st.offsetWidth*.31}px,${y*st.offsetWidth*.31}px)`}
@@ -762,16 +830,16 @@ function size(){renderer.setSize(innerWidth,innerHeight,false);cam.aspect=innerW
 addEventListener('resize',size);addEventListener('orientationchange',()=>setTimeout(size,250));
 let last=0;
 function tick(n){const raw=(n-last)/1000,dt=Math.min(.12,Math.max(.001,raw));last=n;
-  if(G.mode==='play'){for(let q=dt;q>1e-4&&G.mode==='play';q-=.03)move(Math.min(q,.03));
+  if(G.mode==='play'){for(let q=dt;q>1e-4&&G.mode==='play';q-=.03)move(Math.min(q,.03));fly(dt);
     if(!G.free){G.left=Math.max(0,G.left-Math.min(raw,.25));const t=fmt(Math.ceil(G.left));if(t!==shown){shown=t;$('left').textContent=t;$('clock').className=G.left<=60?'late':'';if(G.left<=10&&G.left>0)tone(990,.06,.05)}if(G.left<=0)finish(false)}
     if(sayT>0&&(sayT-=dt)<=0)$('say').hidden=true;
     // drop the picture size a little when the device is slow
     frames++;slow+=raw>.03?1:0;if(frames>=50){if(slow>28){if(ratio>.8){ratio=Math.max(.8,ratio*.82);renderer.setPixelRatio(ratio);size()}else if(!simple){simple=true;bulbs.forEach((b,i)=>{b.castShadow=i===1||i===2});renderer.shadowMap.needsUpdate=true}else if(ratio>.6){ratio=.6;renderer.setPixelRatio(ratio);size()}}frames=slow=0}}
   cam.quaternion.setFromEuler(new THREE.Euler(me.pitch,me.yaw,0,'YXZ'));cam.updateMatrixWorld();
-  if(G.mode==='play'){aim=look();const lab=aim?.label||'';$('dot').className=aim?'on':'';if($('act').dataset.l!==lab){$('act').dataset.l=lab;$('act').innerHTML='<kbd>E</kbd>';$('act').append(lab);$('do').textContent=lab}$('act').hidden=!lab;$('do').hidden=!touch||!lab;mark.visible=!!aim&&aim.box!==boxes.posters&&aim.box!==boxes.news;if(aim)mark.box.copy(aim.box)}
-  if(G.mode!=='end'||frames%2===0)renderer.render(scene,cam);hints();requestAnimationFrame(tick)}
+  if(G.mode==='play'){aim=look();const can=rubbish()>0&&!me.sit,lab=aim?.label||(can?tr('throwOne'):'');$('dot').className=aim?'on':'';if($('act').dataset.l!==lab){$('act').dataset.l=lab;$('act').innerHTML='<kbd>E</kbd>';$('act').append(lab);$('do').textContent=lab}$('act').hidden=!lab;$('do').hidden=!touch||!aim;$('throw').hidden=!touch||!can;$('throw').classList.toggle('on',showArc(can));mark.visible=!!aim&&aim.box!==boxes.posters&&aim.box!==boxes.news;if(aim)mark.box.copy(aim.box)}
+  if(G.mode!=='play')arc.visible=false;if(G.mode!=='end'||frames%2===0)renderer.render(scene,cam);hints();requestAnimationFrame(tick)}
 size();setup(false);cam.position.set(me.x,eye(),me.z);
-window.__game={G,me,cam,look,use,begin,menu,targets,push,free,items:()=>items,held:()=>held,boxes,chairs,greens,pcs,need,renderer,sitDown,keys,finish,move,block,THREE,scene};
+window.__game={throwBall,fly,flying,showArc,G,me,cam,look,use,begin,menu,targets,push,free,items:()=>items,held:()=>held,boxes,chairs,greens,pcs,need,renderer,sitDown,keys,finish,move,block,THREE,scene};
 S.lights=true;relight();
 await step(100,'Ready');requestAnimationFrame(tick);$('load').remove();menu('menu');
 </script>
