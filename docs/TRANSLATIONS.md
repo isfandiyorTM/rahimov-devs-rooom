@@ -57,6 +57,8 @@ we are least sure about; please look at those first.
 | `leftBefore` | 2:15 left before the bell. | Qo‘ng‘iroqqacha 2:15 qoldi. |  |
 | `finishedWith` | You finished with 2:15 left before the bell. | Qo‘ng‘iroqqacha 2:15 qolganda tugatdingiz. |  |
 | `newBest` | 🏆 New record! | 🏆 Yangi rekord! |  |
+| `shareTg` | Share on Telegram | Telegram’da ulashish |  |
+| `shareText` | I got the classroom ready with 1:42 left before the bell (Hard, ★★★). Can you beat my time? | Sinfni qo‘ng‘iroqqa 1:42 qolganda darsga tayyorladim (Qiyin, ★★★). Mendan tezroq bajara olasizmi? | **Posted to Telegram after a win. It speaks to friends with “siz”: would “sen” sound more natural between classmates?** |
 | `notFinished` | 3 jobs were not finished. | 3 ta vazifa bajarilmay qoldi. |  |
 | `hintTouch` | The light bulb button shows what is left. | Nima qolganini lampochka tugmasi ko‘rsatadi. |  |
 | `hintKeys` | Hints (H) show what is left. | Nima qolganini maslahatlar (H) ko‘rsatadi. |  |

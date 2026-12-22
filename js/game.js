@@ -654,8 +654,11 @@ function menu(kind,win){G.mode=kind;hum?.gain.setTargetAtTime(0,ac.currentTime,.
   // one short line under it: the record, a new record, balls thrown in
   const x=kind==='menu'?(best?tr('record',fmt(best)):''):kind==='end'?[win?(best>G.left?tr('record',fmt(best)):tr('newBest')):'',G.shots?tr('shotsStat',G.shots):''].filter(Boolean).join(' · '):'';
   $('mx').textContent=x;$('mx').hidden=!x;
-  if(kind==='end'){const q=G.left/G.total,n=win?q>=.5?3:q>=.25?2:1:0;$('stars').innerHTML='★'.repeat(n)+`<i>${'★'.repeat(3-n)}</i>`;$('stars').setAttribute('aria-label',tr('stars',n))}
+  if(kind==='end'){const q=G.left/G.total,n=win?q>=.5?3:q>=.25?2:1:0;$('stars').innerHTML='★'.repeat(n)+`<i>${'★'.repeat(3-n)}</i>`;$('stars').setAttribute('aria-label',tr('stars',n));G.stars=n}
+  $('share').hidden=!(kind==='end'&&win);
   $('go').replaceChildren(...B.map(([t,f])=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;return b}))}
+// share a won round on Telegram: on phones the link opens the Telegram app
+$('share').onclick=()=>{const url=new URL('./',location.href).href,lv=tr({easy:'lvEasy',normal:'lvNormal',hard:'lvHard'}[G.roundLv]),text=tr('shareText',fmt(G.left),lv,G.stars);window.open('https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(text),'_blank','noopener')};
 function lock(){if(touch)return;try{const p=el.requestPointerLock?.();p?.catch?.(()=>noLock())}catch{noLock()}}
 let dragLook=false;function noLock(){if(!dragLook){dragLook=true;say(tr('dragLook'),5)}}
 // browsers only allow full screen after a touch, so the first tap anywhere asks for it
