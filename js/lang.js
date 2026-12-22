@@ -28,7 +28,7 @@ en:{
  pushChair:'Push the chair in',sitDown:'Sit down',ringOff:'Turn off the ring light',ringOn:'Turn on the ring light',winOpen:'Open the window',winClose:'Close the window',
  door:'Door',doorFree:'The corridor is not built yet. Stay and look around.',doorGame:'No time to leave, the lesson is about to start!',
  lookCert:'Look at the certificate',certText:'A framed certificate, hung in the corner next to the new posters',
- lookPosters:'Look at the posters',postersText:'60 websites made by the students of this class',lookNew:'Look at the new posters',newText:'11 more projects, and the leaderboard at the end',
+ 
  dragLook:'Hold the mouse button and drag to look around',
  freeStart:'Walk around. Sit at any desk to see what a student sees.',gameStart:'The light switch is on the wall behind you, left of the door as you face it',
  writeCode:'Write code',sitCode:'Turn on the computer and try writing code!',codeT:'Type this line of HTML',codeS:'Then see it come alive on the smart board.',typo:'There is a typo, check it',codeOk:'Well done! Your code is on the smart board.',codeNew:'Another line',codeLook:'Look at the board',codeBonus:'Your code works! +10 s',resultTitle:'Your code in the browser',
@@ -65,7 +65,7 @@ uz:{
  pushChair:'Stulni joyiga surish',sitDown:'O‘tirish',ringOff:'Halqa chiroqni o‘chirish',ringOn:'Halqa chiroqni yoqish',winOpen:'Derazani ochish',winClose:'Derazani yopish',
  door:'Eshik',doorFree:'Yo‘lak hali qurilmagan. Shu yerda qolib, atrofni tomosha qiling.',doorGame:'Chiqishga vaqt yo‘q, dars hozir boshlanadi!',
  lookCert:'Sertifikatni ko‘rish',certText:'Yangi plakatlar yonida, burchakda osilgan ramkali sertifikat',
- lookPosters:'Plakatlarni ko‘rish',postersText:'Shu sinf o‘quvchilari yaratgan 60 ta veb-sayt',lookNew:'Yangi plakatlarni ko‘rish',newText:'Yana 11 ta loyiha va oxirida reyting jadvali',
+ 
  dragLook:'Atrofga qarash uchun sichqoncha tugmasini bosib turib suring',
  freeStart:'Aylanib chiqing. O‘quvchi nimani ko‘rishini bilish uchun istalgan partaga o‘tiring.',gameStart:'Chiroq o‘chirgichi orqangizdagi devorda, eshikka qaraganingizda uning chap tomonida',
  writeCode:'Kod yozish',sitCode:'Kompyuterni yoqing va kod yozib ko‘ring!',codeT:'Shu HTML qatorini yozing',codeS:'Keyin natijasini smart doskada ko‘rasiz.',typo:'Xato bor, tekshirib ko‘ring',codeOk:'Barakalla! Kodingiz natijasi smart doskada.',codeNew:'Boshqa qator',codeLook:'Doskaga qarash',codeBonus:'Kod ishladi! +10 s',resultTitle:'Kodingiz brauzerda',

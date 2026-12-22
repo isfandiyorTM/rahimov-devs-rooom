@@ -27,6 +27,12 @@ To add a link:
    `5: {url: 'https://example.com', name: 'Coffee Uzbelas'},`
 3. Push the change. Posters without a link tell the player it is not added yet.
 
+## Translations
+
+All texts are in `js/lang.js`. [docs/TRANSLATIONS.md](docs/TRANSLATIONS.md) lists
+every one in English and Uzbek for a native speaker to check, with notes on the
+wordings we are least sure about.
+
 ## Files
 
 | File | What it holds |
@@ -38,7 +44,7 @@ To add a link:
 | `sites.js` | Links for the student posters |
 | `assets.js` | The poster photos, as pictures packed into one file |
 | `vendor/` | three.js, the 3D engine |
-| `docs/` | The numbered poster map |
+| `docs/` | The numbered poster map and the translation sheet |
 
 ## Credits
 
