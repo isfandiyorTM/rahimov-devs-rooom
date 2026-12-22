@@ -79,51 +79,132 @@ fieldset{border:0;margin:0 0 18px;padding:0}legend{padding:0;margin-bottom:8px;f
 @media(max-width:640px) and (orientation:portrait){#clock{left:calc(12px + var(--l));translate:none;padding:5px 14px 6px}#clock b{font-size:22px}#jobs{top:calc(62px + var(--t));font-size:14px}}
 @media(max-height:520px){#jobs{font-size:13px}#jobs ul{gap:1px;padding-bottom:7px}#clock{padding:4px 14px 5px}#clock b{font-size:21px}#stick{--s:112px;bottom:calc(12px + var(--b))}#do{--d:84px;bottom:calc(14px + var(--b))}.touch #say{left:calc(146px + var(--l));right:calc(250px + var(--r));bottom:calc(14px + var(--b));translate:none;width:auto;max-width:none;font-size:15px}}
 @media(min-width:700px) and (min-height:700px){.touch #jobs{font-size:16px;max-width:300px}.touch #clock b{font-size:32px}#top button{width:52px;height:52px}.touch #say{font-size:18px;bottom:calc(30px + var(--b));max-width:calc(100% - 470px)}}
+#menu>#lang{position:absolute;z-index:2;width:max-content;margin:0;align-items:center;top:calc(12px + var(--t));right:calc(12px + var(--r));display:flex;padding:3px;gap:2px;border-radius:12px;background:#18201c;border:1px solid var(--line)}#lang button{min-width:46px;min-height:38px;padding:0 10px;border-radius:9px;font-size:14px;font-weight:600;color:var(--soft)}#lang button[aria-pressed=true]{background:var(--green);color:var(--dark)}
 #oops{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:24px;background:var(--bg)}#oops button{min-height:48px;padding:0 20px;border-radius:12px;background:var(--green);color:var(--dark);font-weight:600}
 #load{position:fixed;inset:0;display:grid;place-content:center;gap:12px;text-align:center;padding:24px;background:var(--bg)}
 #load b{font-size:22px}#load span{color:var(--soft)}
 #bar{width:min(280px,70vw);height:6px;border-radius:3px;background:#26302b;overflow:hidden;margin:auto}#bar i{display:block;height:100%;width:8%;background:var(--green);transition:width .3s}
 </style>
 <div id="hud" hidden>
-<div id="jobs"><button id="jt" aria-expanded="false" aria-label="Show all jobs"><span id="jn"></span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><ul id="jl"></ul></div>
-<div id="clock"><b id="left">5:00</b><span>to the bell</span></div>
+<div id="jobs"><button id="jt" aria-expanded="false" aria-label="Show all jobs" data-ta="showJobs"><span id="jn"></span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><ul id="jl"></ul></div>
+<div id="clock"><b id="left">5:00</b><span data-t="toBell">to the bell</span></div>
 <div id="dot"></div><div id="act" hidden></div><div id="say" role="status" hidden></div>
 <div id="top">
-<button id="hint" aria-pressed="false" aria-label="Show hints" title="Hints (H)"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.700 1-2.500A6 6 0 0 0 12 3z"/></svg></button>
-<button id="pause" aria-label="Pause" title="Pause (Esc)"><svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button>
+<button id="hint" aria-pressed="false" aria-label="Show hints" title="Hints (H)" data-ta="showHints" data-tt="hintsKey"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.700 1-2.500A6 6 0 0 0 12 3z"/></svg></button>
+<button id="pause" aria-label="Pause" title="Pause (Esc)" data-ta="pause" data-tt="pauseKey"><svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button>
 </div>
 <div id="stick" hidden><i></i></div><button id="do" hidden></button>
 </div>
-<div id="menu" hidden><div>
+<div id="menu" hidden><div id="lang" role="group" aria-label="Til / Language"><button data-l="uz" lang="uz" aria-label="O‘zbekcha">UZ</button><button data-l="en" lang="en" aria-label="English">EN</button></div><div>
 <div id="stars" hidden></div>
 <h1 id="mt">Before the bell</h1>
 <p id="mp">The lesson starts in five minutes and the room isn't ready. Walk in, look around and get everything done before the bell rings.</p>
-<fieldset id="who"><legend>See the room as</legend><div class="pick">
-<label><input type="radio" name="h" id="h1" value="1.76" checked><span>Teacher<small>1.76 m tall</small></span></label>
-<label><input type="radio" name="h" id="h2" value="1.65"><span>Grade 9<small>1.65 m tall</small></span></label>
-<label><input type="radio" name="h" id="h3" value="1.42"><span>Grade 5<small>1.42 m tall</small></span></label>
+<fieldset id="who"><legend data-t="seeAs">See the room as</legend><div class="pick">
+<label><input type="radio" name="h" id="h1" value="1.76" checked><span data-tn="teacher">Teacher<small data-t="tall176">1.76 m tall</small></span></label>
+<label><input type="radio" name="h" id="h2" value="1.65"><span data-tn="grade9">Grade 9<small data-t="tall165">1.65 m tall</small></span></label>
+<label><input type="radio" name="h" id="h3" value="1.42"><span data-tn="grade5">Grade 5<small data-t="tall142">1.42 m tall</small></span></label>
 </div></fieldset>
 <div class="go" id="go"></div>
 <dl id="keys"></dl>
-<div class="opts"><label><input type="checkbox" id="snd" checked>Sound</label><label><input type="checkbox" id="bob" checked>Walking sway</label></div>
+<div class="opts"><label data-tn="sound"><input type="checkbox" id="snd" checked>Sound</label><label data-tn="sway"><input type="checkbox" id="bob" checked>Walking sway</label></div>
 </div></div>
-<div id="oops" hidden><b>The picture stopped</b><span>The device ran out of graphics memory.</span><button id="again">Start again</button></div>
-<div id="load"><b>Opening the classroom</b><div id="bar"><i></i></div><span id="lt">Loading the 3D engine</span></div>
+<div id="oops" hidden><b data-t="oopsTitle">The picture stopped</b><span data-t="oopsText">The device ran out of graphics memory.</span><button id="again" data-t="startAgain">Start again</button></div>
+<div id="load"><b data-t="opening">Opening the classroom</b><div id="bar"><i></i></div><span id="lt" data-t="loadEngine">Loading the 3D engine</span></div>
+<script>
+/* ---------- Languages: Uzbek (default) and English. Add a key to both. ---------- */
+(()=>{
+const up=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const TXT={
+en:{
+ title:'Before the bell',
+ opening:'Opening the classroom',loadEngine:'Loading the 3D engine',loadControls:'Loading controls',loadDesks:'Placing desks, chairs and computers',loadPosters:'Hanging the posters',loadLights:'Switching on the lights',
+ engineFail:'The 3D engine did not load',engineFailText:'Check the internet connection, then reload this page.',
+ oopsTitle:'The picture stopped',oopsText:'The device ran out of graphics memory.',startAgain:'Start again',
+ showJobs:'Show all jobs',toBell:'to the bell',showHints:'Show hints',hintsKey:'Hints (H)',pause:'Pause',pauseKey:'Pause (Esc)',
+ seeAs:'See the room as',teacher:'Teacher',grade9:'Grade 9',grade5:'Grade 5',tall176:'1.76 m tall',tall165:'1.65 m tall',tall142:'1.42 m tall',sound:'Sound',sway:'Walking sway',
+ intro:"The lesson starts in five minutes and the room isn't ready. Walk in, look around and get everything done before the bell rings.",
+ bestLeft:t=>`Your best: ${t} left.`,paused:'Paused',classReady:'The class is ready',bellRang:'The bell rang',takeTime:'Take your time.',
+ leftBefore:t=>`${t} left before the bell.`,finishedWith:t=>`You finished with ${t} left before the bell.`,bestIs:t=>`Your best is ${t}.`,newBest:'That is your best so far.',
+ notFinished:n=>`${n} job${n>1?'s were':' was'} not finished.`,hintTouch:'The light bulb button shows what is left.',hintKeys:'Hints (H) show what is left.',
+ stars:n=>`${n} of 3 stars`,
+ startGame:'Start the game',lookAround:'Just look around',carryOn:'Carry on',leave:'Leave',playAgain:'Play again',keepWalking:'Keep walking around',
+ keysTouch:[['Left thumb','walk, push to the edge to run'],['Right thumb','drag to look around'],['Green button','use what you look at'],['Tap a thing','use it straight away']],
+ keysDesk:[['W A S D','walk, hold Shift to run'],['Mouse','look around'],['E or click','use what you look at'],['C','crouch'],['H','show hints'],['Esc','pause']],
+ job_light:'Turn on the lights',job_pc:'Switch on computers',job_chair:'Push in chairs',job_trash:'Bin the paper balls',job_lost:'Return lost things',job_board:'Start the smart board',
+ allDone:'All done',jobDone:j=>`${j}: done`,
+ standTouch:'Move the stick to stand up',standKeys:'Press a walking key to stand up',
+ pickBall:'Pick up the paper ball',pickUp:n=>`Pick up the ${n}`,toBin:'Take it to the blue bin by the door',toTable:'Put it on the side table, under “Qoldirilgan buyumlar”',
+ laptopClose:'Close the laptop screen',laptopWake:'Wake the laptop',pcOff:'Turn off the computer',pcOn:'Turn on the computer',
+ nextSlide:'Next slide',boardOn:'Start the smart board',lightsOff:'Turn off the lights',lightsOn:'Turn on the lights',
+ throwBalls:n=>`Throw away ${n} paper ball${n>1?'s':''}`,leaveHere:l=>`Leave the ${l.join(' and ')} here`,
+ pushChair:'Push the chair in',sitDown:'Sit down',ringOff:'Turn off the ring light',ringOn:'Turn on the ring light',winOpen:'Open the window',winClose:'Close the window',
+ door:'Door',doorFree:'The corridor is not built yet. Stay and look around.',doorGame:'No time to leave, the lesson is about to start!',
+ lookCert:'Look at the certificate',certText:'A framed certificate, hung in the corner next to the new posters',
+ lookPosters:'Look at the posters',postersText:'60 websites made by the students of this class',lookNew:'Look at the new posters',newText:'11 more projects, and the leaderboard at the end',
+ dragLook:'Hold the mouse button and drag to look around',
+ freeStart:'Walk around. Sit at any desk to see what a student sees.',gameStart:'The light switch is on the wall behind you, left of the door as you face it',
+ items:{'water bottle':'water bottle',notebook:'notebook','pencil case':'pencil case'}
+},
+uz:{
+ title:'Qo‘ng‘iroqdan oldin',
+ opening:'Sinfxona ochilmoqda',loadEngine:'3D dvigatel yuklanmoqda',loadControls:'Boshqaruv yuklanmoqda',loadDesks:'Partalar, stullar va kompyuterlar joylanmoqda',loadPosters:'Plakatlar osilmoqda',loadLights:'Chiroqlar yoqilmoqda',
+ engineFail:'3D dvigatel yuklanmadi',engineFailText:'Internet aloqasini tekshiring va sahifani qayta yuklang.',
+ oopsTitle:'Tasvir to‘xtab qoldi',oopsText:'Qurilmada grafik xotira yetmay qoldi.',startAgain:'Qaytadan boshlash',
+ showJobs:'Barcha vazifalarni ko‘rsatish',toBell:'qo‘ng‘iroqqacha',showHints:'Maslahatlarni ko‘rsatish',hintsKey:'Maslahatlar (H)',pause:'Pauza',pauseKey:'Pauza (Esc)',
+ seeAs:'Xonani kim bo‘lib ko‘rasiz',teacher:'O‘qituvchi',grade9:'9-sinf',grade5:'5-sinf',tall176:'bo‘yi 1,76 m',tall165:'bo‘yi 1,65 m',tall142:'bo‘yi 1,42 m',sound:'Ovoz',sway:'Yurganda chayqalish',
+ intro:'Dars besh daqiqadan keyin boshlanadi, xona esa hali tayyor emas. Ichkariga kiring, atrofga qarang va qo‘ng‘iroq chalinguncha hammasini bajaring.',
+ bestLeft:t=>`Eng yaxshi natijangiz: ${t} qolgan edi.`,paused:'Pauza',classReady:'Sinf tayyor',bellRang:'Qo‘ng‘iroq chalindi',takeTime:'Shoshilmang.',
+ leftBefore:t=>`Qo‘ng‘iroqqacha ${t} qoldi.`,finishedWith:t=>`Qo‘ng‘iroqqacha ${t} qolganda tugatdingiz.`,bestIs:t=>`Eng yaxshi natijangiz: ${t}.`,newBest:'Bu hozircha eng yaxshi natijangiz.',
+ notFinished:n=>`${n} ta vazifa bajarilmay qoldi.`,hintTouch:'Nima qolganini lampochka tugmasi ko‘rsatadi.',hintKeys:'Nima qolganini maslahatlar (H) ko‘rsatadi.',
+ stars:n=>`3 tadan ${n} ta yulduz`,
+ startGame:'O‘yinni boshlash',lookAround:'Shunchaki aylanib ko‘rish',carryOn:'Davom etish',leave:'Chiqish',playAgain:'Yana o‘ynash',keepWalking:'Aylanishda davom etish',
+ keysTouch:[['Chap bosh barmoq','yurish, chetigacha sursangiz yugurasiz'],['O‘ng bosh barmoq','surib atrofga qarash'],['Yashil tugma','qarab turgan narsangizni ishlatish'],['Narsaga bosing','u darhol ishlatiladi']],
+ keysDesk:[['W A S D','yurish, yugurish uchun Shift ni bosib turing'],['Sichqoncha','atrofga qarash'],['E yoki bosish','qarab turgan narsangizni ishlatish'],['C','cho‘kkalash'],['H','maslahatlarni ko‘rsatish'],['Esc','pauza']],
+ job_light:'Chiroqlarni yoqing',job_pc:'Kompyuterlarni yoqing',job_chair:'Stullarni joyiga suring',job_trash:'G‘ijim qog‘ozlarni tashlang',job_lost:'Yo‘qolgan narsalarni joyiga qo‘ying',job_board:'Smart doskani yoqing',
+ allDone:'Hammasi bajarildi',jobDone:j=>`${j}: bajarildi`,
+ standTouch:'Turish uchun dastakni suring',standKeys:'Turish uchun yurish tugmasini bosing',
+ pickBall:'G‘ijim qog‘ozni olish',pickUp:n=>`${up(n)}ni olish`,toBin:'Uni eshik yonidagi ko‘k chiqindi savatiga olib boring',toTable:'Uni “Qoldirilgan buyumlar” yozuvi ostidagi yon stolga qo‘ying',
+ laptopClose:'Noutbuk ekranini yopish',laptopWake:'Noutbukni uyg‘otish',pcOff:'Kompyuterni o‘chirish',pcOn:'Kompyuterni yoqish',
+ nextSlide:'Keyingi slayd',boardOn:'Smart doskani yoqish',lightsOff:'Chiroqlarni o‘chirish',lightsOn:'Chiroqlarni yoqish',
+ throwBalls:n=>`${n} ta g‘ijim qog‘ozni tashlash`,leaveHere:l=>`${up(l.join(' va '))}ni shu yerga qo‘yish`,
+ pushChair:'Stulni joyiga surish',sitDown:'O‘tirish',ringOff:'Halqa chiroqni o‘chirish',ringOn:'Halqa chiroqni yoqish',winOpen:'Derazani ochish',winClose:'Derazani yopish',
+ door:'Eshik',doorFree:'Yo‘lak hali qurilmagan. Shu yerda qolib, atrofni tomosha qiling.',doorGame:'Chiqishga vaqt yo‘q, dars hozir boshlanadi!',
+ lookCert:'Sertifikatni ko‘rish',certText:'Yangi plakatlar yonida, burchakda osilgan ramkali sertifikat',
+ lookPosters:'Plakatlarni ko‘rish',postersText:'Shu sinf o‘quvchilari yaratgan 60 ta veb-sayt',lookNew:'Yangi plakatlarni ko‘rish',newText:'Yana 11 ta loyiha va oxirida reyting jadvali',
+ dragLook:'Atrofga qarash uchun sichqoncha tugmasini bosib turib suring',
+ freeStart:'Aylanib chiqing. O‘quvchi nimani ko‘rishini bilish uchun istalgan partaga o‘tiring.',gameStart:'Chiroq o‘chirgichi orqangizdagi devorda, eshikka qaraganingizda uning chap tomonida',
+ items:{'water bottle':'suv idishi',notebook:'daftar','pencil case':'qalamdon'}
+}};
+let lang='uz';try{const s=JSON.parse(localStorage.getItem('bell-lang'));if(TXT[s])lang=s}catch{}
+window.tr=(k,...a)=>{const v=TXT[lang][k]??TXT.en[k];return typeof v==='function'?v(...a):v};
+window.itemName=n=>TXT[lang].items[n]??n;
+// put the chosen language into the page itself: everything marked with data-t, data-tn, data-ta or data-tt
+window.setLang=l=>{if(!TXT[l])return;lang=l;try{localStorage.setItem('bell-lang',JSON.stringify(l))}catch{}
+  document.documentElement.lang=l;document.title=tr('title');
+  for(const e of document.querySelectorAll('[data-t]'))e.textContent=tr(e.dataset.t);
+  for(const e of document.querySelectorAll('[data-tn]')){const n=[...e.childNodes].find(c=>c.nodeType===3&&c.nodeValue.trim());if(n)n.nodeValue=tr(e.dataset.tn)}
+  for(const e of document.querySelectorAll('[data-ta]'))e.setAttribute('aria-label',tr(e.dataset.ta));
+  for(const e of document.querySelectorAll('[data-tt]'))e.title=tr(e.dataset.tt);
+  for(const b of document.querySelectorAll('#lang button'))b.setAttribute('aria-pressed',b.dataset.l===l)};
+setLang(lang);
+})();
+</script>
 
 <script src="assets.js"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/jsm/"}}</script>
 <script type="module">
 const $=id=>document.getElementById(id);
+const tr=window.tr;
 const step=(p,t)=>{document.querySelector('#bar i').style.width=p+'%';$('lt').textContent=t;return new Promise(r=>setTimeout(r,20))};
 let THREE,mergeGeometries,RoundedBoxGeometry,RoomEnvironment;
 try{
-  THREE=await import('three'); await step(40,'Loading controls');
+  THREE=await import('three'); await step(40,tr('loadControls'));
   [{mergeGeometries},{RoundedBoxGeometry},{RoomEnvironment}]=await Promise.all([
     import('three/addons/utils/BufferGeometryUtils.js'),
     import('three/addons/geometries/RoundedBoxGeometry.js'),import('three/addons/environments/RoomEnvironment.js')]);
   await Promise.race([Promise.all([document.fonts.load('800 40px Inter'),document.fonts.load('600 20px Inter')]),new Promise(r=>setTimeout(r,2500))]).catch(()=>{});
-  await step(60,'Placing desks, chairs and computers');
-}catch(e){$('load').innerHTML='<b>The 3D engine did not load</b><span>Check the internet connection, then reload this page.</span>';throw e}
+  await step(60,tr('loadDesks'));
+}catch(e){$('load').innerHTML=`<b>${tr('engineFail')}</b><span>${tr('engineFailText')}</span>`;throw e}
 
 /* ---------- Measurements in metres, solved from the seven photos.
    Origin: middle of the poster wall at floor level. x right, y up, z towards the door. ---------- */
@@ -410,7 +491,7 @@ await wall('Left wall',D,[L1,L2,L3].map(([a,b])=>[lz(b),lz(a),...LY]),g=>{g.posi
 await wall('Right wall',D,[],g=>{g.position.set(W/2,0,D/2);g.rotation.y=-P2});
 const DX=1.6,DW=.89,DH=1.975;
 await wall('Front wall',W,[[-DX-DW/2,-DX+DW/2,0,DH]],g=>{g.position.set(0,0,D);g.rotation.y=Math.PI});
-await step(80,'Hanging the posters');
+await step(80,tr('loadPosters'));
 {const g=shell['Poster wall'];const w=windowB(1.133,.485,{split:.06});w.position.set(-.0095,2.475,0);g.add(w);sash(g,.52,.23,-.26,2.915,.75);skirting(g,-W/2,W/2);
  const l=shell['Left wall'];for(const[a,b,o]of[[...L1,{split:-.28}],[...L2,{bars:true}],[...L3,{}]]){const w=windowB(b-a,LY[1]-LY[0],o);w.position.set(lz((a+b)/2),LY[0],0);l.add(w)}
  sash(l,.92,.43,lz(1.42),LY[1]-.03,.32);sash(l,.67,.43,lz(5.615),LY[1]-.03,.3);skirting(l,-D/2,D/2);skirting(shell['Right wall'],-D/2,D/2)}
@@ -479,7 +560,7 @@ const lamps=[];M.halo.map=tex(canvas(128,128,g=>{const k=g.createRadialGradient(
  b.box(M.frame,3.8,.004,.09,.04,y,.1);b.box(M.frame,3.8,.045,.004,.04,y+.02,.145);b.rbox(M.black,.035,y,.035,.008,0,y/2,4.355);b.rbox(M.black,.035,y,.035,.008,-2.5,y/2,4.355);b.box(M.strip,.62,.012,.075,-.31,.006,4.355);room.add(b.make('Cable trays'))}
 
 /* ---------- Light ---------- */
-await step(92,'Switching on the lights');
+await step(92,tr('loadLights'));
 const hemi=new THREE.HemisphereLight('#ffffff','#d6d2c4',1);scene.add(hemi);
 const bulbs=[[-1.3,1.42],[1.1,1.42],[-1.3,5.02],[1.1,5.02]].map(([x,z])=>{const l=new THREE.PointLight('#fffdf8',1,0,2);l.position.set(x,H-.06,z);l.castShadow=true;l.shadow.mapSize.set(phone?512:1024,phone?512:1024);l.shadow.radius=5;l.shadow.bias=-.004;l.shadow.normalBias=.012;l.shadow.camera.near=.1;l.shadow.camera.far=9;l.shadow.intensity=.8;scene.add(l);return l});
 const glow=[[0,1.3,1],[-1.6,1.2,3.3],[1.5,1.2,3.6]].map(p=>{const l=new THREE.PointLight('#a9c8ff',0,5,2);l.position.set(...p);scene.add(l);return l});
@@ -532,10 +613,10 @@ const snd={step:()=>{hiss(190+Math.random()*90,.09,.34,.8);hiss(1500,.03,.035)},
 /* ---------- Jobs ---------- */
 const G={mode:'menu',free:false,left:300,hint:false,done:{pc:0,chair:0,trash:0,lost:0,light:0,board:0}};
 const need={light:1,pc:24,chair:6,trash:6,lost:3,board:1};
-const names={light:'Turn on the lights',pc:'Switch on computers',chair:'Push in chairs',trash:'Bin the paper balls',lost:'Return lost things',board:'Start the smart board'};
-function jobs(){const d=G.done;const open=Object.keys(need).filter(k=>d[k]<need[k]),k0=open.includes(G.now)?G.now:open[0];$('jn').textContent=k0?names[k0]+(need[k0]>1?` ${d[k0]}/${need[k0]}`:''):'All done';$('jl').replaceChildren(...Object.keys(need).map(k=>{const l=document.createElement('li'),a=document.createElement('span');a.textContent=names[k];l.className=d[k]>=need[k]?'ok':'';l.append(a);if(need[k]>1){const b=document.createElement('b');b.textContent=`${d[k]}/${need[k]}`;l.append(b)}return l}))}
+const names=k=>tr('job_'+k);
+function jobs(){const d=G.done;const open=Object.keys(need).filter(k=>d[k]<need[k]),k0=open.includes(G.now)?G.now:open[0];$('jn').textContent=k0?names(k0)+(need[k0]>1?` ${d[k0]}/${need[k0]}`:''):tr('allDone');$('jl').replaceChildren(...Object.keys(need).map(k=>{const l=document.createElement('li'),a=document.createElement('span');a.textContent=names(k);l.className=d[k]>=need[k]?'ok':'';l.append(a);if(need[k]>1){const b=document.createElement('b');b.textContent=`${d[k]}/${need[k]}`;l.append(b)}return l}))}
 let sayT=0;function say(t,s=3){$('say').textContent=t;$('say').hidden=false;sayT=s}
-function check(k){G.now=k;const full=G.done[k]>=need[k];jobs();if(full){snd.done()}if(!G.free&&Object.keys(need).every(q=>G.done[q]>=need[q]))setTimeout(()=>finish(true),700);else if(full&&!G.free)say(names[k]+': done')}
+function check(k){G.now=k;const full=G.done[k]>=need[k];jobs();if(full){snd.done()}if(!G.free&&Object.keys(need).every(q=>G.done[q]>=need[q]))setTimeout(()=>finish(true),700);else if(full&&!G.free)say(tr('jobDone',names(k)))}
 function count(){G.done.pc=stat.filter(p=>p.userData.on).length;G.done.chair=need.chair-greens.filter(c=>c.userData.messy).length;G.done.light=+S.lights;G.done.board=+board.userData.on}
 
 /* ---------- Player ---------- */
@@ -550,7 +631,7 @@ function push(p){for(let k=0;k<3;k++){
  return p}
 const free=(x,z,r)=>!block.some(b=>x>b[0]-r&&x<b[1]+r&&z>b[2]-r&&z<b[3]+r);
 const keys=new Set(),joy={x:0,y:0};
-function sitDown(c){me.sit=c;me.duckOn=false;const r=c.rotation.y;me.from=[cam.position.clone(),me.yaw,me.pitch];me.back={x:me.x,z:me.z};me.t=0;let y=r;while(y-me.yaw>Math.PI)y-=2*Math.PI;while(y-me.yaw<-Math.PI)y+=2*Math.PI;me.to=[V(c.position.x+Math.sin(r)*.17,(c.userData.seat||.44)+me.tall*.41,c.position.z+Math.cos(r)*.17),y,-.12];snd.chair();say(touch?'Move the stick to stand up':'Press a walking key to stand up')}
+function sitDown(c){me.sit=c;me.duckOn=false;const r=c.rotation.y;me.from=[cam.position.clone(),me.yaw,me.pitch];me.back={x:me.x,z:me.z};me.t=0;let y=r;while(y-me.yaw>Math.PI)y-=2*Math.PI;while(y-me.yaw<-Math.PI)y+=2*Math.PI;me.to=[V(c.position.x+Math.sin(r)*.17,(c.userData.seat||.44)+me.tall*.41,c.position.z+Math.cos(r)*.17),y,-.12];snd.chair();say(tr(touch?'standTouch':'standKeys'))}
 function standUp(){const c=me.sit,r=c.rotation.y;let best=null;for(const[a,d]of[[0,.62],[.9,.6],[-.9,.6],[1.6,.55],[-1.6,.55]]){const p={x:c.position.x+Math.sin(r+a)*d,z:c.position.z+Math.cos(r+a)*d},q=push({...p}),e=Math.hypot(p.x-q.x,p.z-q.z);if(!best||e<best[0])best=[e,q]}if(!greens.includes(c))best=[0,me.back]; // tight corner: go back to where you stood
   me.sit=null;me.x=best[1].x;me.z=best[1].z;me.rise=.35;me.riseFrom=cam.position.clone();snd.chair()}
 function move(dt){
@@ -575,18 +656,18 @@ const swing=(o,ax,v)=>{const a=o.rotation[ax],t0=performance.now();const f=()=>{
 function setPc(p,on){if(on)p.userData.wake?.();p.userData.on=on;p.userData.scr.material=on?p.userData.mat:p.userData.off||M.off}
 const rubbish=()=>held.filter(h=>h.kind==='rubbish').length,lostHeld=()=>held.filter(h=>h.kind==='lost').length;
 function targets(){const L=[];
-  for(const i of items)L.push({box:i.box,near:.075,label:i.kind==='rubbish'?'Pick up the paper ball':`Pick up the ${i.name}`,use(){items.splice(items.indexOf(i),1);i.o.removeFromParent();held.push(i);showHand();snd.paper();renderer.shadowMap.needsUpdate=true;say(i.kind==='rubbish'?'Take it to the blue bin by the door':'Put it on the side table, under “Qoldirilgan buyumlar”')}});
-  for(const p of pcs)if(p!==board)L.push({box:boxes.pc.get(p),label:p===laptop?(p.userData.on?'Close the laptop screen':'Wake the laptop'):p.userData.on?'Turn off the computer':'Turn on the computer',use(){const on=!p.userData.on;setPc(p,on);on?snd.pc():snd.click();glowLight();if(p!==laptop){count();check('pc')}}});
-  L.push({box:boxes.pc.get(board),label:board.userData.on?'Next slide':'Start the smart board',use(){const u=board.userData;if(u.on)u.mat=u.slides[(u.slides.indexOf(u.mat)+1)%u.slides.length];const first=!u.on;setPc(board,true);snd.pc();count();if(first)check('board')}});
-  L.push({box:boxes.sw,near:.07,label:S.lights?'Turn off the lights':'Turn on the lights',use(){S.lights=!S.lights;relight();snd.click();count();check('light')}});
-  if(rubbish())L.push({box:boxes.bin,near:.12,label:`Throw away ${rubbish()} paper ball${rubbish()>1?'s':''}`,use(){G.done.trash+=rubbish();held=held.filter(h=>h.kind!=='rubbish');showHand();snd.drop();check('trash')}});
-  if(lostHeld())for(const b of[boxes.table,boxes.lost])L.push({box:b,near:.1,label:`Leave the ${held.filter(h=>h.kind==='lost').map(h=>h.name).join(' and ')} here`,use(){for(const h of held.filter(h=>h.kind==='lost')){h.o.position.set(-2.0-.0*G.done.lost,DESK,5.75+G.done.lost*.27);h.o.rotation.set(0,.3,0);loose.add(h.o);G.done.lost++}held=held.filter(h=>h.kind!=='lost');showHand();snd.drop();renderer.shadowMap.needsUpdate=true;check('lost')}});
-  for(const c of chairs)if(c!==me.sit&&!c.userData.busy)L.push({box:boxes.chair.get(c),label:c.userData.messy?'Push the chair in':'Sit down',use(){if(c.userData.messy){const[x,z,r]=c.userData.home;c.userData.messy=false;snd.chair();slideTo(c,x,z,r,()=>boxes.chair.set(c,chairBox(c)));count();check('chair')}else sitDown(c)}});
-  L.push({box:boxes.ring,near:.06,label:ring.userData.on?'Turn off the ring light':'Turn on the ring light',use(){ring.userData.on=!ring.userData.on;relight();snd.click()}});
-  for(const s of sashes)L.push({box:boxes.sash.get(s),label:s.userData.shut?'Open the window':'Close the window',use(){s.userData.shut=!s.userData.shut;swing(s,'x',s.userData.shut?0:-s.userData.open);snd.click()}});
-  L.push({box:boxes.door,label:'Door',use(){say(G.free?'The corridor is not built yet. Stay and look around.':'No time to leave, the lesson is about to start!')}});
-  L.push({box:boxes.cert,label:'Look at the certificate',use(){say('A framed certificate, hung in the corner next to the new posters')}});
-  L.push({box:boxes.posters,label:'Look at the posters',far:3,use(){say('60 websites made by the students of this class')}},{box:boxes.news,label:'Look at the new posters',use(){say('11 more projects, and the leaderboard at the end')}});
+  for(const i of items)L.push({box:i.box,near:.075,label:i.kind==='rubbish'?tr('pickBall'):tr('pickUp',window.itemName(i.name)),use(){items.splice(items.indexOf(i),1);i.o.removeFromParent();held.push(i);showHand();snd.paper();renderer.shadowMap.needsUpdate=true;say(tr(i.kind==='rubbish'?'toBin':'toTable'))}});
+  for(const p of pcs)if(p!==board)L.push({box:boxes.pc.get(p),label:tr(p===laptop?(p.userData.on?'laptopClose':'laptopWake'):p.userData.on?'pcOff':'pcOn'),use(){const on=!p.userData.on;setPc(p,on);on?snd.pc():snd.click();glowLight();if(p!==laptop){count();check('pc')}}});
+  L.push({box:boxes.pc.get(board),label:tr(board.userData.on?'nextSlide':'boardOn'),use(){const u=board.userData;if(u.on)u.mat=u.slides[(u.slides.indexOf(u.mat)+1)%u.slides.length];const first=!u.on;setPc(board,true);snd.pc();count();if(first)check('board')}});
+  L.push({box:boxes.sw,near:.07,label:tr(S.lights?'lightsOff':'lightsOn'),use(){S.lights=!S.lights;relight();snd.click();count();check('light')}});
+  if(rubbish())L.push({box:boxes.bin,near:.12,label:tr('throwBalls',rubbish()),use(){G.done.trash+=rubbish();held=held.filter(h=>h.kind!=='rubbish');showHand();snd.drop();check('trash')}});
+  if(lostHeld())for(const b of[boxes.table,boxes.lost])L.push({box:b,near:.1,label:tr('leaveHere',held.filter(h=>h.kind==='lost').map(h=>window.itemName(h.name))),use(){for(const h of held.filter(h=>h.kind==='lost')){h.o.position.set(-2.0-.0*G.done.lost,DESK,5.75+G.done.lost*.27);h.o.rotation.set(0,.3,0);loose.add(h.o);G.done.lost++}held=held.filter(h=>h.kind!=='lost');showHand();snd.drop();renderer.shadowMap.needsUpdate=true;check('lost')}});
+  for(const c of chairs)if(c!==me.sit&&!c.userData.busy)L.push({box:boxes.chair.get(c),label:tr(c.userData.messy?'pushChair':'sitDown'),use(){if(c.userData.messy){const[x,z,r]=c.userData.home;c.userData.messy=false;snd.chair();slideTo(c,x,z,r,()=>boxes.chair.set(c,chairBox(c)));count();check('chair')}else sitDown(c)}});
+  L.push({box:boxes.ring,near:.06,label:tr(ring.userData.on?'ringOff':'ringOn'),use(){ring.userData.on=!ring.userData.on;relight();snd.click()}});
+  for(const s of sashes)L.push({box:boxes.sash.get(s),label:tr(s.userData.shut?'winOpen':'winClose'),use(){s.userData.shut=!s.userData.shut;swing(s,'x',s.userData.shut?0:-s.userData.open);snd.click()}});
+  L.push({box:boxes.door,label:tr('door'),use(){say(tr(G.free?'doorFree':'doorGame'))}});
+  L.push({box:boxes.cert,label:tr('lookCert'),use(){say(tr('certText'))}});
+  L.push({box:boxes.posters,label:tr('lookPosters'),far:3,use(){say(tr('postersText'))}},{box:boxes.news,label:tr('lookNew'),use(){say(tr('newText'))}});
   return L}
 const chairBox=c=>{const b=boxOf(c,.0);b.min.y=.36;return b};boxes.chair=new Map(chairs.map(c=>[c,chairBox(c)]));
 const ray=new THREE.Raycaster(),hitP=V(0,0,0),tmp=V(0,0,0),REACH=2.35;let aim=null;
@@ -617,22 +698,22 @@ function setup(isFree){G.free=isFree;G.left=300;G.now='light';Object.assign(G.do
   Object.assign(me,{x:1.5,z:6.3,yaw:.22,pitch:-.04,vx:0,vz:0,duck:0,duckOn:false,sit:null,rise:0});keys.clear();relight();count();jobs()}
 
 /* ---------- Menu, pause and result ---------- */
-const keysHelp=()=>$('keys').innerHTML=(touch?[['Left thumb','walk, push to the edge to run'],['Right thumb','drag to look around'],['Green button','use what you look at'],['Tap a thing','use it straight away']]:[['W A S D','walk, hold Shift to run'],['Mouse','look around'],['E or click','use what you look at'],['C','crouch'],['H','show hints'],['Esc','pause']]).map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
+const keysHelp=()=>$('keys').innerHTML=tr(touch?'keysTouch':'keysDesk').map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
 const fmt=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
-function menu(kind,win){G.mode=kind;document.exitPointerLock?.();$('menu').hidden=false;$('hud').hidden=kind!=='pause';$('stars').hidden=kind!=='end';mark.visible=false;keys.clear();sid=null;thumb=null;drag=null;st.style.left=st.style.bottom='';stick(0,0);
-  const best=store.get('best',null),B={menu:[['Start the game',()=>begin(false)],['Just look around',()=>begin(true)]],pause:[['Carry on',resume],[G.free?'Start the game':'Start again',()=>begin(false)],[G.free?'Leave':'Just look around',()=>G.free?menu('menu'):begin(true)]],end:[['Play again',()=>begin(false)],['Keep walking around',()=>{G.free=true;resume()}]]}[kind];
-  $('mt').textContent=kind==='menu'?'Before the bell':kind==='pause'?'Paused':win?'The class is ready':'The bell rang';
+function menu(kind,win){G.mode=kind;G.win=win;document.exitPointerLock?.();$('menu').hidden=false;$('hud').hidden=kind!=='pause';$('stars').hidden=kind!=='end';mark.visible=false;keys.clear();sid=null;thumb=null;drag=null;st.style.left=st.style.bottom='';stick(0,0);
+  const best=store.get('best',null),B={menu:[[tr('startGame'),()=>begin(false)],[tr('lookAround'),()=>begin(true)]],pause:[[tr('carryOn'),resume],[tr(G.free?'startGame':'startAgain'),()=>begin(false)],[tr(G.free?'leave':'lookAround'),()=>G.free?menu('menu'):begin(true)]],end:[[tr('playAgain'),()=>begin(false)],[tr('keepWalking'),()=>{G.free=true;resume()}]]}[kind];
+  $('mt').textContent=tr(kind==='menu'?'title':kind==='pause'?'paused':win?'classReady':'bellRang');
   const jobsLeft=Object.keys(need).filter(k=>G.done[k]<need[k]).length;
-  $('mp').textContent=kind==='menu'?"The lesson starts in five minutes and the room isn't ready. Walk in, look around and get everything done before the bell rings."+(best?` Your best: ${fmt(best)} left.`:''):kind==='pause'?(G.free?'Take your time.':`${fmt(G.left)} left before the bell.`):win?`You finished with ${fmt(G.left)} left before the bell.`+(best&&best>G.left?` Your best is ${fmt(best)}.`:' That is your best so far.'):`${jobsLeft} job${jobsLeft>1?'s were':' was'} not finished. ${touch?'The light bulb button shows':'Hints (H) show'} what is left.`;
-  if(kind==='end'){const n=win?G.left>=150?3:G.left>=75?2:1:0;$('stars').innerHTML='★'.repeat(n)+`<i>${'★'.repeat(3-n)}</i>`;$('stars').setAttribute('aria-label',n+' of 3 stars')}
+  $('mp').textContent=kind==='menu'?tr('intro')+(best?' '+tr('bestLeft',fmt(best)):''):kind==='pause'?(G.free?tr('takeTime'):tr('leftBefore',fmt(G.left))):win?tr('finishedWith',fmt(G.left))+' '+(best&&best>G.left?tr('bestIs',fmt(best)):tr('newBest')):tr('notFinished',jobsLeft)+' '+tr(touch?'hintTouch':'hintKeys');
+  if(kind==='end'){const n=win?G.left>=150?3:G.left>=75?2:1:0;$('stars').innerHTML='★'.repeat(n)+`<i>${'★'.repeat(3-n)}</i>`;$('stars').setAttribute('aria-label',tr('stars',n))}
   $('go').replaceChildren(...B.map(([t,f])=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;return b}))}
 function lock(){if(touch)return;try{const p=el.requestPointerLock?.();p?.catch?.(()=>noLock())}catch{noLock()}}
-let dragLook=false;function noLock(){if(!dragLook){dragLook=true;say('Hold the mouse button and drag to look around',5)}}
+let dragLook=false;function noLock(){if(!dragLook){dragLook=true;say(tr('dragLook'),5)}}
 // browsers only allow full screen after a touch, so the first tap anywhere asks for it
 let filling=false;function fill(){if(!touch||filling||!document.fullscreenEnabled||document.fullscreenElement)return;filling=true;try{Promise.resolve(document.documentElement.requestFullscreen({navigationUI:'hide'})).catch(()=>{}).finally(()=>filling=false)}catch{filling=false}}
 document.addEventListener('pointerup',e=>{if(e.pointerType==='touch')fill()},{capture:true,once:true});
 function resume(){fill();me.tall=+document.querySelector('[name=h]:checked').value;store.set('h',me.tall);store.set('snd',soundOn());store.set('bob',$('bob').checked);audio();ac?.resume?.();G.mode='play';$('menu').hidden=true;$('hud').hidden=false;$('clock').hidden=$('jobs').hidden=$('hint').hidden=G.free;lock();el.parentNode.focus({preventScroll:true})}
-function begin(f){setup(f);resume();$('jt').setAttribute('aria-expanded',false);say(f?'Walk around. Sit at any desk to see what a student sees.':'The light switch is on the wall behind you, left of the door as you face it',6)}
+function begin(f){setup(f);resume();$('jt').setAttribute('aria-expanded',false);say(tr(f?'freeStart':'gameStart'),6)}
 function finish(win){if(G.mode!=='play'||G.free)return;if(win&&Object.keys(need).some(k=>G.done[k]<need[k]))return;snd.bell();if(win&&G.left>store.get('best',0))store.set('best',G.left);menu('end',win)}
 
 /* ---------- Input ---------- */
@@ -667,6 +748,8 @@ const sm=e=>{if(e.pointerId===sid)stickTo(e.clientX,e.clientY)};
 st.addEventListener('pointerdown',e=>{if(thumb)return;sid=e.pointerId;st.setPointerCapture(sid);sm(e)});st.addEventListener('pointermove',sm);for(const k of['pointerup','pointercancel'])st.addEventListener(k,e=>{if(e.pointerId===sid){sid=null;stick(0,0)}});
 function setTouch(v){touch=v;document.body.classList.toggle('touch',v);st.hidden=!v;keysHelp();if(v&&document.pointerLockElement){dragLook=true;document.exitPointerLock()}}
 setTouch(touch);
+function setLang(l){window.setLang(l);keysHelp();jobs();if(G.mode!=='play')menu(G.mode,G.win);$('say').hidden=true}
+for(const b of document.querySelectorAll('#lang button'))b.onclick=()=>setLang(b.dataset.l);
 addEventListener('pointerdown',e=>{if((e.pointerType==='touch')!==touch&&e.pointerType!=='pen')setTouch(e.pointerType==='touch')},true);
 el.addEventListener('webglcontextlost',e=>{e.preventDefault();if(G.mode==='play')menu('pause');$('oops').hidden=false});$('again').onclick=()=>location.reload();
 for(const i of document.querySelectorAll('[name=h]'))if(+i.value===store.get('h',1.76))i.checked=true;
