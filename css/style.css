@@ -25,7 +25,7 @@ fieldset{border:0;margin:0 0 18px;padding:0}legend{padding:0;margin-bottom:8px;f
 .go button{min-height:54px;padding:0 18px;border-radius:14px;font-weight:600;border:1px solid var(--line);background:#18201c}
 .go button:first-child{background:var(--green);border-color:var(--green);color:var(--dark);font-size:19px;min-height:60px}.go button:not(:first-child){background:none}
 .go button:hover{filter:brightness(1.1)}
-.lvl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;margin-bottom:10px;border-radius:14px;background:#18201c;border:1px solid var(--line)}
+.lvl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;margin-bottom:10px;border-radius:14px;background:#18201c;border:1px solid var(--line)}
 .lvl button{padding:7px 4px;border-radius:10px;line-height:1.2;color:var(--soft)}.lvl b{display:block;font-weight:600;color:#fff}.lvl small{font-size:12.5px}
 .lvl button[aria-checked=true]{background:#ffffff1f}.lvl button[aria-checked=true] b{color:var(--green)}
 .more{display:flex;gap:4px;flex-wrap:wrap}

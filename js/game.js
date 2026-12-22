@@ -391,7 +391,8 @@ function relight(){const on=S.lights,day=!S.night,lit=pcs.filter(p=>p.userData.o
 let dirty=0;
 let touch=phone;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('bell-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('bell-'+k,JSON.stringify(v))}catch{}}};
-const pick=a=>a[Math.random()*a.length|0],shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let roundRnd=Math.random; // the mess of the current round: seeded by the date in the daily challenge
+const pick=a=>a[Math.random()*a.length|0],shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=roundRnd()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const stat=pcs.filter(p=>!p.userData.wake&&!p.userData.slides),laptop=pcs.find(p=>p.userData.wake),board=pcs.find(p=>p.userData.slides);
 const greens=chairs.filter(c=>c.userData.info.t==='Student chair'),blacks=chairs.filter(c=>!greens.includes(c));
 room.updateMatrixWorld(true);
@@ -445,18 +446,23 @@ const snd={step:()=>{hiss(190+Math.random()*90,.09,.34,.8);hiss(1500,.03,.035)},
 /* ---------- Jobs ---------- */
 const G={mode:'menu',free:false,left:300,hint:false,done:{pc:0,chair:0,trash:0,lost:0,light:0,board:0}};
 const need={light:1,pc:24,chair:6,trash:6,lost:3,board:1};
-const LV={easy:{time:420,chair:4,trash:4,hints:true},normal:{time:300,chair:6,trash:6},hard:{time:180,chair:8,trash:8,hide:true,noHints:true}};
+const LV={easy:{time:420,chair:4,trash:4,hints:true},normal:{time:300,chair:6,trash:6},hard:{time:180,chair:8,trash:8,hide:true,noHints:true},daily:{time:300,chair:6,trash:6,daily:true}};
+// the daily challenge: today's date picks the mess, so every player gets the same room
+const today=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()},dayText=d=>String(d%100).padStart(2,'0')+'.'+String((d/100|0)%100).padStart(2,'0');
+const seeded=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const tag=(lv=G.lv,day=today())=>lv==='daily'?'daily-'+day:lv,lvName=(lv=G.lv,day=today())=>lv==='daily'?tr('dailyOf',dayText(day)):tr({easy:'lvEasy',normal:'lvNormal',hard:'lvHard'}[lv]);
+try{for(const k of Object.keys(localStorage))if(/^bell-(best|board)-daily-/.test(k)&&!k.endsWith('-'+today()))localStorage.removeItem(k)}catch{} // only today's daily records are kept
 G.lv=LV[store.get('lvl')]?store.get('lvl'):'normal';G.total=300;
-const bestKey=()=>'best-'+G.lv,getBest=()=>store.get(bestKey(),G.lv==='normal'?store.get('best',null):null);
-const boardKey=(lv=G.lv)=>'board-'+lv,getBoard=(lv=G.lv)=>store.get(boardKey(lv),[]);
-const fits=(t,lv)=>{const L=getBoard(lv);return L.length<10||t>L[L.length-1].t};
-function boardUI(hi=-1){const L=getBoard();$('bhead').textContent=tr('lbTitle',tr({easy:'lvEasy',normal:'lvNormal',hard:'lvHard'}[G.lv]));
+const bestKey=()=>'best-'+tag(),getBest=()=>store.get(bestKey(),G.lv==='normal'?store.get('best',null):null);
+const boardKey=(k=tag())=>'board-'+k,getBoard=(k=tag())=>store.get(boardKey(k),[]);
+const fits=(t,k)=>{const L=getBoard(k);return L.length<10||t>L[L.length-1].t};
+function boardUI(hi=-1){const L=getBoard();$('bhead').textContent=tr('lbTitle',lvName());
   $('blist').replaceChildren(...L.map((r,i)=>{const li=document.createElement('li'),n=document.createElement('b'),t=document.createElement('span');li.className=i===hi?'me':'';n.textContent=r.n;t.textContent=tr('leftShort',fmt(r.t));li.append(n,t);return li}));
   $('bempty').textContent=tr('boardEmpty');$('bempty').hidden=L.length>0}
-function saveScore(){const name=($('nick').value.trim().replace(/\s+/g,' ')||tr('player')).slice(0,16),lv=G.roundLv,t=G.result;store.set('nick',name);
-  const L=getBoard(lv),r={n:name,t,d:Date.now()};L.push(r);L.sort((a,b)=>b.t-a.t);L.length=Math.min(L.length,10);store.set(boardKey(lv),L);G.saved=true;
+function saveScore(){const name=($('nick').value.trim().replace(/\s+/g,' ')||tr('player')).slice(0,16),lv=G.roundLv,k=tag(lv,G.roundDay),t=G.result;store.set('nick',name);
+  const L=getBoard(k),r={n:name,t,d:Date.now()};L.push(r);L.sort((a,b)=>b.t-a.t);L.length=Math.min(L.length,10);store.set(boardKey(k),L);G.saved=true;
   G.lv=lv;store.set('lvl',lv);menu('end',true);openPanel('bboard','pboard');boardUI(L.indexOf(r));const at=L.indexOf(r)+1;$('mx').textContent=tr('placeMsg',at);$('mx').hidden=false;if(at===1)confetti(50)}
-function lvlUI(){for(const b of document.querySelectorAll('#lvl button')){b.setAttribute('aria-checked',b.dataset.lv===G.lv);b.lastChild.textContent=tr('minutes',LV[b.dataset.lv].time/60)}}
+function lvlUI(){for(const b of document.querySelectorAll('#lvl button')){b.setAttribute('aria-checked',b.dataset.lv===G.lv);b.lastChild.textContent=LV[b.dataset.lv].daily?tr('dailySmall'):tr('minutes',LV[b.dataset.lv].time/60)}}
 const names=k=>tr('job_'+k);
 function jobs(){const d=G.done;const open=Object.keys(need).filter(k=>d[k]<need[k]),k0=open.includes(G.now)?G.now:open[0];$('jn').textContent=k0?names(k0)+(need[k0]>1?` ${d[k0]}/${need[k0]}`:''):tr('allDone');$('jl').replaceChildren(...Object.keys(need).map(k=>{const l=document.createElement('li'),a=document.createElement('span');a.textContent=names(k);l.className=(d[k]>=need[k]?'ok':'')+(G.just===k?' just':'');l.append(a);if(need[k]>1){const b=document.createElement('b');b.textContent=`${d[k]}/${need[k]}`;l.append(b)}return l}));G.just=null}
 let sayT=0;function say(t,s=3){$('say').textContent=t;$('say').hidden=false;sayT=s}
@@ -627,19 +633,19 @@ function hint(v){G.hint=v;$('hint').setAttribute('aria-pressed',v)}
 
 /* ---------- Set up a round ---------- */
 function glowLight(){const lit=pcs.filter(p=>p.userData.on).length/pcs.length;glow.forEach(g=>g.intensity=lit*(S.lights?.15:.5))}
-function setup(isFree){const L=LV[G.lv];G.roundLv=G.lv;G.saved=false;G.free=isFree;G.total=G.left=isFree?300:L.time;shown=fmt(G.left);$('left').textContent=shown;$('clock').className='';need.chair=L.chair;need.trash=L.trash;G.now='light';Object.assign(G.done,{pc:0,chair:0,trash:0,lost:0,light:0,board:0});items.forEach(i=>i.o.removeFromParent());loose.clear();items=[];held=[];flying.length=0;streak=0;G.shots=0;G.teachDone=false;G.codeDone=false;G.teachTold=false;showHand();hint(!isFree&&!!L.hints);
+function setup(isFree){const L=LV[G.lv];G.roundLv=G.lv;G.roundDay=today();roundRnd=L.daily&&!isFree?seeded(G.roundDay):Math.random;G.saved=false;G.free=isFree;G.total=G.left=isFree?300:L.time;shown=fmt(G.left);$('left').textContent=shown;$('clock').className='';need.chair=L.chair;need.trash=L.trash;G.now='light';Object.assign(G.done,{pc:0,chair:0,trash:0,lost:0,light:0,board:0});items.forEach(i=>i.o.removeFromParent());loose.clear();items=[];held=[];flying.length=0;streak=0;G.shots=0;G.teachDone=false;G.codeDone=false;G.teachTold=false;showHand();hint(!isFree&&!!L.hints);
   for(const c of chairs){const[x,z,r]=c.userData.home;c.userData.messy=false;c.position.set(x,0,z);c.rotation.y=r}
-  pcs.forEach(p=>{setPc(p,isFree&&p!==board?Math.random()<.6:false)});setPc(laptop,true);board.userData.mat=boardMat;if(isFree)setPc(board,true);ring.userData.on=false;S.lights=isFree;S.night=false;
-  if(!isFree){for(const c of shuffle([...greens]).slice(0,need.chair)){const[x,z,r]=c.userData.home,o=.3+Math.random()*.16;c.userData.messy=true;c.position.set(x+Math.sin(r)*o,0,z+Math.cos(r)*o);c.rotation.y=r+(Math.random()<.5?-1:1)*(.35+Math.random()*.6)}
-    for(let n=0,g=0;n<need.trash&&g<900;g++){const x=(Math.random()-.5)*(W-.8),z=.9+Math.random()*(D-1.7);if(!free(x,z,.13)||items.some(i=>Math.hypot(i.o.position.x-x,i.o.position.z-z)<.9)||chairs.some(c=>Math.hypot(c.position.x-x,c.position.z-z)<.36)||Math.hypot(me.x-x,me.z-z)<.8)continue;const o=new THREE.Mesh(ballGeo,ballMat);o.position.set(x,.036,z);o.rotation.set(Math.random()*6,Math.random()*6,0);o.castShadow=true;loose.add(o);items.push({kind:'rubbish',o,box:boxOf(o,.05)});n++}need.trash=items.length;
-    const desks=shuffle([...stat]);lostKinds.forEach(([name,make],i)=>{const o=make(),p=desks[i];(L.hide?tmp.set(-.12,.002,.12):tmp.set(-.3,DESK+.002,-.08)).applyAxisAngle(V(0,1,0),p.rotation.y);o.position.copy(p.position).add(tmp);o.rotation.y=p.rotation.y+Math.random();loose.add(o);loose.updateMatrixWorld(true);items.push({kind:'lost',name,make,o,box:boxOf(o,.03)})})}
+  pcs.forEach(p=>{setPc(p,isFree&&p!==board?Math.random()<.6:false)});Object.assign(me,{x:1.5,z:6.3,yaw:.22,pitch:-.04,vx:0,vz:0,duck:0,duckOn:false,sit:null,rise:0}); // first, so the mess never depends on where the player stoodsetPc(laptop,true);board.userData.mat=boardMat;if(isFree)setPc(board,true);ring.userData.on=false;S.lights=isFree;S.night=false;
+  if(!isFree){for(const c of shuffle([...greens]).slice(0,need.chair)){const[x,z,r]=c.userData.home,o=.3+roundRnd()*.16;c.userData.messy=true;c.position.set(x+Math.sin(r)*o,0,z+Math.cos(r)*o);c.rotation.y=r+(roundRnd()<.5?-1:1)*(.35+roundRnd()*.6)}
+    for(let n=0,g=0;n<need.trash&&g<900;g++){const x=(roundRnd()-.5)*(W-.8),z=.9+roundRnd()*(D-1.7);if(!free(x,z,.13)||items.some(i=>Math.hypot(i.o.position.x-x,i.o.position.z-z)<.9)||chairs.some(c=>Math.hypot(c.position.x-x,c.position.z-z)<.36)||Math.hypot(me.x-x,me.z-z)<.8)continue;const o=new THREE.Mesh(ballGeo,ballMat);o.position.set(x,.036,z);o.rotation.set(roundRnd()*6,roundRnd()*6,0);o.castShadow=true;loose.add(o);items.push({kind:'rubbish',o,box:boxOf(o,.05)});n++}need.trash=items.length;
+    const desks=shuffle([...stat]);lostKinds.forEach(([name,make],i)=>{const o=make(),p=desks[i];(L.hide?tmp.set(-.12,.002,.12):tmp.set(-.3,DESK+.002,-.08)).applyAxisAngle(V(0,1,0),p.rotation.y);o.position.copy(p.position).add(tmp);o.rotation.y=p.rotation.y+roundRnd();loose.add(o);loose.updateMatrixWorld(true);items.push({kind:'lost',name,make,o,box:boxOf(o,.03)})})}
   room.updateMatrixWorld(true);chairs.forEach(c=>boxes.chair.set(c,chairBox(c)));
-  Object.assign(me,{x:1.5,z:6.3,yaw:.22,pitch:-.04,vx:0,vz:0,duck:0,duckOn:false,sit:null,rise:0});keys.clear();
+  keys.clear();
   // a different mess every round: one to three surprise jobs
   for(const k of EXTRA){delete need[k];delete G.done[k]}setAir(false);
   for(const s of sashes){s.userData.shut=!isFree;s.rotation.x=isFree?-s.userData.open:0}
-  if(!isFree){const n={easy:1,normal:1+(Math.random()<.5),hard:2+(Math.random()<.5)}[G.lv];for(const k of shuffle([...EXTRA]).slice(0,n)){need[k]=1;G.done[k]=0;
-    if(k==='win'){const open=shuffle([...sashes]).slice(0,2+(Math.random()<.5));open.forEach(s=>{s.userData.shut=false;s.rotation.x=-s.userData.open});need.win=open.length}
+  if(!isFree){const n={easy:1,normal:1+(roundRnd()<.5),hard:2+(roundRnd()<.5),daily:1+(roundRnd()<.5)}[G.lv];for(const k of shuffle([...EXTRA]).slice(0,n)){need[k]=1;G.done[k]=0;
+    if(k==='win'){const open=shuffle([...sashes]).slice(0,2+(roundRnd()<.5));open.forEach(s=>{s.userData.shut=false;s.rotation.x=-s.userData.open});need.win=open.length}
     if(k==='ring')ring.userData.on=true;if(k==='air')setAir(true)}}
   relight();count();G.was={...G.done};jobs()}
 
@@ -651,8 +657,8 @@ function menu(kind,win){G.mode=kind;hum?.gain.setTargetAtTime(0,ac.currentTime,.
   $('mt').textContent=tr(kind==='menu'?'title':kind==='pause'?'paused':win?'classReady':'bellRang');
   const jobsLeft=Object.keys(need).filter(k=>G.done[k]<need[k]).length;
   $('lvl').hidden=kind==='pause';lvlUI();boardUI();
-  const canSave=kind==='end'&&win&&!G.saved&&fits(G.result,G.roundLv);$('save').hidden=!canSave;if(canSave&&!$('nick').value)$('nick').value=store.get('nick','');
-  $('mp').textContent=kind==='menu'?tr('goal',LV[G.lv].time/60):kind==='pause'?(G.free?tr('takeTime'):tr('leftBefore',fmt(G.left))):win?tr('finishedWith',fmt(G.left)):tr('notFinished',jobsLeft)+' '+tr(touch?'hintTouch':'hintKeys');
+  const canSave=kind==='end'&&win&&!G.saved&&fits(G.result,tag(G.roundLv,G.roundDay));$('save').hidden=!canSave;if(canSave&&!$('nick').value)$('nick').value=store.get('nick','');
+  $('mp').textContent=kind==='menu'?tr(LV[G.lv].daily?'goalDaily':'goal',LV[G.lv].time/60):kind==='pause'?(G.free?tr('takeTime'):tr('leftBefore',fmt(G.left))):win?tr('finishedWith',fmt(G.left)):tr('notFinished',jobsLeft)+' '+tr(touch?'hintTouch':'hintKeys');
   // one short line under it: the record, a new record, balls thrown in
   const x=kind==='menu'?(best?tr('record',fmt(best)):''):kind==='end'?[win?(best>G.left?tr('record',fmt(best)):tr('newBest')):'',G.shots?tr('shotsStat',G.shots):''].filter(Boolean).join(' · '):'';
   $('mx').textContent=x;$('mx').hidden=!x;
@@ -660,7 +666,7 @@ function menu(kind,win){G.mode=kind;hum?.gain.setTargetAtTime(0,ac.currentTime,.
   $('share').hidden=!(kind==='end'&&win);
   $('go').replaceChildren(...B.map(([t,f])=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;return b}))}
 // share a won round on Telegram: on phones the link opens the Telegram app
-$('share').onclick=()=>{const url=new URL('./',location.href).href,lv=tr({easy:'lvEasy',normal:'lvNormal',hard:'lvHard'}[G.roundLv]),text=tr('shareText',fmt(G.left),lv,G.stars);window.open('https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(text),'_blank','noopener')};
+$('share').onclick=()=>{const url=new URL('./',location.href).href,lv=lvName(G.roundLv,G.roundDay),text=tr('shareText',fmt(G.left),lv,G.stars);window.open('https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(text),'_blank','noopener')};
 function lock(){if(touch)return;try{const p=el.requestPointerLock?.();p?.catch?.(()=>noLock())}catch{noLock()}}
 let dragLook=false;function noLock(){if(!dragLook){dragLook=true;say(tr('dragLook'),5)}}
 // browsers only allow full screen after a touch, so the first tap anywhere asks for it

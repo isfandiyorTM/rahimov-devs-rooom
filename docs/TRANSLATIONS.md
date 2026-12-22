@@ -45,6 +45,10 @@ we are least sure about; please look at those first.
 | `lvEasy` | Easy | Oson |  |
 | `lvNormal` | Normal | O‘rta |  |
 | `lvHard` | Hard | Qiyin |  |
+| `lvDaily` | Daily | Kunlik | **A fourth level button. Everyone gets the same room on the same day.** |
+| `dailySmall` | Same for all | Hammaga bir xil |  |
+| `dailyOf` | Daily challenge, 22.12 | Kunlik sinov, 22.12 |  |
+| `goalDaily` | Today’s mess is the same for every player. The bell rings in 5 minutes. | Bugungi tartibsizlik hamma o‘yinchilar uchun bir xil. Qo‘ng‘iroqqa 5 daqiqa qoldi. | **“Tartibsizlik” for the mess in the room: or “betartiblik”?** |
 | `minutes` | 5 min | 5 daqiqa |  |
 | `settings` | Settings | Sozlamalar |  |
 | `gfx` | Graphics | Grafika |  |
