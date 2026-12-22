@@ -1,5 +1,7 @@
 # Before the bell / Qo‘ng‘iroqdan oldin
 
+**Play it:** https://isfandiyortm.github.io/rahimov-devs-rooom/
+
 A first-person 3D game set in the Rahimov Devs computer room. The lesson starts
 soon: turn on the lights and computers, push in the chairs, throw the paper
 balls into the bin and return lost things before the bell rings. Or just walk
