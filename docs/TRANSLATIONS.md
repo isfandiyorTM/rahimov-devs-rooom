@@ -51,6 +51,10 @@ we are least sure about; please look at those first.
 | `goalDaily` | Today’s mess is the same for every player. The bell rings in 5 minutes. | Bugungi tartibsizlik hamma o‘yinchilar uchun bir xil. Qo‘ng‘iroqqa 5 daqiqa qoldi. | **“Tartibsizlik” for the mess in the room: or “betartiblik”?** |
 | `minutes` | 5 min | 5 daqiqa |  |
 | `settings` | Settings | Sozlamalar |  |
+| `badgesBtn` | Badges | Nishonlar |  |
+| `badgeGot` | 🏅 New badge: Secret shot | 🏅 Yangi nishon: Sirli zarba |  |
+| `badgeCount` | 3 of 10 badges | 10 tadan 3 ta nishon |  |
+| `badges` | First lesson — Get the classroom ready once. · Three stars — Win any level with three stars. · Hard and fast — Get three stars on Hard. · Secret shot — Find the secret shot. · Off the wall — Bounce a paper ball off a wall into the bin. · Three in a row — Throw three paper balls in a row into the bin. · Coder — Type a line of code at a student computer. · Ten lines — Type ten lines of code. · Daily player — Win a daily challenge. · Three days — Win the daily challenge on three different days. | Birinchi dars — Sinfni bir marta darsga tayyorlang. · Uch yulduz — Istalgan darajada uch yulduz bilan yuting. · Qiyin va tez — “Qiyin” darajada uch yulduz oling. · Sirli zarba — Sirli zarbani toping. · Devordan qaytib — G‘ijim qog‘ozni devordan qaytarib savatga tushiring. · Ketma-ket uchta — Uchta g‘ijim qog‘ozni ketma-ket savatga tushiring. · Dasturchi — O‘quvchi kompyuterida bir qator kod yozing. · O‘n qator — O‘n qator kod yozing. · Kunlik o‘yinchi — Kunlik sinovda yuting. · Uch kun — Kunlik sinovda uch xil kunda yuting. |  |
 | `gfx` | Graphics | Grafika |  |
 | `gfxAuto` | Auto | Avto |  |
 | `gfxAutoS` | Now: simple | Hozir: oddiy |  |

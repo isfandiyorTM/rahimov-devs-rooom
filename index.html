@@ -36,6 +36,7 @@
 <button id="bset" aria-expanded="false" aria-controls="pset"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span data-t="settings">Settings</span></button>
 <button id="bkeys" aria-expanded="false" aria-controls="pkeys"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><span data-t="controls">Controls</span></button>
 <button id="bboard" aria-expanded="false" aria-controls="pboard"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg><span data-t="board">Leaderboard</span></button>
+<button id="bbadge" aria-expanded="false" aria-controls="pbadge"><svg viewBox="0 0 24 24"><circle cx="12" cy="15" r="6"/><path d="M8.5 10 6 3h4l2 4 2-4h4l-2.5 7M12 12.5v5"/></svg><span data-t="badgesBtn">Badges</span></button>
 </div>
 <div class="panel" id="pset" hidden>
 <fieldset id="who"><legend data-t="seeAs">See the room as</legend><div class="pick">
@@ -52,6 +53,7 @@
 </div>
 <div class="panel" id="pkeys" hidden><dl id="keys"></dl></div>
 <div class="panel" id="pboard" hidden><b id="bhead"></b><ol id="blist"></ol><p id="bempty" hidden></p><small id="boff" data-t="lbOffline" hidden></small></div>
+<div class="panel" id="pbadge" hidden><b id="bdhead"></b><ul id="bdlist"></ul></div>
 </div></div>
 <div id="fx" aria-hidden="true"></div>
 <div id="code" hidden role="dialog" aria-modal="true" aria-labelledby="codeT"><div class="card">

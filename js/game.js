@@ -485,6 +485,13 @@ function pop(t,c=''){const b=$('pops'),e=document.createElement('div');e.classNa
 function confetti(n){if(calm)return;for(let i=0;i<n;i++){const s=document.createElement('i'),a=Math.random()*Math.PI*2,r=90+Math.random()*220;
   s.style.cssText=`--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r-80}px;--r:${Math.random()*720-360}deg;background:${pick(['#35c25f','#ffd34d','#ffffff','#5aa8ff','#ff7a59'])};animation-delay:${Math.random()*.1}s`;$('fx').append(s);setTimeout(()=>s.remove(),1500)}}
 const EXTRA=['win','ring','air'];
+/* ---------- Badges: kept on this device ---------- */
+const BADGES=[['firstWin','🎉'],['stars3','⭐'],['hard3','🔥'],['secret','🎯'],['bank','🧱'],['streak3','🔁'],['coder','💻'],['coder10','⌨️'],['daily','📅'],['daily3','🗓️']];
+const got=store.get('badges',{});if(store.get('teacherShot',false)&&!got.secret){got.secret=Date.now();store.set('badges',got)} // found before badges existed
+function badge(id){if(got[id])return;got[id]=Date.now();store.set('badges',got);G.newBadges.push(id);pop(tr('badgeGot',tr('badges')[id][0]),'gold');tone(1047,.12,.06);tone(1568,.18,.05,.1);badgeUI()}
+function badgeUI(){const B=tr('badges');$('bdhead').textContent=tr('badgeCount',BADGES.filter(([k])=>got[k]).length,BADGES.length);
+  $('bdlist').replaceChildren(...BADGES.map(([k,ic])=>{const li=document.createElement('li'),i=document.createElement('i'),b=document.createElement('b'),s=document.createElement('small');li.className=got[k]?'got':'';i.textContent=ic;i.setAttribute('aria-hidden','true');b.textContent=B[k][0];s.textContent=B[k][1];li.append(i,b,s);return li}))}
+G.newBadges=[];live.push(badgeUI);badgeUI();
 function count(){G.done.pc=stat.filter(p=>p.userData.on).length;G.done.chair=need.chair-greens.filter(c=>c.userData.messy).length;G.done.light=+S.lights;G.done.board=+board.userData.on;
   if(need.win)G.done.win=Math.max(0,need.win-sashes.filter(s=>!s.userData.shut).length);if(need.ring)G.done.ring=+!ring.userData.on;if(need.air)G.done.air=+!aircon.userData.on}
 
@@ -579,7 +586,7 @@ function openCode(){G.mode='code';document.exitPointerLock?.();keys.clear();sid=
   const inp=$('codeI');inp.value='';inp.disabled=false;inp.className='';$('codeM').textContent='';$('codeM').className='';$('codeNo').textContent=tr('askNo');$('codeGo').textContent=tr('codeNew');$('codeGo').dataset.done='';
   $('code').hidden=false;setTimeout(()=>inp.focus({preventScroll:true}),50)}
 function codeInput(){const v=$('codeI').value,inp=$('codeI'),msg=$('codeM');
-  if(v.trim()===codeLine){codeTyped=codeLine;redrawResult();const u=board.userData,first=!u.on;u.mat=resultMat;setPc(board,true);snd.pc();count();if(first)check('board');
+  if(v.trim()===codeLine){codeTyped=codeLine;badge('coder');const lines=store.get('lines',0)+1;store.set('lines',lines);if(lines>=10)badge('coder10');redrawResult();const u=board.userData,first=!u.on;u.mat=resultMat;setPc(board,true);snd.pc();count();if(first)check('board');
     inp.disabled=true;inp.className='good';msg.className='good';msg.textContent=tr('codeOk');$('codeGo').textContent=tr('codeLook');$('codeGo').dataset.done='1';snd.done();
     if(!G.free&&!G.codeDone){G.codeDone=true;G.left=Math.min(G.total,G.left+10);pop(tr('codeBonus'),'gold')}return}
   const ok=codeLine.startsWith(v);inp.className=v?ok?'good':'bad':'';msg.className=ok?'':'bad';msg.textContent=ok?'':tr('typo')}
@@ -598,10 +605,10 @@ function throwBall(){if(G.mode!=='play'||me.sit||!rubbish())return false;
   hiss(1400,.14,.14,.8);if(touch)try{navigator.vibrate?.(8)}catch{}return true}
 function scored(f,k){flying.splice(k,1);f.o.removeFromParent();streak++;G.shots++;G.done.trash++;tone(880,.12,.07);tone(1320,.2,.06,.08);
   let bonus=0;
-  if(f.teach&&!G.teachDone){G.teachDone=true;bonus=10;pop(tr('teacherShot'),'gold');confetti(40);store.set('teacherShot',true)}
-  else if(f.bank){bonus=3;pop(tr('bankShot'),'gold')}else if(f.far){bonus=5;pop(tr('longShot'),'gold')}
+  if(f.teach&&!G.teachDone){G.teachDone=true;bonus=10;pop(tr('teacherShot'),'gold');confetti(40);store.set('teacherShot',true);badge('secret')}
+  else if(f.bank){bonus=3;pop(tr('bankShot'),'gold');badge('bank')}else if(f.far){bonus=5;pop(tr('longShot'),'gold')}
   else pop(streak>1?tr('streak',streak):tr('hit'),'good');
-  if(streak===3&&!bonus)confetti(18);if(bonus&&!G.free)G.left=Math.min(G.total,G.left+bonus);check('trash',true)}
+  if(streak===3){badge('streak3');if(!bonus)confetti(18)}if(bonus&&!G.free)G.left=Math.min(G.total,G.left+bonus);check('trash',true)}
 function fly(dt){for(let k=flying.length-1;k>=0;k--){const f=flying[k],p=f.o.position,v=f.v,n=Math.ceil(dt/.006),h=dt/n;let gone=false;f.t+=dt;
   for(let s=0;s<n;s++){const px=p.x,py=p.y,pz=p.z;v.y-=9.8*h;p.addScaledVector(v,h);
     const bd=Math.hypot(p.x-binC.x,p.z-binC.z);
@@ -645,7 +652,7 @@ function hint(v){G.hint=v;$('hint').setAttribute('aria-pressed',v)}
 
 /* ---------- Set up a round ---------- */
 function glowLight(){const lit=pcs.filter(p=>p.userData.on).length/pcs.length;glow.forEach(g=>g.intensity=lit*(S.lights?.15:.5))}
-function setup(isFree){const L=LV[G.lv];G.roundLv=G.lv;G.roundDay=today();if(!isFree)fetchBoard(tag(G.lv,G.roundDay));roundRnd=L.daily&&!isFree?seeded(G.roundDay):Math.random;G.saved=false;G.free=isFree;G.total=G.left=isFree?300:L.time;shown=fmt(G.left);$('left').textContent=shown;$('clock').className='';need.chair=L.chair;need.trash=L.trash;G.now='light';Object.assign(G.done,{pc:0,chair:0,trash:0,lost:0,light:0,board:0});items.forEach(i=>i.o.removeFromParent());loose.clear();items=[];held=[];flying.length=0;streak=0;G.shots=0;G.teachDone=false;G.codeDone=false;G.teachTold=false;showHand();hint(!isFree&&!!L.hints);
+function setup(isFree){const L=LV[G.lv];G.roundLv=G.lv;G.roundDay=today();if(!isFree)fetchBoard(tag(G.lv,G.roundDay));roundRnd=L.daily&&!isFree?seeded(G.roundDay):Math.random;G.saved=false;G.free=isFree;G.total=G.left=isFree?300:L.time;shown=fmt(G.left);$('left').textContent=shown;$('clock').className='';need.chair=L.chair;need.trash=L.trash;G.now='light';Object.assign(G.done,{pc:0,chair:0,trash:0,lost:0,light:0,board:0});items.forEach(i=>i.o.removeFromParent());loose.clear();items=[];held=[];flying.length=0;streak=0;G.shots=0;G.teachDone=false;G.codeDone=false;G.teachTold=false;G.newBadges=[];showHand();hint(!isFree&&!!L.hints);
   for(const c of chairs){const[x,z,r]=c.userData.home;c.userData.messy=false;c.position.set(x,0,z);c.rotation.y=r}
   pcs.forEach(p=>{setPc(p,isFree&&p!==board?Math.random()<.6:false)});Object.assign(me,{x:1.5,z:6.3,yaw:.22,pitch:-.04,vx:0,vz:0,duck:0,duckOn:false,sit:null,rise:0}); // first, so the mess never depends on where the player stoodsetPc(laptop,true);board.userData.mat=boardMat;if(isFree)setPc(board,true);ring.userData.on=false;S.lights=isFree;S.night=false;
   if(!isFree){for(const c of shuffle([...greens]).slice(0,need.chair)){const[x,z,r]=c.userData.home,o=.3+roundRnd()*.16;c.userData.messy=true;c.position.set(x+Math.sin(r)*o,0,z+Math.cos(r)*o);c.rotation.y=r+(roundRnd()<.5?-1:1)*(.35+roundRnd()*.6)}
@@ -672,7 +679,7 @@ function menu(kind,win){G.mode=kind;hum?.gain.setTargetAtTime(0,ac.currentTime,.
   const canSave=kind==='end'&&win&&!G.saved&&fits(G.result,tag(G.roundLv,G.roundDay));$('save').hidden=!canSave;if(canSave&&!$('nick').value)$('nick').value=store.get('nick','');
   $('mp').textContent=kind==='menu'?tr(LV[G.lv].daily?'goalDaily':'goal',LV[G.lv].time/60):kind==='pause'?(G.free?tr('takeTime'):tr('leftBefore',fmt(G.left))):win?tr('finishedWith',fmt(G.left)):tr('notFinished',jobsLeft)+' '+tr(touch?'hintTouch':'hintKeys');
   // one short line under it: the record, a new record, balls thrown in
-  const x=kind==='menu'?(best?tr('record',fmt(best)):''):kind==='end'?[win?(best>G.left?tr('record',fmt(best)):tr('newBest')):'',G.shots?tr('shotsStat',G.shots):''].filter(Boolean).join(' · '):'';
+  const x=kind==='menu'?(best?tr('record',fmt(best)):''):kind==='end'?[win?(best>G.left?tr('record',fmt(best)):tr('newBest')):'',G.shots?tr('shotsStat',G.shots):'',G.newBadges.length?tr('badgeGot',G.newBadges.map(k=>tr('badges')[k][0]).join(', ')):''].filter(Boolean).join(' · '):'';
   $('mx').textContent=x;$('mx').hidden=!x;
   if(kind==='end'){const q=G.left/G.total,n=win?q>=.5?3:q>=.25?2:1:0;$('stars').innerHTML='★'.repeat(n)+`<i>${'★'.repeat(3-n)}</i>`;$('stars').setAttribute('aria-label',tr('stars',n));G.stars=n}
   $('share').hidden=!(kind==='end'&&win);
@@ -686,7 +693,8 @@ let filling=false;function fill(){if(!touch||filling||!document.fullscreenEnable
 document.addEventListener('pointerup',e=>{if(e.pointerType==='touch')fill()},{capture:true,once:true});
 function resume(){fill();me.tall=+document.querySelector('[name=h]:checked').value;store.set('h',me.tall);store.set('snd',soundOn());store.set('bob',$('bob').checked);audio();ac?.resume?.();G.mode='play';$('menu').hidden=true;$('hud').hidden=false;$('clock').hidden=$('jobs').hidden=G.free;$('hint').hidden=G.free||!!LV[G.lv].noHints;lock();el.parentNode.focus({preventScroll:true})}
 function begin(f){G.tut=!f&&!store.get('tut',false);setup(f);resume();$('jt').setAttribute('aria-expanded',false);say(tr(f?'freeStart':'gameStart'),6)}
-function finish(win){if(G.mode!=='play'||G.free)return;if(win&&Object.keys(need).some(k=>G.done[k]<need[k]))return;snd.bell();if(win){confetti(80);G.result=Math.max(1,Math.floor(G.left))}if(win&&G.left>(getBest()??0))store.set(bestKey(),G.left);menu('end',win)}
+function finish(win){if(G.mode!=='play'||G.free)return;if(win&&Object.keys(need).some(k=>G.done[k]<need[k]))return;snd.bell();if(win){confetti(80);G.result=Math.max(1,Math.floor(G.left));badge('firstWin');if(G.left/G.total>=.5){badge('stars3');if(G.roundLv==='hard')badge('hard3')}
+  if(G.roundLv==='daily'){const D=store.get('dailyWins',[]);if(!D.includes(G.roundDay)){D.push(G.roundDay);store.set('dailyWins',D.slice(-30))}badge('daily');if(D.length>=3)badge('daily3')}}if(win&&G.left>(getBest()??0))store.set(bestKey(),G.left);menu('end',win)}
 
 /* ---------- Input ---------- */
 const el=renderer.domElement;const turnBy=(dx,dy,k)=>{me.yaw-=dx*k;me.pitch=Math.max(-1.45,Math.min(1.4,me.pitch-dy*k))};
@@ -715,7 +723,7 @@ $('pause').onclick=()=>menu('pause');$('hint').onclick=()=>hint(!G.hint);
 $('codeI').addEventListener('input',codeInput);$('codeNo').onclick=()=>closeCode(false);$('codeGo').onclick=()=>{if($('codeGo').dataset.done)closeCode(true);else{G.mode='play';openCode()}};
 $('askNo').onclick=()=>closeAsk(false);$('askYes').onclick=()=>closeAsk(true);$('ask').addEventListener('pointerdown',e=>{if(e.target===$('ask'))closeAsk(false)});
 $('do').addEventListener('pointerdown',e=>{e.preventDefault();use()});$('throw').addEventListener('pointerdown',e=>{e.preventDefault();throwBall()});
-const PANELS=[['bset','pset'],['bkeys','pkeys'],['bboard','pboard']];
+const PANELS=[['bset','pset'],['bkeys','pkeys'],['bboard','pboard'],['bbadge','pbadge']];
 function openPanel(b,p,open=true){for(const[b2,p2]of PANELS){$(p2).hidden=true;$(b2).setAttribute('aria-expanded',false)}$(p).hidden=!open;$(b).setAttribute('aria-expanded',open)}
 for(const[b,p]of PANELS)$(b).onclick=()=>openPanel(b,p,$(p).hidden);
 $('save').addEventListener('submit',e=>{e.preventDefault();saveScore()});$('jt').onclick=()=>$('jt').setAttribute('aria-expanded',$('jt').getAttribute('aria-expanded')!=='true');
