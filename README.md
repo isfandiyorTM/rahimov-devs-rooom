@@ -29,6 +29,13 @@ To add a link:
    `5: {url: 'https://example.com', name: 'Coffee Uzbelas'},`
 3. Push the change. Posters without a link tell the player it is not added yet.
 
+## Without internet
+
+After the first visit the browser keeps a copy of the game (`sw.js`), so it opens even
+without internet. Each visit also fetches a fresh copy in the background, so a change you
+push, including new poster links, shows on a player's next visit after that. The shared
+leaderboard needs internet; without it the game shows the device's own top 10.
+
 ## Shared leaderboard
 
 Wins can be saved to a top 10 that every player sees, one for each level and one for
@@ -50,6 +57,7 @@ wordings we are least sure about.
 | `css/style.css` | All styles |
 | `js/lang.js` | Every text in Uzbek and English. Add a key to both languages |
 | `js/game.js` | The game: the room, jobs, throwing, sound, leaderboard, typing game |
+| `sw.js` | Keeps a copy of the game so it opens without internet |
 | `sites.js` | Links for the student posters |
 | `assets.js` | The poster photos, as pictures packed into one file |
 | `vendor/` | three.js, the 3D engine |

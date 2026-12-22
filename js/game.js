@@ -810,3 +810,6 @@ size();setup(false);cam.position.set(me.x,eye(),me.z);
 window.__game={openCode,closeCode,codeLine:()=>codeLine,getBoard,saveScore,posterList,posterAt,site,ask,closeAsk,sound:()=>({ctx:ac?.state,hall:hall?+hall.out.gain.value.toFixed(3):null,hum:hum?+hum.gain.value.toFixed(3):null,tickT:+tickT.toFixed(2)}),throwBall,fly,flying,showArc,G,me,cam,look,use,begin,menu,targets,push,free,items:()=>items,held:()=>held,boxes,chairs,greens,pcs,need,renderer,sitDown,keys,finish,move,block,THREE,scene};
 S.lights=true;relight();
 await step(100,'Ready');requestAnimationFrame(tick);$('load').remove();menu('menu');
+
+// keep a copy of the game so it opens without internet (see sw.js)
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
