@@ -40,7 +40,7 @@ fieldset{border:0;margin:0 0 18px;padding:0}legend{padding:0;margin-bottom:8px;f
 #bhead{display:block;margin-bottom:8px}#blist{margin:0;padding:0;list-style:none;counter-reset:r;display:grid;gap:2px}
 #blist li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 8px;border-radius:8px;counter-increment:r}
 #blist li::before{content:counter(r);color:var(--soft);font-weight:600}#blist li.me{background:#35c25f33}#blist b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#blist span{color:var(--soft);font-variant-numeric:tabular-nums}
-#menu #bempty{margin:0;font-size:15px;color:var(--soft)}
+#menu #bempty{margin:0;font-size:15px;color:var(--soft)}#boff{display:block;margin-top:8px;font-size:13px;color:var(--soft)}#boff[hidden]{display:none}#pub{font-weight:400;font-size:13px;color:var(--soft)}#saveB:disabled{opacity:.6}
 #keys{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0;font-size:14px;color:#d5ded9}
 #keys dt{font-weight:600;color:#fff}#keys dd{margin:0}
 #stars{font-size:46px;line-height:1;letter-spacing:4px;color:#ffd34d;margin-bottom:10px}#stars i{font-style:normal;color:#3b4842}

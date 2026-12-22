@@ -29,6 +29,13 @@ To add a link:
    `5: {url: 'https://example.com', name: 'Coffee Uzbelas'},`
 3. Push the change. Posters without a link tell the player it is not added yet.
 
+## Shared leaderboard
+
+Wins can be saved to a top 10 that every player sees, one for each level and one for
+each day's daily challenge. It runs on a small Vercel server; see
+[server/README.md](server/README.md), which also explains how to remove a score.
+Without internet the game shows the top 10 of the device instead.
+
 ## Translations
 
 All texts are in `js/lang.js`. [docs/TRANSLATIONS.md](docs/TRANSLATIONS.md) lists
@@ -46,6 +53,7 @@ wordings we are least sure about.
 | `sites.js` | Links for the student posters |
 | `assets.js` | The poster photos, as pictures packed into one file |
 | `vendor/` | three.js, the 3D engine |
+| `server/` | The shared leaderboard server, deployed on Vercel |
 | `docs/` | The numbered poster map and the translation sheet |
 
 ## Credits

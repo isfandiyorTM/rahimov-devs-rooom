@@ -455,13 +455,25 @@ try{for(const k of Object.keys(localStorage))if(/^bell-(best|board)-daily-/.test
 G.lv=LV[store.get('lvl')]?store.get('lvl'):'normal';G.total=300;
 const bestKey=()=>'best-'+tag(),getBest=()=>store.get(bestKey(),G.lv==='normal'?store.get('best',null):null);
 const boardKey=(k=tag())=>'board-'+k,getBoard=(k=tag())=>store.get(boardKey(k),[]);
-const fits=(t,k)=>{const L=getBoard(k);return L.length<10||t>L[L.length-1].t};
-function boardUI(hi=-1){const L=getBoard();$('bhead').textContent=tr('lbTitle',lvName());
-  $('blist').replaceChildren(...L.map((r,i)=>{const li=document.createElement('li'),n=document.createElement('b'),t=document.createElement('span');li.className=i===hi?'me':'';n.textContent=r.n;t.textContent=tr('leftShort',fmt(r.t));li.append(n,t);return li}));
+const fits=(t,k)=>{const L=getBoard(k),C=cloud[k]?.list;return L.length<10||t>L[L.length-1].t||!!C&&(C.length<10||t>C[C.length-1].t)};
+// the shared top 10 of every player, kept on a small Vercel server (see server/); the device's own top 10 is the fallback
+const SCORES='https://before-the-bell-scores.vercel.app/api/scores',cloud={};
+async function api(opt,q=''){const c=new AbortController(),t=setTimeout(()=>c.abort(),7000);try{const r=await fetch(SCORES+q,{...opt,signal:c.signal});return{status:r.status,data:await r.json().catch(()=>({}))}}finally{clearTimeout(t)}}
+async function fetchBoard(k){const c=cloud[k];if(c?.busy||c?.at>Date.now()-20000)return;cloud[k]={...c,busy:true};
+  try{const r=await api({},'?tag='+encodeURIComponent(k));if(r.status!==200||!Array.isArray(r.data.list))throw 0;cloud[k]={list:r.data.list,at:Date.now(),id:c?.id}}catch{cloud[k]={...c,busy:false,err:true,at:Date.now()}}
+  if(tag()===k)boardUI()}
+function boardUI(hi=-1){const k=tag(),c=cloud[k],C=c?.list,L=C||getBoard();fetchBoard(k);$('bhead').textContent=tr(C?'lbAll':'lbTitle',lvName());$('boff').hidden=!(c?.err&&!C);
+  $('blist').replaceChildren(...L.map((r,i)=>{const li=document.createElement('li'),n=document.createElement('b'),t=document.createElement('span');li.className=(C?r.id&&r.id===c.id:i===hi)?'me':'';n.textContent=r.n;t.textContent=tr('leftShort',fmt(r.t));li.append(n,t);return li}));
   $('bempty').textContent=tr('boardEmpty');$('bempty').hidden=L.length>0}
-function saveScore(){const name=($('nick').value.trim().replace(/\s+/g,' ')||tr('player')).slice(0,16),lv=G.roundLv,k=tag(lv,G.roundDay),t=G.result;store.set('nick',name);
+async function saveScore(){if($('saveB').disabled)return;const name=($('nick').value.trim().replace(/\s+/g,' ')||tr('player')).slice(0,16),lv=G.roundLv,k=tag(lv,G.roundDay),t=G.result;store.set('nick',name);
+  // the shared board first: it may turn the name down; without internet the score is still kept on this device
+  $('saveB').disabled=true;$('saveB').textContent=tr('saving');let up=null;
+  try{up=await api({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tag:k,t,n:name})})}catch{}
+  $('saveB').disabled=false;$('saveB').textContent=tr('save');
+  if(up?.status===400&&up.data.error==='rude'){$('mx').textContent=tr('nameRude');$('mx').hidden=false;$('nick').focus();return}
+  if(up?.status===200&&Array.isArray(up.data.list))cloud[k]={list:up.data.list,at:Date.now(),id:up.data.id};
   const L=getBoard(k),r={n:name,t,d:Date.now()};L.push(r);L.sort((a,b)=>b.t-a.t);L.length=Math.min(L.length,10);store.set(boardKey(k),L);G.saved=true;
-  G.lv=lv;store.set('lvl',lv);menu('end',true);openPanel('bboard','pboard');boardUI(L.indexOf(r));const at=L.indexOf(r)+1;$('mx').textContent=tr('placeMsg',at);$('mx').hidden=false;if(at===1)confetti(50)}
+  G.lv=lv;store.set('lvl',lv);menu('end',true);openPanel('bboard','pboard');boardUI(L.indexOf(r));const C=cloud[k]?.list,ci=C?C.findIndex(e=>e.id===cloud[k].id):-1,at=C?ci+1:L.indexOf(r)+1;if(at>0){$('mx').textContent=tr('placeMsg',at);$('mx').hidden=false}if(at===1)confetti(50)}
 function lvlUI(){for(const b of document.querySelectorAll('#lvl button')){b.setAttribute('aria-checked',b.dataset.lv===G.lv);b.lastChild.textContent=LV[b.dataset.lv].daily?tr('dailySmall'):tr('minutes',LV[b.dataset.lv].time/60)}}
 const names=k=>tr('job_'+k);
 function jobs(){const d=G.done;const open=Object.keys(need).filter(k=>d[k]<need[k]),k0=open.includes(G.now)?G.now:open[0];$('jn').textContent=k0?names(k0)+(need[k0]>1?` ${d[k0]}/${need[k0]}`:''):tr('allDone');$('jl').replaceChildren(...Object.keys(need).map(k=>{const l=document.createElement('li'),a=document.createElement('span');a.textContent=names(k);l.className=(d[k]>=need[k]?'ok':'')+(G.just===k?' just':'');l.append(a);if(need[k]>1){const b=document.createElement('b');b.textContent=`${d[k]}/${need[k]}`;l.append(b)}return l}));G.just=null}
@@ -633,7 +645,7 @@ function hint(v){G.hint=v;$('hint').setAttribute('aria-pressed',v)}
 
 /* ---------- Set up a round ---------- */
 function glowLight(){const lit=pcs.filter(p=>p.userData.on).length/pcs.length;glow.forEach(g=>g.intensity=lit*(S.lights?.15:.5))}
-function setup(isFree){const L=LV[G.lv];G.roundLv=G.lv;G.roundDay=today();roundRnd=L.daily&&!isFree?seeded(G.roundDay):Math.random;G.saved=false;G.free=isFree;G.total=G.left=isFree?300:L.time;shown=fmt(G.left);$('left').textContent=shown;$('clock').className='';need.chair=L.chair;need.trash=L.trash;G.now='light';Object.assign(G.done,{pc:0,chair:0,trash:0,lost:0,light:0,board:0});items.forEach(i=>i.o.removeFromParent());loose.clear();items=[];held=[];flying.length=0;streak=0;G.shots=0;G.teachDone=false;G.codeDone=false;G.teachTold=false;showHand();hint(!isFree&&!!L.hints);
+function setup(isFree){const L=LV[G.lv];G.roundLv=G.lv;G.roundDay=today();if(!isFree)fetchBoard(tag(G.lv,G.roundDay));roundRnd=L.daily&&!isFree?seeded(G.roundDay):Math.random;G.saved=false;G.free=isFree;G.total=G.left=isFree?300:L.time;shown=fmt(G.left);$('left').textContent=shown;$('clock').className='';need.chair=L.chair;need.trash=L.trash;G.now='light';Object.assign(G.done,{pc:0,chair:0,trash:0,lost:0,light:0,board:0});items.forEach(i=>i.o.removeFromParent());loose.clear();items=[];held=[];flying.length=0;streak=0;G.shots=0;G.teachDone=false;G.codeDone=false;G.teachTold=false;showHand();hint(!isFree&&!!L.hints);
   for(const c of chairs){const[x,z,r]=c.userData.home;c.userData.messy=false;c.position.set(x,0,z);c.rotation.y=r}
   pcs.forEach(p=>{setPc(p,isFree&&p!==board?Math.random()<.6:false)});Object.assign(me,{x:1.5,z:6.3,yaw:.22,pitch:-.04,vx:0,vz:0,duck:0,duckOn:false,sit:null,rise:0}); // first, so the mess never depends on where the player stoodsetPc(laptop,true);board.userData.mat=boardMat;if(isFree)setPc(board,true);ring.userData.on=false;S.lights=isFree;S.night=false;
   if(!isFree){for(const c of shuffle([...greens]).slice(0,need.chair)){const[x,z,r]=c.userData.home,o=.3+roundRnd()*.16;c.userData.messy=true;c.position.set(x+Math.sin(r)*o,0,z+Math.cos(r)*o);c.rotation.y=r+(roundRnd()<.5?-1:1)*(.35+roundRnd()*.6)}
@@ -674,7 +686,7 @@ let filling=false;function fill(){if(!touch||filling||!document.fullscreenEnable
 document.addEventListener('pointerup',e=>{if(e.pointerType==='touch')fill()},{capture:true,once:true});
 function resume(){fill();me.tall=+document.querySelector('[name=h]:checked').value;store.set('h',me.tall);store.set('snd',soundOn());store.set('bob',$('bob').checked);audio();ac?.resume?.();G.mode='play';$('menu').hidden=true;$('hud').hidden=false;$('clock').hidden=$('jobs').hidden=G.free;$('hint').hidden=G.free||!!LV[G.lv].noHints;lock();el.parentNode.focus({preventScroll:true})}
 function begin(f){G.tut=!f&&!store.get('tut',false);setup(f);resume();$('jt').setAttribute('aria-expanded',false);say(tr(f?'freeStart':'gameStart'),6)}
-function finish(win){if(G.mode!=='play'||G.free)return;if(win&&Object.keys(need).some(k=>G.done[k]<need[k]))return;snd.bell();if(win){confetti(80);G.result=Math.ceil(G.left)}if(win&&G.left>(getBest()??0))store.set(bestKey(),G.left);menu('end',win)}
+function finish(win){if(G.mode!=='play'||G.free)return;if(win&&Object.keys(need).some(k=>G.done[k]<need[k]))return;snd.bell();if(win){confetti(80);G.result=Math.max(1,Math.floor(G.left))}if(win&&G.left>(getBest()??0))store.set(bestKey(),G.left);menu('end',win)}
 
 /* ---------- Input ---------- */
 const el=renderer.domElement;const turnBy=(dx,dy,k)=>{me.yaw-=dx*k;me.pitch=Math.max(-1.45,Math.min(1.4,me.pitch-dy*k))};

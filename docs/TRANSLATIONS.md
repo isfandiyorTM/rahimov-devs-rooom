@@ -152,6 +152,11 @@ we are least sure about; please look at those first.
 | `save` | Save | Saqlash |  |
 | `player` | Player | O‘yinchi |  |
 | `lbTitle` | Top 10 on this device · Hard | Shu qurilmadagi eng yaxshi 10 · Qiyin | **Followed by the level name.** |
+| `lbAll` | Top 10 of all players · Normal | Barcha o‘yinchilar orasida eng yaxshi 10 · O‘rta | **The shared board of every player, followed by the level name.** |
+| `lbOffline` | The shared leaderboard could not be reached, so only this device’s results are shown. | Umumiy reytingga ulanib bo‘lmadi, shuning uchun faqat shu qurilmadagi natijalar ko‘rsatilmoqda. |  |
+| `nameRude` | Please choose another name. | Iltimos, boshqa ism tanlang. |  |
+| `namePublic` | All players will see this name. | Bu ismni barcha o‘yinchilar ko‘radi. |  |
+| `saving` | Saving… | Saqlanmoqda… |  |
 | `leftShort` | 2:15 left | 2:15 qoldi |  |
 | `boardEmpty` | No results yet. Finish a game to get on the board! | Hozircha natija yo‘q. O‘yinni tugatib, reytingga kiring! |  |
 | `placeMsg` | 🏆 You are number 3 on the leaderboard! | 🏆 Siz reytingda 3-o‘rindasiz! |  |

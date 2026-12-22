@@ -29,7 +29,7 @@
 <p id="mp"></p>
 <p id="mx" hidden></p>
 <button id="share" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 4.2 2.9 11.3c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.5zM9.6 14l8.9-5.6c.4-.3.8-.1.5.2l-7.4 6.7-.3 3.2z"/></svg><span data-t="shareTg">Share on Telegram</span></button>
-<form id="save" hidden><label for="nick" data-t="yourName">Your name</label><div class="row"><input id="nick" maxlength="16" autocomplete="nickname" enterkeyhint="done"><button id="saveB" data-t="save">Save</button></div></form>
+<form id="save" hidden><label for="nick" data-t="yourName">Your name</label><div class="row"><input id="nick" maxlength="16" autocomplete="nickname" enterkeyhint="done"><button id="saveB" data-t="save">Save</button></div><small id="pub" data-t="namePublic">All players will see this name.</small></form>
 <div id="lvl" class="lvl" role="radiogroup" aria-label="Level"><button data-lv="easy" role="radio"><b data-t="lvEasy">Easy</b><small></small></button><button data-lv="normal" role="radio"><b data-t="lvNormal">Normal</b><small></small></button><button data-lv="hard" role="radio"><b data-t="lvHard">Hard</b><small></small></button><button data-lv="daily" role="radio"><b data-t="lvDaily">Daily</b><small></small></button></div>
 <div class="go" id="go"></div>
 <div class="more">
@@ -51,7 +51,7 @@
 <div class="opts"><label data-tn="sound"><input type="checkbox" id="snd" checked>Sound</label><label data-tn="sway"><input type="checkbox" id="bob" checked>Walking sway</label></div>
 </div>
 <div class="panel" id="pkeys" hidden><dl id="keys"></dl></div>
-<div class="panel" id="pboard" hidden><b id="bhead"></b><ol id="blist"></ol><p id="bempty" hidden></p></div>
+<div class="panel" id="pboard" hidden><b id="bhead"></b><ol id="blist"></ol><p id="bempty" hidden></p><small id="boff" data-t="lbOffline" hidden></small></div>
 </div></div>
 <div id="fx" aria-hidden="true"></div>
 <div id="code" hidden role="dialog" aria-modal="true" aria-labelledby="codeT"><div class="card">
