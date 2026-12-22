@@ -27,6 +27,19 @@ To add a link:
    `5: {url: 'https://example.com', name: 'Coffee Uzbelas'},`
 3. Push the change. Posters without a link tell the player it is not added yet.
 
+## Files
+
+| File | What it holds |
+| --- | --- |
+| `index.html` | The page: menus, dialogs and the on-screen buttons |
+| `css/style.css` | All styles |
+| `js/lang.js` | Every text in Uzbek and English. Add a key to both languages |
+| `js/game.js` | The game: the room, jobs, throwing, sound, leaderboard, typing game |
+| `sites.js` | Links for the student posters |
+| `assets.js` | The poster photos, as pictures packed into one file |
+| `vendor/` | three.js, the 3D engine |
+| `docs/` | The numbered poster map |
+
 ## Credits
 
 3D engine: [three.js](https://threejs.org) (MIT licence, see

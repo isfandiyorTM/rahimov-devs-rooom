@@ -1,0 +1,91 @@
+/* ---------- Languages: Uzbek (default) and English. Add a key to both. ---------- */
+(()=>{
+const up=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const TXT={
+en:{
+ title:'Before the bell',
+ opening:'Opening the classroom',loadEngine:'Loading the 3D engine',loadControls:'Loading controls',loadDesks:'Placing desks, chairs and computers',loadPosters:'Hanging the posters',loadLights:'Switching on the lights',
+ engineFail:'The 3D engine did not load',engineFailText:'Check the internet connection, then reload this page.',
+ oopsTitle:'The picture stopped',oopsText:'The device ran out of graphics memory.',startAgain:'Start again',
+ showJobs:'Show all jobs',toBell:'to the bell',showHints:'Show hints',hintsKey:'Hints (H)',pause:'Pause',pauseKey:'Pause (Esc)',
+ seeAs:'See the room as',teacher:'Teacher',grade9:'Grade 9',grade5:'Grade 5',tall176:'1.76 m tall',tall165:'1.65 m tall',tall142:'1.42 m tall',sound:'Sound',sway:'Walking sway',
+ goal:m=>`The bell rings in ${m} minutes. Get the classroom ready!`,lvEasy:'Easy',lvNormal:'Normal',lvHard:'Hard',minutes:m=>`${m} min`,settings:'Settings',controls:'Controls',record:t=>`🏆 Best: finished with ${t} left`,
+ shotsStat:n=>`${n} paper ball${n>1?'s':''} thrown into the bin`,paused:'Paused',classReady:'The class is ready',bellRang:'The bell rang',takeTime:'Take your time.',
+ leftBefore:t=>`${t} left before the bell.`,finishedWith:t=>`You finished with ${t} left before the bell.`,newBest:'🏆 New record!',
+ notFinished:n=>`${n} job${n>1?'s were':' was'} not finished.`,hintTouch:'The light bulb button shows what is left.',hintKeys:'Hints (H) show what is left.',
+ stars:n=>`${n} of 3 stars`,
+ startGame:'Start the game',lookAround:'Just look around',carryOn:'Carry on',leave:'Leave',playAgain:'Play again',keepWalking:'Keep walking around',
+ keysTouch:[['Left thumb','walk, push to the edge to run'],['Right thumb','drag to look around'],['Green button','use what you look at'],['Throw button','throw a paper ball'],['Tap a thing','use it straight away']],
+ keysDesk:[['W A S D','walk, hold Shift to run'],['Mouse','look around'],['E or click','use what you look at'],['Q or right click','throw a paper ball'],['C','crouch'],['H','show hints'],['Esc','pause']],
+ job_light:'Turn on the lights',job_pc:'Switch on computers',job_chair:'Push in chairs',job_trash:'Bin the paper balls',job_lost:'Return lost things',job_board:'Start the smart board',job_win:'Close the windows',job_ring:'Turn off the ring light',job_air:'Turn off the air conditioner',airOn:'Turn on the air conditioner',airOff:'Turn off the air conditioner',
+ allDone:'All done',jobDone:j=>`${j}: done`,
+ standTouch:'Move the stick to stand up',standKeys:'Press a walking key to stand up',
+ pickBall:'Pick up the paper ball',pickUp:n=>`Pick up the ${n}`,toBinKeys:'Throw it at the blue bin by the door with Q, or carry it there',toBinTouch:'Throw it at the blue bin by the door, or carry it there',
+ throwOne:'Throw the paper ball',throwBtn:'Throw',hit:'In!',longShot:'Long shot! +5 s',bankShot:'Bank shot! +3 s',teacherShot:'Secret shot from the teacher’s desk! +10 s',teacherHint:'Try a shot from here!',streak:n=>`${n} in a row!`,miss:'Missed! Pick it up and try again',toTable:'Put it on the side table, under “Qoldirilgan buyumlar”',
+ laptopClose:'Close the laptop screen',laptopWake:'Wake the laptop',pcOff:'Turn off the computer',pcOn:'Turn on the computer',
+ nextSlide:'Next slide',boardOn:'Start the smart board',lightsOff:'Turn off the lights',lightsOn:'Turn on the lights',
+ throwBalls:n=>`Throw away ${n} paper ball${n>1?'s':''}`,leaveHere:l=>`Leave the ${l.join(' and ')} here`,
+ pushChair:'Push the chair in',sitDown:'Sit down',ringOff:'Turn off the ring light',ringOn:'Turn on the ring light',winOpen:'Open the window',winClose:'Close the window',
+ door:'Door',doorFree:'The corridor is not built yet. Stay and look around.',doorGame:'No time to leave, the lesson is about to start!',
+ lookCert:'Look at the certificate',certText:'A framed certificate, hung in the corner next to the new posters',
+ lookPosters:'Look at the posters',postersText:'60 websites made by the students of this class',lookNew:'Look at the new posters',newText:'11 more projects, and the leaderboard at the end',
+ dragLook:'Hold the mouse button and drag to look around',
+ freeStart:'Walk around. Sit at any desk to see what a student sees.',gameStart:'The light switch is on the wall behind you, left of the door as you face it',
+ writeCode:'Write code',sitCode:'Turn on the computer and try writing code!',codeT:'Type this line of HTML',codeS:'Then see it come alive on the smart board.',typo:'There is a typo, check it',codeOk:'Well done! Your code is on the smart board.',codeNew:'Another line',codeLook:'Look at the board',codeBonus:'Your code works! +10 s',resultTitle:'Your code in the browser',
+ codeLines:['<h1>Hello, world!</h1>','<p>I am learning HTML</p>','<button>Click me</button>','<h2>Rahimov Devs</h2>','<li>My first list</li>'],
+ board:'Leaderboard',yourName:'Your name for the leaderboard',save:'Save',player:'Player',lbTitle:l=>`Top 10 on this device · ${l}`,leftShort:t=>`${t} left`,boardEmpty:'No results yet. Finish a game to get on the board!',placeMsg:n=>`🏆 You are number ${n} on the leaderboard!`,
+ openPoster:n=>`Open project ${n}`,openNamed:s=>`Open “${s}”`,project:n=>`Project ${n}`,noLink:n=>`Project ${n} has no link yet`,openRD:'Open rahimovdevs.tech',askOpen:'Open this website?',askYes:'Open',askNo:'Cancel',askNote:'It opens in a new tab. The game waits for you here.',
+ guideLight:'Light switch',guideNext:'Well done! Now do the other jobs in the list at the top left',
+ boardTitle:'Your first web page',boardSub:'Type this in index.html, then open it in the browser',scrSite:'Websites built by our students',scrSiteBtn:'See projects',scrLesson:'HTML: tags and structure',scrMySite:'My first site',
+ items:{'water bottle':'water bottle',notebook:'notebook','pencil case':'pencil case'}
+},
+uz:{
+ title:'Qo‘ng‘iroqdan oldin',
+ opening:'Sinfxona ochilmoqda',loadEngine:'3D dvigatel yuklanmoqda',loadControls:'Boshqaruv yuklanmoqda',loadDesks:'Partalar, stullar va kompyuterlar joylanmoqda',loadPosters:'Plakatlar osilmoqda',loadLights:'Chiroqlar yoqilmoqda',
+ engineFail:'3D dvigatel yuklanmadi',engineFailText:'Internet aloqasini tekshiring va sahifani qayta yuklang.',
+ oopsTitle:'Tasvir to‘xtab qoldi',oopsText:'Qurilmada grafik xotira yetmay qoldi.',startAgain:'Qaytadan boshlash',
+ showJobs:'Barcha vazifalarni ko‘rsatish',toBell:'qo‘ng‘iroqqacha',showHints:'Maslahatlarni ko‘rsatish',hintsKey:'Maslahatlar (H)',pause:'Pauza',pauseKey:'Pauza (Esc)',
+ seeAs:'Xonani kim bo‘lib ko‘rasiz',teacher:'O‘qituvchi',grade9:'9-sinf',grade5:'5-sinf',tall176:'bo‘yi 1,76 m',tall165:'bo‘yi 1,65 m',tall142:'bo‘yi 1,42 m',sound:'Ovoz',sway:'Yurganda chayqalish',
+ goal:m=>`Qo‘ng‘iroqqa ${m} daqiqa qoldi. Sinfni darsga tayyorlang!`,lvEasy:'Oson',lvNormal:'O‘rta',lvHard:'Qiyin',minutes:m=>`${m} daqiqa`,settings:'Sozlamalar',controls:'Boshqaruv',record:t=>`🏆 Rekord: ${t} vaqt qolganda tugatilgan`,
+ shotsStat:n=>`Savatga ${n} ta qog‘oz otib tushirildi`,paused:'Pauza',classReady:'Sinf tayyor',bellRang:'Qo‘ng‘iroq chalindi',takeTime:'Shoshilmang.',
+ leftBefore:t=>`Qo‘ng‘iroqqacha ${t} qoldi.`,finishedWith:t=>`Qo‘ng‘iroqqacha ${t} qolganda tugatdingiz.`,newBest:'🏆 Yangi rekord!',
+ notFinished:n=>`${n} ta vazifa bajarilmay qoldi.`,hintTouch:'Nima qolganini lampochka tugmasi ko‘rsatadi.',hintKeys:'Nima qolganini maslahatlar (H) ko‘rsatadi.',
+ stars:n=>`3 tadan ${n} ta yulduz`,
+ startGame:'O‘yinni boshlash',lookAround:'Shunchaki aylanib ko‘rish',carryOn:'Davom etish',leave:'Chiqish',playAgain:'Yana o‘ynash',keepWalking:'Aylanishda davom etish',
+ keysTouch:[['Chap bosh barmoq','yurish, chetigacha sursangiz yugurasiz'],['O‘ng bosh barmoq','surib atrofga qarash'],['Yashil tugma','qarab turgan narsangizni ishlatish'],['Otish tugmasi','qog‘oz otish'],['Narsaga bosing','u darhol ishlatiladi']],
+ keysDesk:[['W A S D','yurish, yugurish uchun Shift ni bosib turing'],['Sichqoncha','atrofga qarash'],['E yoki bosish','qarab turgan narsangizni ishlatish'],['Q yoki o‘ng tugma','qog‘oz otish'],['C','cho‘kkalash'],['H','maslahatlarni ko‘rsatish'],['Esc','pauza']],
+ job_light:'Chiroqlarni yoqing',job_pc:'Kompyuterlarni yoqing',job_chair:'Stullarni joyiga suring',job_trash:'G‘ijim qog‘ozlarni tashlang',job_lost:'Yo‘qolgan narsalarni joyiga qo‘ying',job_board:'Smart doskani yoqing',job_win:'Derazalarni yoping',job_ring:'Halqa chiroqni o‘chiring',job_air:'Konditsionerni o‘chiring',airOn:'Konditsionerni yoqish',airOff:'Konditsionerni o‘chirish',
+ allDone:'Hammasi bajarildi',jobDone:j=>`${j}: bajarildi`,
+ standTouch:'Turish uchun dastakni suring',standKeys:'Turish uchun yurish tugmasini bosing',
+ pickBall:'G‘ijim qog‘ozni olish',pickUp:n=>`${up(n)}ni olish`,toBinKeys:'Uni eshik yonidagi ko‘k savatga Q bilan oting yoki olib borib tashlang',toBinTouch:'Uni eshik yonidagi ko‘k savatga oting yoki olib borib tashlang',
+ throwOne:'Qog‘ozni otish',throwBtn:'Otish',hit:'Tushdi!',longShot:'Uzoqdan! +5 s',bankShot:'Devordan qaytib tushdi! +3 s',teacherShot:'Sirli zarba: o‘qituvchi joyidan! +10 s',teacherHint:'Shu yerdan otib ko‘ring!',streak:n=>`Ketma-ket ${n} ta!`,miss:'Tegmadi! Olib, yana urinib ko‘ring',toTable:'Uni “Qoldirilgan buyumlar” yozuvi ostidagi yon stolga qo‘ying',
+ laptopClose:'Noutbuk ekranini yopish',laptopWake:'Noutbukni uyg‘otish',pcOff:'Kompyuterni o‘chirish',pcOn:'Kompyuterni yoqish',
+ nextSlide:'Keyingi slayd',boardOn:'Smart doskani yoqish',lightsOff:'Chiroqlarni o‘chirish',lightsOn:'Chiroqlarni yoqish',
+ throwBalls:n=>`${n} ta g‘ijim qog‘ozni tashlash`,leaveHere:l=>`${up(l.join(' va '))}ni shu yerga qo‘yish`,
+ pushChair:'Stulni joyiga surish',sitDown:'O‘tirish',ringOff:'Halqa chiroqni o‘chirish',ringOn:'Halqa chiroqni yoqish',winOpen:'Derazani ochish',winClose:'Derazani yopish',
+ door:'Eshik',doorFree:'Yo‘lak hali qurilmagan. Shu yerda qolib, atrofni tomosha qiling.',doorGame:'Chiqishga vaqt yo‘q, dars hozir boshlanadi!',
+ lookCert:'Sertifikatni ko‘rish',certText:'Yangi plakatlar yonida, burchakda osilgan ramkali sertifikat',
+ lookPosters:'Plakatlarni ko‘rish',postersText:'Shu sinf o‘quvchilari yaratgan 60 ta veb-sayt',lookNew:'Yangi plakatlarni ko‘rish',newText:'Yana 11 ta loyiha va oxirida reyting jadvali',
+ dragLook:'Atrofga qarash uchun sichqoncha tugmasini bosib turib suring',
+ freeStart:'Aylanib chiqing. O‘quvchi nimani ko‘rishini bilish uchun istalgan partaga o‘tiring.',gameStart:'Chiroq o‘chirgichi orqangizdagi devorda, eshikka qaraganingizda uning chap tomonida',
+ writeCode:'Kod yozish',sitCode:'Kompyuterni yoqing va kod yozib ko‘ring!',codeT:'Shu HTML qatorini yozing',codeS:'Keyin natijasini smart doskada ko‘rasiz.',typo:'Xato bor, tekshirib ko‘ring',codeOk:'Barakalla! Kodingiz natijasi smart doskada.',codeNew:'Boshqa qator',codeLook:'Doskaga qarash',codeBonus:'Kod ishladi! +10 s',resultTitle:'Kodingiz brauzerda',
+ codeLines:['<h1>Salom, dunyo!</h1>','<p>Men HTML yozaman</p>','<button>Bosing</button>','<h2>Rahimov Devs</h2>','<li>Mening saytim</li>'],
+ board:'Reyting',yourName:'Reyting uchun ismingiz',save:'Saqlash',player:'O‘yinchi',lbTitle:l=>`Shu qurilmadagi eng yaxshi 10 · ${l}`,leftShort:t=>`${t} qoldi`,boardEmpty:'Hozircha natija yo‘q. O‘yinni tugatib, reytingga kiring!',placeMsg:n=>`🏆 Siz reytingda ${n}-o‘rindasiz!`,
+ openPoster:n=>`${n}-loyihani ochish`,openNamed:s=>`“${s}” saytini ochish`,project:n=>`${n}-loyiha`,noLink:n=>`${n}-loyihaning havolasi hali qo‘shilmagan`,openRD:'rahimovdevs.tech saytini ochish',askOpen:'Bu veb-saytni ochaymi?',askYes:'Ochish',askNo:'Bekor qilish',askNote:'Sayt yangi oynada ochiladi. O‘yin sizni shu yerda kutib turadi.',
+ guideLight:'Chiroq o‘chirgichi',guideNext:'Barakalla! Endi yuqori chapdagi ro‘yxatdagi boshqa vazifalarni bajaring',
+ boardTitle:'Birinchi veb-sahifangiz',boardSub:'Buni index.html fayliga yozing va brauzerda oching',scrSite:'O‘quvchilarimiz yaratgan saytlar',scrSiteBtn:'Loyihalarni ko‘rish',scrLesson:'HTML: teglar va tuzilma',scrMySite:'Mening birinchi saytim',
+ items:{'water bottle':'suv idishi',notebook:'daftar','pencil case':'qalamdon'}
+}};
+let lang='uz';try{const s=JSON.parse(localStorage.getItem('bell-lang'));if(TXT[s])lang=s}catch{}
+window.tr=(k,...a)=>{const v=TXT[lang][k]??TXT.en[k];return typeof v==='function'?v(...a):v};
+window.itemName=n=>TXT[lang].items[n]??n;
+// put the chosen language into the page itself: everything marked with data-t, data-tn, data-ta or data-tt
+window.setLang=l=>{if(!TXT[l])return;lang=l;try{localStorage.setItem('bell-lang',JSON.stringify(l))}catch{}
+  document.documentElement.lang=l;document.title=tr('title');
+  for(const e of document.querySelectorAll('[data-t]'))e.textContent=tr(e.dataset.t);
+  for(const e of document.querySelectorAll('[data-tn]')){const n=[...e.childNodes].find(c=>c.nodeType===3&&c.nodeValue.trim());if(n)n.nodeValue=tr(e.dataset.tn)}
+  for(const e of document.querySelectorAll('[data-ta]'))e.setAttribute('aria-label',tr(e.dataset.ta));
+  for(const e of document.querySelectorAll('[data-tt]'))e.title=tr(e.dataset.tt);
+  for(const b of document.querySelectorAll('#lang button'))b.setAttribute('aria-pressed',b.dataset.l===l)};
+setLang(lang);
+})();
