@@ -154,7 +154,7 @@ en:{
  startGame:'Start the game',lookAround:'Just look around',carryOn:'Carry on',leave:'Leave',playAgain:'Play again',keepWalking:'Keep walking around',
  keysTouch:[['Left thumb','walk, push to the edge to run'],['Right thumb','drag to look around'],['Green button','use what you look at'],['Throw button','throw a paper ball'],['Tap a thing','use it straight away']],
  keysDesk:[['W A S D','walk, hold Shift to run'],['Mouse','look around'],['E or click','use what you look at'],['Q or right click','throw a paper ball'],['C','crouch'],['H','show hints'],['Esc','pause']],
- job_light:'Turn on the lights',job_pc:'Switch on computers',job_chair:'Push in chairs',job_trash:'Bin the paper balls',job_lost:'Return lost things',job_board:'Start the smart board',
+ job_light:'Turn on the lights',job_pc:'Switch on computers',job_chair:'Push in chairs',job_trash:'Bin the paper balls',job_lost:'Return lost things',job_board:'Start the smart board',job_win:'Close the windows',job_ring:'Turn off the ring light',job_air:'Turn off the air conditioner',airOn:'Turn on the air conditioner',airOff:'Turn off the air conditioner',
  allDone:'All done',jobDone:j=>`${j}: done`,
  standTouch:'Move the stick to stand up',standKeys:'Press a walking key to stand up',
  pickBall:'Pick up the paper ball',pickUp:n=>`Pick up the ${n}`,toBinKeys:'Throw it at the blue bin by the door with Q, or carry it there',toBinTouch:'Throw it at the blue bin by the door, or carry it there',
@@ -187,7 +187,7 @@ uz:{
  startGame:'O‘yinni boshlash',lookAround:'Shunchaki aylanib ko‘rish',carryOn:'Davom etish',leave:'Chiqish',playAgain:'Yana o‘ynash',keepWalking:'Aylanishda davom etish',
  keysTouch:[['Chap bosh barmoq','yurish, chetigacha sursangiz yugurasiz'],['O‘ng bosh barmoq','surib atrofga qarash'],['Yashil tugma','qarab turgan narsangizni ishlatish'],['Otish tugmasi','qog‘oz otish'],['Narsaga bosing','u darhol ishlatiladi']],
  keysDesk:[['W A S D','yurish, yugurish uchun Shift ni bosib turing'],['Sichqoncha','atrofga qarash'],['E yoki bosish','qarab turgan narsangizni ishlatish'],['Q yoki o‘ng tugma','qog‘oz otish'],['C','cho‘kkalash'],['H','maslahatlarni ko‘rsatish'],['Esc','pauza']],
- job_light:'Chiroqlarni yoqing',job_pc:'Kompyuterlarni yoqing',job_chair:'Stullarni joyiga suring',job_trash:'G‘ijim qog‘ozlarni tashlang',job_lost:'Yo‘qolgan narsalarni joyiga qo‘ying',job_board:'Smart doskani yoqing',
+ job_light:'Chiroqlarni yoqing',job_pc:'Kompyuterlarni yoqing',job_chair:'Stullarni joyiga suring',job_trash:'G‘ijim qog‘ozlarni tashlang',job_lost:'Yo‘qolgan narsalarni joyiga qo‘ying',job_board:'Smart doskani yoqing',job_win:'Derazalarni yoping',job_ring:'Halqa chiroqni o‘chiring',job_air:'Konditsionerni o‘chiring',airOn:'Konditsionerni yoqish',airOff:'Konditsionerni o‘chirish',
  allDone:'Hammasi bajarildi',jobDone:j=>`${j}: bajarildi`,
  standTouch:'Turish uchun dastakni suring',standKeys:'Turish uchun yurish tugmasini bosing',
  pickBall:'G‘ijim qog‘ozni olish',pickUp:n=>`${up(n)}ni olish`,toBinKeys:'Uni eshik yonidagi ko‘k savatga Q bilan oting yoki olib borib tashlang',toBinTouch:'Uni eshik yonidagi ko‘k savatga oting yoki olib borib tashlang',
@@ -614,7 +614,10 @@ room.updateMatrixWorld(true);
 const boxOf=(o,e=.03)=>new THREE.Box3().setFromObject(o).expandByScalar(e);
 const boxes={pc:new Map(pcs.map(p=>[p,boxOf(p===laptop||p===board?p:p.children[0],.02)])),ring:boxOf(ring,-.0),door:boxOf(doorG),bin:null,sash:new Map(sashes.map(s=>[s,boxOf(s,.05)])),
  sw:boxOf(shell['Front wall'].getObjectByName('Light switch').children.find(m=>m.material===M.white),.05),table:new THREE.Box3(V(-2.56,.7,5.52),V(-1.78,1.0,6.86)),lost:new THREE.Box3(V(-2.33,1.46,7.02),V(-2.08,1.79,7.12)),posters:boxOf(shell['Poster wall'].getObjectByName('Student posters'),0),news:boxOf(shell['Right wall'].getObjectByName('New posters'),0),cert:boxOf(shell['Right wall'].getObjectByName('Certificate'))};
-boxes.bin=boxOf(room.getObjectByName('Waste bin'),.05);boxes.ring.min.y=1.45;
+boxes.bin=boxOf(room.getObjectByName('Waste bin'),.05);
+const aircon=shell['Poster wall'].getObjectByName('Air conditioner'),ledOn=new THREE.MeshBasicMaterial({color:'#3dff6e',toneMapped:false}),ledOff=new THREE.MeshBasicMaterial({color:'#2a302d'});
+aircon.userData.led=new THREE.Mesh(new THREE.CircleGeometry(.009,16),ledOff);aircon.userData.led.position.set(-1.77+.36,2.79,.2232);aircon.add(aircon.userData.led);aircon.userData.on=false;aircon.updateMatrixWorld(true);boxes.air=boxOf(aircon,.03);
+function setAir(on){aircon.userData.on=on;aircon.userData.led.material=on?ledOn:ledOff}boxes.ring.min.y=1.45;
 
 /* fewer draw calls: everything that never moves is merged by material */
 {const keep=new Set([...chairs,...Object.values(shell)]),swap=new Set([...pcs.map(p=>p.userData.scr),ring.userData.lamp]),by=new Map(),gone=[];
@@ -638,6 +641,8 @@ let ac=null,noise=null;const soundOn=()=>$('snd').checked;
 function audio(){if(ac||!soundOn())return;try{ac=new AudioContext();noise=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}catch{ac=null}}
 function hiss(f,t,v,q=1){if(!ac||!soundOn())return;const s=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain(),n=ac.currentTime;s.buffer=noise;b.type='bandpass';b.frequency.value=f;b.Q.value=q;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0001,n+t);s.connect(b).connect(g).connect(ac.destination);s.start(n,Math.random()*.8,t)}
 function tone(f,t,v,d=0,type='sine'){if(!ac||!soundOn())return;const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+d;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(v,n+.012);g.gain.exponentialRampToValueAtTime(.0001,n+t);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+t+.05)}
+let hum=null;function humming(dt){if(!ac||!soundOn()){return}if(!hum){const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=noise;s.loop=true;f.type='lowpass';f.frequency.value=380;g.gain.value=0;s.connect(f).connect(g).connect(ac.destination);s.start();hum=g}
+  const d=Math.hypot(me.x+1.77,me.z-.3),v=aircon.userData.on&&G.mode==='play'?.07/(1+d*.6):0;hum.gain.setTargetAtTime(v,ac.currentTime,.25)}
 const snd={step:()=>{hiss(190+Math.random()*90,.09,.34,.8);hiss(1500,.03,.035)},click:()=>hiss(2600,.03,.3,2),pc:()=>{tone(523,.16,.07);tone(784,.24,.07,.09)},chair:()=>{hiss(420,.32,.3,3);hiss(900,.2,.1,5)},paper:()=>{for(let i=0;i<5;i++)setTimeout(()=>hiss(3200+Math.random()*2200,.04,.16,1),i*38)},drop:()=>{hiss(320,.12,.4,1);tone(180,.1,.08)},done:()=>[660,880,1109].forEach((f,i)=>tone(f,.3,.08,i*.09)),
  bell:()=>{for(let i=0;i<26;i++){tone(1180,.09,.09,i*.075,'square');tone(1770,.07,.04,i*.075+.03)}}};
 
@@ -657,7 +662,9 @@ function check(k,quiet){G.now=k;const d=G.done[k],was=G.was?.[k]??0,full=d>=need
 function pop(t,c=''){const b=$('pops'),e=document.createElement('div');e.className='pop '+c;e.textContent=t;b.append(e);while(b.children.length>3)b.firstChild.remove();setTimeout(()=>e.remove(),1300)}
 function confetti(n){if(calm)return;for(let i=0;i<n;i++){const s=document.createElement('i'),a=Math.random()*Math.PI*2,r=90+Math.random()*220;
   s.style.cssText=`--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r-80}px;--r:${Math.random()*720-360}deg;background:${pick(['#35c25f','#ffd34d','#ffffff','#5aa8ff','#ff7a59'])};animation-delay:${Math.random()*.1}s`;$('fx').append(s);setTimeout(()=>s.remove(),1500)}}
-function count(){G.done.pc=stat.filter(p=>p.userData.on).length;G.done.chair=need.chair-greens.filter(c=>c.userData.messy).length;G.done.light=+S.lights;G.done.board=+board.userData.on}
+const EXTRA=['win','ring','air'];
+function count(){G.done.pc=stat.filter(p=>p.userData.on).length;G.done.chair=need.chair-greens.filter(c=>c.userData.messy).length;G.done.light=+S.lights;G.done.board=+board.userData.on;
+  if(need.win)G.done.win=Math.max(0,need.win-sashes.filter(s=>!s.userData.shut).length);if(need.ring)G.done.ring=+!ring.userData.on;if(need.air)G.done.air=+!aircon.userData.on}
 
 /* ---------- Player ---------- */
 const me={x:1.55,z:6.35,yaw:.2,pitch:-.03,vx:0,vz:0,duck:0,duckOn:false,walk:0,sit:null,tall:1.76,t:0},R=.19;
@@ -703,8 +710,9 @@ function targets(){const L=[];
   if(rubbish())L.push({box:boxes.bin,near:.12,label:tr('throwBalls',rubbish()),use(){G.done.trash+=rubbish();held=held.filter(h=>h.kind!=='rubbish');showHand();snd.drop();check('trash')}});
   if(lostHeld())for(const b of[boxes.table,boxes.lost])L.push({box:b,near:.1,label:tr('leaveHere',held.filter(h=>h.kind==='lost').map(h=>window.itemName(h.name))),use(){for(const h of held.filter(h=>h.kind==='lost')){h.o.position.set(-2.0-.0*G.done.lost,DESK,5.75+G.done.lost*.27);h.o.rotation.set(0,.3,0);loose.add(h.o);G.done.lost++}held=held.filter(h=>h.kind!=='lost');showHand();snd.drop();renderer.shadowMap.needsUpdate=true;check('lost')}});
   for(const c of chairs)if(c!==me.sit&&!c.userData.busy)L.push({box:boxes.chair.get(c),label:tr(c.userData.messy?'pushChair':'sitDown'),use(){if(c.userData.messy){const[x,z,r]=c.userData.home;c.userData.messy=false;snd.chair();slideTo(c,x,z,r,()=>boxes.chair.set(c,chairBox(c)));count();check('chair')}else sitDown(c)}});
-  L.push({box:boxes.ring,near:.06,label:tr(ring.userData.on?'ringOff':'ringOn'),use(){ring.userData.on=!ring.userData.on;relight();snd.click()}});
-  for(const s of sashes)L.push({box:boxes.sash.get(s),label:tr(s.userData.shut?'winOpen':'winClose'),use(){s.userData.shut=!s.userData.shut;swing(s,'x',s.userData.shut?0:-s.userData.open);snd.click()}});
+  L.push({box:boxes.ring,near:.06,label:tr(ring.userData.on?'ringOff':'ringOn'),use(){ring.userData.on=!ring.userData.on;relight();snd.click();if(need.ring){count();check('ring')}}});
+  L.push({box:boxes.air,near:.08,label:tr(aircon.userData.on?'airOff':'airOn'),use(){setAir(!aircon.userData.on);snd.click();if(aircon.userData.on)tone(1568,.12,.05);if(need.air){count();check('air')}}});
+  for(const s of sashes)L.push({box:boxes.sash.get(s),label:tr(s.userData.shut?'winOpen':'winClose'),use(){s.userData.shut=!s.userData.shut;swing(s,'x',s.userData.shut?0:-s.userData.open);snd.click();if(need.win){count();check('win')}}});
   L.push({box:boxes.door,label:tr('door'),use(){say(tr(G.free?'doorFree':'doorGame'))}});
   L.push({box:boxes.cert,label:tr('lookCert'),use(){say(tr('certText'))}});
   L.push({box:boxes.posters,label:tr('lookPosters'),far:3,use(){say(tr('postersText'))}},{box:boxes.news,label:tr('lookNew'),use(){say(tr('newText'))}});
@@ -760,7 +768,7 @@ const mark=new THREE.Box3Helper(new THREE.Box3(),'#35c25f');mark.visible=false;m
 
 /* ---------- Hints ---------- */
 const spots=[];
-function hints(){const L=[],d=G.done;if(G.hint){if(d.light<1)L.push(boxes.sw);items.forEach(i=>L.push(i.box));greens.filter(c=>c.userData.messy).forEach(c=>L.push(boxes.chair.get(c)));if(rubbish())L.push(boxes.bin);if(lostHeld())L.push(boxes.table);if(d.pc<need.pc)stat.filter(p=>!p.userData.on).forEach(p=>L.push(boxes.pc.get(p)));if(d.board<1)L.push(boxes.pc.get(board))}
+function hints(){const L=[],d=G.done;if(G.hint){if(d.light<1)L.push(boxes.sw);items.forEach(i=>L.push(i.box));greens.filter(c=>c.userData.messy).forEach(c=>L.push(boxes.chair.get(c)));if(rubbish())L.push(boxes.bin);if(lostHeld())L.push(boxes.table);if(d.pc<need.pc)stat.filter(p=>!p.userData.on).forEach(p=>L.push(boxes.pc.get(p)));if(d.board<1)L.push(boxes.pc.get(board));if(need.win)sashes.filter(s=>!s.userData.shut).forEach(s=>L.push(boxes.sash.get(s)));if(need.ring&&ring.userData.on)L.push(boxes.ring);if(need.air&&aircon.userData.on)L.push(boxes.air)}
   while(spots.length<L.length){const s=document.createElement('span');$('labels').append(s);spots.push(s)}
   spots.forEach((s,i)=>{const b=L[i];if(!b){s.style.visibility='hidden';return}b.getCenter(tmp);tmp.y=b.max.y+.08;tmp.project(cam);const v=tmp.z<1&&Math.abs(tmp.x)<1&&Math.abs(tmp.y)<1;s.style.visibility=v?'visible':'hidden';if(v)s.style.transform=`translate(${(tmp.x+1)/2*innerWidth}px,${(1-tmp.y)/2*innerHeight}px)`})}
 function guide(){const e=$('guide'),on=G.mode==='play'&&!G.free&&G.tut&&G.done.light<1&&!me.sit;e.hidden=!on;if(!on)return;
@@ -779,12 +787,19 @@ function setup(isFree){const L=LV[G.lv];G.free=isFree;G.total=G.left=isFree?300:
     for(let n=0,g=0;n<need.trash&&g<900;g++){const x=(Math.random()-.5)*(W-.8),z=.9+Math.random()*(D-1.7);if(!free(x,z,.13)||items.some(i=>Math.hypot(i.o.position.x-x,i.o.position.z-z)<.9)||chairs.some(c=>Math.hypot(c.position.x-x,c.position.z-z)<.36)||Math.hypot(me.x-x,me.z-z)<.8)continue;const o=new THREE.Mesh(ballGeo,ballMat);o.position.set(x,.036,z);o.rotation.set(Math.random()*6,Math.random()*6,0);o.castShadow=true;loose.add(o);items.push({kind:'rubbish',o,box:boxOf(o,.05)});n++}need.trash=items.length;
     const desks=shuffle([...stat]);lostKinds.forEach(([name,make],i)=>{const o=make(),p=desks[i];(L.hide?tmp.set(-.12,.002,.12):tmp.set(-.3,DESK+.002,-.08)).applyAxisAngle(V(0,1,0),p.rotation.y);o.position.copy(p.position).add(tmp);o.rotation.y=p.rotation.y+Math.random();loose.add(o);loose.updateMatrixWorld(true);items.push({kind:'lost',name,make,o,box:boxOf(o,.03)})})}
   room.updateMatrixWorld(true);chairs.forEach(c=>boxes.chair.set(c,chairBox(c)));
-  Object.assign(me,{x:1.5,z:6.3,yaw:.22,pitch:-.04,vx:0,vz:0,duck:0,duckOn:false,sit:null,rise:0});keys.clear();relight();count();G.was={...G.done};jobs()}
+  Object.assign(me,{x:1.5,z:6.3,yaw:.22,pitch:-.04,vx:0,vz:0,duck:0,duckOn:false,sit:null,rise:0});keys.clear();
+  // a different mess every round: one to three surprise jobs
+  for(const k of EXTRA){delete need[k];delete G.done[k]}setAir(false);
+  for(const s of sashes){s.userData.shut=!isFree;s.rotation.x=isFree?-s.userData.open:0}
+  if(!isFree){const n={easy:1,normal:1+(Math.random()<.5),hard:2+(Math.random()<.5)}[G.lv];for(const k of shuffle([...EXTRA]).slice(0,n)){need[k]=1;G.done[k]=0;
+    if(k==='win'){const open=shuffle([...sashes]).slice(0,2+(Math.random()<.5));open.forEach(s=>{s.userData.shut=false;s.rotation.x=-s.userData.open});need.win=open.length}
+    if(k==='ring')ring.userData.on=true;if(k==='air')setAir(true)}}
+  relight();count();G.was={...G.done};jobs()}
 
 /* ---------- Menu, pause and result ---------- */
 const keysHelp=()=>$('keys').innerHTML=tr(touch?'keysTouch':'keysDesk').map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
 const fmt=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
-function menu(kind,win){G.mode=kind;G.win=win;document.exitPointerLock?.();$('menu').hidden=false;$('hud').hidden=kind!=='pause';$('stars').hidden=kind!=='end';mark.visible=false;keys.clear();sid=null;thumb=null;drag=null;st.style.left=st.style.bottom='';stick(0,0);
+function menu(kind,win){G.mode=kind;hum?.gain.setTargetAtTime(0,ac.currentTime,.1);G.win=win;document.exitPointerLock?.();$('menu').hidden=false;$('hud').hidden=kind!=='pause';$('stars').hidden=kind!=='end';mark.visible=false;keys.clear();sid=null;thumb=null;drag=null;st.style.left=st.style.bottom='';stick(0,0);
   const best=getBest(),B={menu:[[tr('startGame'),()=>begin(false)],[tr('lookAround'),()=>begin(true)]],pause:[[tr('carryOn'),resume],[tr(G.free?'startGame':'startAgain'),()=>begin(false)],[tr(G.free?'leave':'lookAround'),()=>G.free?menu('menu'):begin(true)]],end:[[tr('playAgain'),()=>begin(false)],[tr('keepWalking'),()=>{G.free=true;resume()}]]}[kind];
   $('mt').textContent=tr(kind==='menu'?'title':kind==='pause'?'paused':win?'classReady':'bellRang');
   const jobsLeft=Object.keys(need).filter(k=>G.done[k]<need[k]).length;
@@ -840,7 +855,7 @@ function setTouch(v){touch=v;document.body.classList.toggle('touch',v);st.hidden
 setTouch(touch);
 function setLang(l){window.setLang(l);live.forEach(f=>f());keysHelp();jobs();if(G.mode!=='play')menu(G.mode,G.win);$('say').hidden=true}
 for(const b of document.querySelectorAll('#lang button'))b.onclick=()=>setLang(b.dataset.l);
-for(const b of document.querySelectorAll('#lvl button'))b.onclick=()=>{G.lv=b.dataset.lv;store.set('lvl',G.lv);menu(G.mode,G.win)};
+for(const b of document.querySelectorAll('#lvl button'))b.onclick=()=>{G.lv=b.dataset.lv;store.set('lvl',G.lv);if(G.mode!=='play')menu(G.mode,G.win)};
 addEventListener('pointerdown',e=>{if((e.pointerType==='touch')!==touch&&e.pointerType!=='pen')setTouch(e.pointerType==='touch')},true);
 el.addEventListener('webglcontextlost',e=>{e.preventDefault();if(G.mode==='play')menu('pause');$('oops').hidden=false});$('again').onclick=()=>location.reload();
 for(const i of document.querySelectorAll('[name=h]'))if(+i.value===store.get('h',1.76))i.checked=true;
@@ -853,7 +868,7 @@ function size(){renderer.setSize(innerWidth,innerHeight,false);cam.aspect=innerW
 addEventListener('resize',size);addEventListener('orientationchange',()=>setTimeout(size,250));
 let last=0;
 function tick(n){const raw=(n-last)/1000,dt=Math.min(.12,Math.max(.001,raw));last=n;
-  if(G.mode==='play'){for(let q=dt;q>1e-4&&G.mode==='play';q-=.03)move(Math.min(q,.03));fly(dt);
+  if(G.mode==='play'){for(let q=dt;q>1e-4&&G.mode==='play';q-=.03)move(Math.min(q,.03));fly(dt);humming(dt);
     if(!G.free){G.left=Math.max(0,G.left-Math.min(raw,.25));const t=fmt(Math.ceil(G.left));if(t!==shown){shown=t;$('left').textContent=t;$('clock').className=G.left<=60?'late':'';if(G.left<=10&&G.left>0)tone(990,.06,.05)}if(G.left<=0)finish(false)}
     if(sayT>0&&(sayT-=dt)<=0)$('say').hidden=true;
     // drop the picture size a little when the device is slow
