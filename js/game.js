@@ -21,9 +21,14 @@ let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647, jit=a=>(rnd(
 /* ---------- Renderer ---------- */
 const phone=matchMedia('(pointer:coarse)').matches;
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio,phone?1.5:2));
+// Built-in graphics (Intel UHD, basic Radeon, phones) slow down badly with four soft shadow-casting lights:
+// there they get two lights with simple shadows and no extra sharpness. Decide once, before anything is drawn:
+// changing shadows later makes the browser rebuild every material, a freeze of several seconds.
+const gpu=(()=>{try{const g=renderer.getContext(),e=g.getExtension('WEBGL_debug_renderer_info');return g.getParameter(e?e.UNMASKED_RENDERER_WEBGL:g.RENDERER)||''}catch{return''}})();
+const weak=phone||/intel|uhd|iris|hd graphics|radeon\(tm\) graphics|vega|mali|adreno|powervr|swiftshader|llvmpipe|basic render/i.test(gpu)&&!/nvidia|geforce|quadro|radeon rx|radeon pro|\barc\b/i.test(gpu);
+renderer.setPixelRatio(Math.min(devicePixelRatio,phone?1.5:weak?1:2));
 renderer.toneMapping=THREE.NeutralToneMapping;
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=weak?THREE.BasicShadowMap:THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
 $('stage').append(renderer.domElement);
 const scene=new THREE.Scene();scene.background=new THREE.Color('#0f1513');
 const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
@@ -370,7 +375,7 @@ const lamps=[];M.halo.map=tex(canvas(128,128,g=>{const k=g.createRadialGradient(
 /* ---------- Light ---------- */
 await step(92,tr('loadLights'));
 const hemi=new THREE.HemisphereLight('#ffffff','#d6d2c4',1);scene.add(hemi);
-const bulbs=[[-1.3,1.42],[1.1,1.42],[-1.3,5.02],[1.1,5.02]].map(([x,z])=>{const l=new THREE.PointLight('#fffdf8',1,0,2);l.position.set(x,H-.06,z);l.castShadow=true;l.shadow.mapSize.set(phone?512:1024,phone?512:1024);l.shadow.radius=5;l.shadow.bias=-.004;l.shadow.normalBias=.012;l.shadow.camera.near=.1;l.shadow.camera.far=9;l.shadow.intensity=.8;scene.add(l);return l});
+const bulbs=[[-1.3,1.42],[1.1,1.42],[-1.3,5.02],[1.1,5.02]].map(([x,z],i)=>{const l=new THREE.PointLight('#fffdf8',1,0,2);l.position.set(x,H-.06,z);l.castShadow=!weak||i===1||i===2;l.shadow.mapSize.set(phone?512:1024,phone?512:1024);l.shadow.radius=5;l.shadow.bias=-.004;l.shadow.normalBias=.012;l.shadow.camera.near=.1;l.shadow.camera.far=9;l.shadow.intensity=.8;scene.add(l);return l});
 const glow=[[0,1.3,1],[-1.6,1.2,3.3],[1.5,1.2,3.6]].map(p=>{const l=new THREE.PointLight('#a9c8ff',0,5,2);l.position.set(...p);scene.add(l);return l});
 const ringL=new THREE.PointLight('#ffffff',0,6,2);ringL.position.set(-1.78,1.71,6.6);scene.add(ringL);
 const S={lights:true,screens:false,night:false,labels:false,measure:false};
@@ -708,7 +713,7 @@ for(const i of document.querySelectorAll('[name=h]'))if(+i.value===store.get('h'
 $('snd').checked=store.get('snd',true);$('bob').checked=store.get('bob',!calm);
 
 /* ---------- Main loop ---------- */
-let simple=false,ratio=renderer.getPixelRatio(),slow=0,frames=0,shown='';
+let ratio=renderer.getPixelRatio(),slow=0,frames=0,shown='';
 function size(){renderer.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.fov=cam.aspect>=1?66:Math.min(104,2*Math.atan(Math.tan(32*Math.PI/180)/cam.aspect)*180/Math.PI); // upright screens: keep 64 degrees across, as far as it stays natural
   cam.updateProjectionMatrix()}
 addEventListener('resize',size);addEventListener('orientationchange',()=>setTimeout(size,250));
@@ -718,7 +723,7 @@ function tick(n){const raw=(n-last)/1000,dt=Math.min(.12,Math.max(.001,raw));las
     if(!G.free){G.left=Math.max(0,G.left-Math.min(raw,.25));const t=fmt(Math.ceil(G.left));if(t!==shown){shown=t;$('left').textContent=t;$('clock').className=G.left<=60?'late':'';if(G.left<=10&&G.left>0)tone(990,.06,.05)}if(G.left<=0)finish(false)}
     if(sayT>0&&(sayT-=dt)<=0)$('say').hidden=true;
     // drop the picture size a little when the device is slow
-    frames++;slow+=raw>.03?1:0;if(frames>=50){if(slow>28){if(ratio>.8){ratio=Math.max(.8,ratio*.82);renderer.setPixelRatio(ratio);size()}else if(!simple){simple=true;bulbs.forEach((b,i)=>{b.castShadow=i===1||i===2});renderer.shadowMap.needsUpdate=true}else if(ratio>.6){ratio=.6;renderer.setPixelRatio(ratio);size()}}frames=slow=0}}
+    frames++;slow+=raw>.03?1:0;if(frames>=50){if(slow>28&&ratio>.6){ratio=Math.max(.6,ratio*.82);renderer.setPixelRatio(ratio);size()}frames=slow=0}}
   cam.quaternion.setFromEuler(new THREE.Euler(me.pitch,me.yaw,0,'YXZ'));cam.updateMatrixWorld();
   if(G.mode==='play'){aim=look();const can=rubbish()>0&&!me.sit,lab=aim?.label||(can?tr('throwOne'):'');$('dot').className=aim?'on':'';if($('act').dataset.l!==lab){$('act').dataset.l=lab;$('act').innerHTML='<kbd>E</kbd>';$('act').append(lab);$('do').textContent=lab}$('act').hidden=!lab;$('do').hidden=!touch||!aim;$('throw').hidden=!touch||!can;$('throw').classList.toggle('on',showArc(can));mark.visible=!!aim&&aim.box!==boxes.posters&&aim.box!==boxes.news;if(aim)mark.box.copy(aim.box)}
   guide();if(G.mode!=='play')arc.visible=false;if(G.mode!=='end'||frames%2===0)renderer.render(scene,cam);hints();requestAnimationFrame(tick)}
