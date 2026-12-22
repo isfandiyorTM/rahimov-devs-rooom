@@ -25,7 +25,9 @@ const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-per
 // there they get two lights with simple shadows and no extra sharpness. Decide once, before anything is drawn:
 // changing shadows later makes the browser rebuild every material, a freeze of several seconds.
 const gpu=(()=>{try{const g=renderer.getContext(),e=g.getExtension('WEBGL_debug_renderer_info');return g.getParameter(e?e.UNMASKED_RENDERER_WEBGL:g.RENDERER)||''}catch{return''}})();
-const weak=phone||/intel|uhd|iris|hd graphics|radeon\(tm\) graphics|vega|mali|adreno|powervr|swiftshader|llvmpipe|basic render/i.test(gpu)&&!/nvidia|geforce|quadro|radeon rx|radeon pro|\barc\b/i.test(gpu);
+const gfx=(()=>{try{return JSON.parse(localStorage.getItem('bell-gfx'))||'auto'}catch{return'auto'}})(); // Settings → Graphics
+const seen=phone||/intel|uhd|iris|hd graphics|radeon\(tm\) graphics|vega|mali|adreno|powervr|swiftshader|llvmpipe|basic render/i.test(gpu)&&!/nvidia|geforce|quadro|radeon rx|radeon pro|\barc\b/i.test(gpu);
+const weak=gfx==='low'||gfx!=='high'&&seen;
 renderer.setPixelRatio(Math.min(devicePixelRatio,phone?1.5:weak?1:2));
 renderer.toneMapping=THREE.NeutralToneMapping;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=weak?THREE.BasicShadowMap:THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
@@ -707,6 +709,10 @@ const sm=e=>{if(e.pointerId===sid)stickTo(e.clientX,e.clientY)};
 st.addEventListener('pointerdown',e=>{if(thumb)return;sid=e.pointerId;st.setPointerCapture(sid);sm(e)});st.addEventListener('pointermove',sm);for(const k of['pointerup','pointercancel'])st.addEventListener(k,e=>{if(e.pointerId===sid){sid=null;stick(0,0)}});
 function setTouch(v){touch=v;document.body.classList.toggle('touch',v);st.hidden=!v;keysHelp();if(v&&document.pointerLockElement){dragLook=true;document.exitPointerLock()}}
 setTouch(touch);
+// the graphics choice is made before the first frame, so a change reloads the page
+for(const i of document.querySelectorAll('[name=g]')){i.checked=i.value===gfx;i.onchange=()=>{store.set('gfx',i.value);try{sessionStorage.setItem('bell-gfx-open','1')}catch{}location.reload()}}
+try{if(sessionStorage.getItem('bell-gfx-open')){sessionStorage.removeItem('bell-gfx-open');openPanel('bset','pset')}}catch{}
+live.push(()=>$('gfxA').textContent=tr('gfxAutoS',seen));live.at(-1)();
 function setLang(l){window.setLang(l);live.forEach(f=>f());keysHelp();jobs();if(G.mode!=='play')menu(G.mode,G.win);$('say').hidden=true}
 for(const b of document.querySelectorAll('#lang button'))b.onclick=()=>setLang(b.dataset.l);
 for(const b of document.querySelectorAll('#lvl button'))b.onclick=()=>{G.lv=b.dataset.lv;store.set('lvl',G.lv);if(G.mode!=='play')menu(G.mode,G.win)};

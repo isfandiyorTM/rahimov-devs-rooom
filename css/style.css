@@ -31,7 +31,7 @@ fieldset{border:0;margin:0 0 18px;padding:0}legend{padding:0;margin-bottom:8px;f
 .more{display:flex;gap:4px;flex-wrap:wrap}
 .more button{display:flex;align-items:center;gap:8px;min-height:42px;padding:0 12px;border-radius:10px;color:var(--soft);font-size:15px;font-weight:500}
 .more button svg{width:18px;height:18px}.more button:hover,.more button[aria-expanded=true]{color:#fff;background:#ffffff12}
-.panel{margin-top:8px;padding:16px;border-radius:14px;background:#121916e6;border:1px solid var(--line)}.panel fieldset{margin-bottom:12px}.panel .opts{margin:0}
+.panel{margin-top:8px;padding:16px;border-radius:14px;background:#121916e6;border:1px solid var(--line)}.panel fieldset{margin-bottom:12px}.panel .opts{margin:0}#gfx .note{display:block;margin-top:6px;font-size:13px;color:var(--soft)}
 @media(max-height:520px){h1{font-size:32px}#stars{font-size:30px}#menu p{margin-bottom:14px;font-size:16px}.go button,.go button:first-child{min-height:46px}}
 #share{display:inline-flex;align-items:center;gap:9px;margin:-10px 0 20px;min-height:46px;padding:0 20px;border-radius:12px;background:#2aabee;color:#fff;font-weight:600}#share[hidden]{display:none}#share svg{width:20px;height:20px;fill:currentColor}
 #save{display:grid;gap:6px;margin:-8px 0 16px;font-weight:600}#save .row{display:flex;gap:6px}

@@ -47,6 +47,14 @@ we are least sure about; please look at those first.
 | `lvHard` | Hard | Qiyin |  |
 | `minutes` | 5 min | 5 daqiqa |  |
 | `settings` | Settings | Sozlamalar |  |
+| `gfx` | Graphics | Grafika |  |
+| `gfxAuto` | Auto | Avto |  |
+| `gfxAutoS` | Now: simple | Hozir: oddiy |  |
+| `gfxLow` | Simple | Oddiy |  |
+| `gfxLowS` | Runs faster | Tezroq ishlaydi |  |
+| `gfxHigh` | Full | To‘liq |  |
+| `gfxHighS` | Soft shadows | Yumshoq soyalar |  |
+| `gfxNote` | Changing this restarts the game. | O‘zgartirsangiz, o‘yin qaytadan yuklanadi. |  |
 | `controls` | Controls | Boshqaruv |  |
 | `record` | 🏆 Best: finished with 2:15 left | 🏆 Rekord: 2:15 vaqt qolganda tugatilgan |  |
 | `shotsStat` | 3 paper balls thrown into the bin | Savatga 3 ta qog‘oz otib tushirildi |  |
