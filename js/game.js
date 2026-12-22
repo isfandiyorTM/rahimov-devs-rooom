@@ -486,7 +486,7 @@ function confetti(n){if(calm)return;for(let i=0;i<n;i++){const s=document.create
   s.style.cssText=`--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r-80}px;--r:${Math.random()*720-360}deg;background:${pick(['#35c25f','#ffd34d','#ffffff','#5aa8ff','#ff7a59'])};animation-delay:${Math.random()*.1}s`;$('fx').append(s);setTimeout(()=>s.remove(),1500)}}
 const EXTRA=['win','ring','air'];
 /* ---------- Badges: kept on this device ---------- */
-const BADGES=[['firstWin','🎉'],['stars3','⭐'],['hard3','🔥'],['secret','🎯'],['bank','🧱'],['streak3','🔁'],['coder','💻'],['coder10','⌨️'],['daily','📅'],['daily3','🗓️']];
+const BADGES=[['firstWin','🎉'],['stars3','⭐'],['hard3','🔥'],['secret','🎯'],['bank','🧱'],['streak3','🔁'],['coder','💻'],['coder10','⌨️'],['daily','📅'],['daily3','🗓️'],['debug','🐞']];
 const got=store.get('badges',{});if(store.get('teacherShot',false)&&!got.secret){got.secret=Date.now();store.set('badges',got)} // found before badges existed
 function badge(id){if(got[id])return;got[id]=Date.now();store.set('badges',got);G.newBadges.push(id);pop(tr('badgeGot',tr('badges')[id][0]),'gold');tone(1047,.12,.06);tone(1568,.18,.05,.1);badgeUI()}
 function badgeUI(){const B=tr('badges');$('bdhead').textContent=tr('badgeCount',BADGES.filter(([k])=>got[k]).length,BADGES.length);
@@ -533,7 +533,7 @@ function setPc(p,on){if(on)p.userData.wake?.();p.userData.on=on;p.userData.scr.m
 const rubbish=()=>held.filter(h=>h.kind==='rubbish').length,lostHeld=()=>held.filter(h=>h.kind==='lost').length;
 function targets(){const L=[];
   for(const i of items)L.push({box:i.box,near:.075,label:i.kind==='rubbish'?tr('pickBall'):tr('pickUp',window.itemName(i.name)),use(){items.splice(items.indexOf(i),1);i.o.removeFromParent();held.push(i);showHand();snd.paper();renderer.shadowMap.needsUpdate=true;say(tr(i.kind==='rubbish'?(touch?'toBinTouch':'toBinKeys'):'toTable'))}});
-  for(const p of pcs)if(p!==board&&me.sit&&p===me.seatPc&&p.userData.on)L.push({box:boxes.pc.get(p),label:tr('writeCode'),use(){openCode()}});else if(p!==board)L.push({box:boxes.pc.get(p),label:tr(p===laptop?(p.userData.on?'laptopClose':'laptopWake'):p.userData.on?'pcOff':'pcOn'),use(){const on=!p.userData.on;setPc(p,on);on?snd.pc():snd.click();glowLight();if(p!==laptop){count();check('pc')}}});
+  for(const p of pcs)if(p!==board&&me.sit&&p===me.seatPc&&p.userData.on)L.push({box:boxes.pc.get(p),label:tr('writeCode'),use(){openCode()}});else if(p===bugPc&&p.userData.on)L.push({box:boxes.pc.get(p),label:tr('fixBug'),use(){openBug()}});else if(p!==board)L.push({box:boxes.pc.get(p),label:tr(p===laptop?(p.userData.on?'laptopClose':'laptopWake'):p.userData.on?'pcOff':'pcOn'),use(){const on=!p.userData.on;setPc(p,on);on?snd.pc():snd.click();glowLight();if(p!==laptop){count();check('pc')}}});
   L.push({box:boxes.pc.get(board),label:tr(board.userData.on?'nextSlide':'boardOn'),use(){const u=board.userData;if(u.on)u.mat=u.slides[(u.slides.indexOf(u.mat)+1)%u.slides.length];const first=!u.on;setPc(board,true);snd.pc();count();if(first)check('board')}});
   L.push({box:boxes.sw,near:.07,label:tr(S.lights?'lightsOff':'lightsOn'),use(){S.lights=!S.lights;relight();snd.click();count();check('light')}});
   if(rubbish())L.push({box:boxes.bin,near:.12,label:tr('throwBalls',rubbish()),use(){G.done.trash+=rubbish();held=held.filter(h=>h.kind!=='rubbish');showHand();snd.drop();check('trash')}});
@@ -613,6 +613,29 @@ function codeInput(){const v=$('codeI').value,inp=$('codeI'),msg=$('codeM');
 function closeCode(lookAtBoard){if(G.mode!=='code')return;$('code').hidden=true;$('codeI').blur();
   if(lookAtBoard){if(me.sit){me.t=1;cam.position.copy(me.to[0])}const b=board.getWorldPosition(V(0,0,0));me.yaw=Math.atan2(-(b.x-cam.position.x),-(b.z-cam.position.z));me.pitch=Math.atan2(1.24-cam.position.y,Math.hypot(b.x-cam.position.x,b.z-cam.position.z))}resume()}
 
+/* ---------- The broken computer: find the line with the bug ---------- */
+const bugPc=[...stat].sort((a,b)=>a.getWorldPosition(V(0,0,0)).distanceTo(V(1.2,0,4.8))-b.getWorldPosition(V(0,0,0)).distanceTo(V(1.2,0,4.8)))[0];
+function drawBug(g,w,h){const ok=G.bugFixed;g.fillStyle='#f6f8f7';g.fillRect(0,0,w,h);g.fillStyle=ok?'#179a2c':'#d9432f';g.fillRect(0,0,w,78);g.fillStyle='#fff';g.font='800 32px Inter,sans-serif';g.fillText(tr(ok?'bugScrOk':'bugScrT'),40,50);
+  const cx=w/2,cy=300;g.lineWidth=18;g.lineCap=g.lineJoin='round';
+  if(ok){g.strokeStyle='#179a2c';g.beginPath();g.arc(cx,cy,110,0,7);g.stroke();g.beginPath();g.moveTo(cx-50,cy);g.lineTo(cx-10,cy+40);g.lineTo(cx+55,cy-35);g.stroke()}
+  else{g.fillStyle='#d9432f';g.beginPath();g.moveTo(cx,cy-120);g.lineTo(cx+130,cy+100);g.lineTo(cx-130,cy+100);g.closePath();g.fill();g.fillStyle='#fff';g.fillRect(cx-9,cy-55,18,90);g.beginPath();g.arc(cx,cy+65,11,0,7);g.fill();
+    g.fillStyle='#15201a';g.font='500 26px Inter,sans-serif';const s=tr('bugScrS');g.fillText(s,cx-g.measureText(s).width/2,500)}}
+const bugCanvas=canvas(1040,586,drawBug),bugTex=tex(bugCanvas),redrawBug=()=>{drawBug(bugCanvas.getContext('2d'),1040,586);bugTex.needsUpdate=true};live.push(redrawBug);
+bugPc.userData.mat=new THREE.MeshBasicMaterial({map:bugTex,toneMapped:false});
+let bug=null;
+function openBug(){G.mode='bug';document.exitPointerLock?.();keys.clear();sid=null;thumb=null;drag=null;stick(0,0);arc.visible=false;
+  const all=tr('bugs'),i=store.get('bugNext',0)%all.length;bug={...all[i],i};
+  $('bugT').textContent=tr('bugT');$('bugS').textContent=tr('bugS');$('bugM').textContent='';$('bugM').className='';$('bugNo').textContent=tr('askNo');$('bugGo').textContent=tr('bugNext');$('bugGo').hidden=true;
+  $('bugL').replaceChildren(...bug.c.map((t,k)=>{const b=document.createElement('button'),n=document.createElement('i'),c=document.createElement('span');n.textContent=k+1;c.textContent=t;b.append(n,c);b.onclick=()=>pickBug(k,b);return b}));
+  $('bug').hidden=false;setTimeout(()=>$('bugL').firstChild?.focus({preventScroll:true}),50)}
+function pickBug(k,b){if(!bug||bug.done)return;const msg=$('bugM');
+  if(k!==bug.bad){b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');msg.className='bad';msg.textContent=tr('bugWrong');snd.click();return}
+  bug.done=true;b.classList.add('fixed');b.lastChild.textContent=bug.fix;for(const x of $('bugL').children)x.disabled=true;msg.className='good';msg.textContent=bug.why;snd.done();
+  store.set('bugNext',bug.i+1);const n=store.get('bugs',0)+1;store.set('bugs',n);if(n>=5)badge('debug');
+  if(!G.bugFixed){G.bugFixed=true;redrawBug()}if(!G.free&&!G.bugDone){G.bugDone=true;G.left=Math.min(G.total,G.left+10);pop(tr('bugBonus'),'gold')}
+  $('bugNo').textContent=tr('close');$('bugGo').hidden=false;$('bugGo').focus({preventScroll:true})}
+function closeBug(){if(G.mode!=='bug')return;$('bug').hidden=true;bug=null;resume()}
+
 /* ---------- Throwing paper balls at the bin ---------- */
 const flying=[],binC=boxes.bin.getCenter(V(0,0,0)),binR=(boxes.bin.max.x-boxes.bin.min.x)/2-.05,binTop=boxes.bin.max.y-.05,BALL=.04;
 const topOf=b=>b[0]===-1.79?1.02:b[0]===-.52?1.95:.76; // teacher's standing desk, the smart board, the rest are desk height
@@ -672,7 +695,7 @@ function hint(v){G.hint=v;$('hint').setAttribute('aria-pressed',v)}
 
 /* ---------- Set up a round ---------- */
 function glowLight(){const lit=pcs.filter(p=>p.userData.on).length/pcs.length;glow.forEach(g=>g.intensity=lit*(S.lights?.15:.5))}
-function setup(isFree){const L=LV[G.lv];G.roundLv=G.lv;G.roundDay=today();if(!isFree)fetchBoard(tag(G.lv,G.roundDay));roundRnd=L.daily&&!isFree?seeded(G.roundDay):Math.random;G.saved=false;G.free=isFree;G.total=G.left=isFree?300:L.time;shown=fmt(G.left);$('left').textContent=shown;$('clock').className='';need.chair=L.chair;need.trash=L.trash;G.now='light';Object.assign(G.done,{pc:0,chair:0,trash:0,lost:0,light:0,board:0});items.forEach(i=>i.o.removeFromParent());loose.clear();items=[];held=[];flying.length=0;streak=0;G.shots=0;G.teachDone=false;G.codeDone=false;G.teachTold=false;G.newBadges=[];showHand();hint(!isFree&&!!L.hints);
+function setup(isFree){const L=LV[G.lv];G.roundLv=G.lv;G.roundDay=today();if(!isFree)fetchBoard(tag(G.lv,G.roundDay));roundRnd=L.daily&&!isFree?seeded(G.roundDay):Math.random;G.saved=false;G.free=isFree;G.total=G.left=isFree?300:L.time;shown=fmt(G.left);$('left').textContent=shown;$('clock').className='';need.chair=L.chair;need.trash=L.trash;G.now='light';Object.assign(G.done,{pc:0,chair:0,trash:0,lost:0,light:0,board:0});items.forEach(i=>i.o.removeFromParent());loose.clear();items=[];held=[];flying.length=0;streak=0;G.shots=0;G.teachDone=false;G.codeDone=false;G.teachTold=false;G.newBadges=[];G.bugDone=false;if(G.bugFixed){G.bugFixed=false;redrawBug()}showHand();hint(!isFree&&!!L.hints);
   for(const c of chairs){const[x,z,r]=c.userData.home;c.userData.messy=false;c.position.set(x,0,z);c.rotation.y=r}
   pcs.forEach(p=>{setPc(p,isFree&&p!==board?Math.random()<.6:false)});Object.assign(me,{x:1.5,z:6.3,yaw:.22,pitch:-.04,vx:0,vz:0,duck:0,duckOn:false,sit:null,rise:0});setPc(laptop,true);board.userData.mat=boardMat;if(isFree)setPc(board,true);ring.userData.on=false;S.lights=isFree;S.night=false; // the player is placed first, so the mess never depends on where they stood
   if(!isFree){for(const c of shuffle([...greens]).slice(0,need.chair)){const[x,z,r]=c.userData.home,o=.3+roundRnd()*.16;c.userData.messy=true;c.position.set(x+Math.sin(r)*o,0,z+Math.cos(r)*o);c.rotation.y=r+(roundRnd()<.5?-1:1)*(.35+roundRnd()*.6)}
@@ -735,11 +758,12 @@ const up=e=>{if(thumb?.id===e.pointerId){const tap=!thumb.on;thumb=null;stick(0,
   if(!drag||drag.id!==e.pointerId)return;const tap=drag.m<9;drag=null;if(tap&&!touch&&e.type==='pointerup')lock();if(tap&&e.type==='pointerup')tapUse(e)};
 el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);el.addEventListener('contextmenu',e=>e.preventDefault());
 for(const k of['gesturestart','dblclick'])document.addEventListener(k,e=>e.preventDefault());document.addEventListener('touchmove',e=>{if(!e.target.closest?.('#menu'))e.preventDefault()},{passive:false});
-addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(G.mode==='ask'){if(e.code==='Escape'){e.preventDefault();closeAsk(false)}return}if(G.mode==='code'){if(e.code==='Escape'){e.preventDefault();closeCode(false)}else if(e.code==='Enter'&&$('codeGo').dataset.done){e.preventDefault();G.mode='play';openCode()}return}if(G.mode!=='play'){return}
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(G.mode==='ask'){if(e.code==='Escape'){e.preventDefault();closeAsk(false)}return}if(G.mode==='bug'){if(e.code==='Escape'){e.preventDefault();closeBug()}return}if(G.mode==='code'){if(e.code==='Escape'){e.preventDefault();closeCode(false)}else if(e.code==='Enter'&&$('codeGo').dataset.done){e.preventDefault();G.mode='play';openCode()}return}if(G.mode!=='play'){return}
   if(/^(Key[WASDC]|Arrow|Shift)/.test(e.code)){keys.add(e.code);e.preventDefault()}else if(e.code==='KeyE'||e.code==='Enter'||e.code==='Space'){e.preventDefault();if(!e.repeat)use()}else if(e.code==='KeyQ'){if(!e.repeat)throwBall()}else if(e.code==='KeyH'&&!G.free&&!LV[G.lv].noHints)hint(!G.hint);else if(e.code==='Escape'||e.code==='KeyP')menu('pause')});
 addEventListener('keyup',e=>keys.delete(e.code));addEventListener('blur',()=>{keys.clear();if(!touch&&G.mode==='play'&&!G.free)menu('pause')});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&G.mode==='play')menu('pause')});
 $('pause').onclick=()=>menu('pause');$('hint').onclick=()=>hint(!G.hint);
+$('bugNo').onclick=closeBug;$('bugGo').onclick=()=>{G.mode='play';openBug()};$('bug').addEventListener('pointerdown',e=>{if(e.target===$('bug'))closeBug()});
 $('codeI').addEventListener('input',codeInput);$('codeNo').onclick=()=>closeCode(!!$('codeGo').dataset.done);$('codeGo').onclick=()=>{G.mode='play';openCode()};
 $('askNo').onclick=()=>closeAsk(false);$('askYes').onclick=()=>closeAsk(true);$('ask').addEventListener('pointerdown',e=>{if(e.target===$('ask'))closeAsk(false)});
 $('do').addEventListener('pointerdown',e=>{e.preventDefault();use()});$('throw').addEventListener('pointerdown',e=>{e.preventDefault();throwBall()});

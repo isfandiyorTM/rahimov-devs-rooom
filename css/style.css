@@ -96,6 +96,14 @@ fieldset{border:0;margin:0 0 18px;padding:0}legend{padding:0;margin-bottom:8px;f
 #ask .card{width:min(400px,100%);display:grid;gap:8px;padding:22px;border-radius:18px;background:#121916;border:1px solid var(--line);box-shadow:0 20px 60px #000a}
 #ask b{font-size:21px}#ask #askN{color:#fff;font-weight:600}#ask code{font:500 15px ui-monospace,Menlo,Consolas,monospace;color:var(--green);word-break:break-all}#ask small{color:var(--soft);font-size:14px}
 #ask .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}#ask .row button{min-height:50px;border-radius:12px;font-weight:600;border:1px solid var(--line)}#ask #askYes{background:var(--green);border-color:var(--green);color:var(--dark)}
+#bug{position:fixed;inset:0;z-index:6;display:grid;place-items:center;padding:20px;background:#05080799}#bug[hidden]{display:none}
+#bug .card{width:min(560px,100%);display:grid;gap:10px;padding:22px;border-radius:18px;background:#121916;border:1px solid var(--line);box-shadow:0 20px 60px #000a}
+#bug b{font-size:21px}#bug small{color:var(--soft);font-size:14px}#bug #bugM{min-height:20px;font-weight:600;line-height:1.35}#bug #bugM.bad{color:#ff8a72}#bug #bugM.good{color:var(--green)}
+#bugL{display:grid;gap:4px;padding:10px;border-radius:12px;background:#0b110f;border:1px solid var(--line)}
+#bugL button{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:center;min-height:44px;padding:6px 10px;border-radius:8px;border:2px solid transparent;text-align:left;font:600 17px ui-monospace,Menlo,Consolas,monospace;color:#fff;white-space:pre-wrap;word-break:break-all}
+#bugL button:hover:not(:disabled){background:#ffffff12}#bugL button i{font-style:normal;color:#55655d;font-size:14px}#bugL button.wrong{border-color:#e4573f;animation:shake .3s}#bugL button.fixed{border-color:var(--green);background:#35c25f22}#bugL button:disabled{cursor:default}
+@keyframes shake{25%{translate:-4px 0}75%{translate:4px 0}}
+#bug .row{display:flex;gap:8px}#bug .row button[hidden]{display:none}#bug .row button{flex:1;min-height:50px;border-radius:12px;font-weight:600;border:1px solid var(--line)}#bug #bugGo{background:var(--green);border-color:var(--green);color:var(--dark)}
 #code{position:fixed;inset:0;z-index:6;display:grid;place-items:center;padding:20px;background:#05080799}
 #code .card{width:min(520px,100%);display:grid;gap:10px;padding:22px;border-radius:18px;background:#121916;border:1px solid var(--line);box-shadow:0 20px 60px #000a}
 #code b{font-size:21px}#code small{color:var(--soft);font-size:14px}#code #codeM{min-height:20px;font-weight:600}#code #codeM.bad{color:#ff8a72}#code #codeM.good{color:var(--green)}
