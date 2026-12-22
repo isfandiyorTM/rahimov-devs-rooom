@@ -142,15 +142,21 @@ we are least sure about; please look at those first.
 | `gameStart` | The light switch is on the wall behind you, left of the door as you face it | Chiroq o‘chirgichi orqangizdagi devorda, eshikka qaraganingizda uning chap tomonida | **Uses “chiroq o‘chirgichi” too: keep it the same as guideLight.** |
 | `writeCode` | Write code | Kod yozish |  |
 | `sitCode` | Turn on the computer and try writing code! | Kompyuterni yoqing va kod yozib ko‘ring! |  |
-| `codeT` | Type this line of HTML | Shu HTML qatorini yozing |  |
-| `codeS` | Then see it come alive on the smart board. | Keyin natijasini smart doskada ko‘rasiz. |  |
+| `codeT` | Type this line of CSS | Shu CSS qatorini yozing |  |
+| `codeStep` | Level 2 · CSS · line 3 of 5 | 2-bosqich · CSS · 5 tadan 3-qator |  |
+| `codeAll` | You finished all three levels. Here is any line to practise. | Uchala bosqichni tugatdingiz. Mashq uchun istalgan qator. |  |
+| `codeNext` | Next line | Keyingi qator |  |
+| `codeUnlock` | Well done! The JavaScript level is open. | Barakalla! JavaScript bosqichi ochildi. |  |
+| `codeFinish` | Well done! You finished all three levels! | Barakalla! Uchala bosqichni tugatdingiz! |  |
+| `cssDemoP` | I am learning CSS | Men CSS o‘rganyapman | **Shown on the smart board only, never typed.** |
+| `cssDemoBtn` | Click me | Bosing |  |
+| `jsSays` | This page says | Bu sahifa aytmoqda |  |
 | `typo` | There is a typo, check it | Xato bor, tekshirib ko‘ring |  |
 | `codeOk` | Well done! Your code is on the smart board. | Barakalla! Kodingiz natijasi smart doskada. |  |
-| `codeNew` | Another line | Boshqa qator |  |
 | `codeLook` | Look at the board | Doskaga qarash |  |
 | `codeBonus` | Your code works! +10 s | Kod ishladi! +10 s |  |
 | `resultTitle` | Your code in the browser | Kodingiz brauzerda |  |
-| `codeLines` | `<h1>Hello, world!</h1> · <p>I am learning HTML</p> · <button>Click me</button> · <h2>Rahimov Devs</h2> · <li>My first list</li>` | `<h1>Salom, dunyo!</h1> · <p>Men HTML yozaman</p> · <button>Bosing</button> · <h2>Rahimov Devs</h2> · <li>Mening saytim</li>` | **Lines the player types. They avoid o‘ and g‘ because ‘ is hard to type on most keyboards.** |
+| `codeSteps` | `<h1>Hello, world!</h1> — <p>I am learning HTML</p> — <button>Click me</button> — <h2>Rahimov Devs</h2> — <li>My first list</li> · h1 { color: green; } — h1 { font-size: 90px; } — body { background: yellow; } — button { border-radius: 30px; } — p { text-align: center; } · alert("Hello!") — console.log(2 + 3) — document.title = "My site" — console.log("Rahimov" + " Devs") — document.body.style.background = "pink"` | `<h1>Salom, dunyo!</h1> — <p>Men HTML yozaman</p> — <button>Bosing</button> — <h2>Rahimov Devs</h2> — <li>Mening saytim</li> · h1 { color: green; } — h1 { font-size: 90px; } — body { background: yellow; } — button { border-radius: 30px; } — p { text-align: center; } · alert("Salom!") — console.log(2 + 3) — document.title = "Mening saytim" — console.log("Rahimov" + " Devs") — document.body.style.background = "pink"` | **The typing course: five HTML lines, then CSS, then JavaScript. Lines avoid o‘ and g‘ because ‘ is hard to type on most keyboards. CSS and JavaScript keywords stay in English.** |
 | `board` | Leaderboard | Reyting |  |
 | `yourName` | Your name for the leaderboard | Reyting uchun ismingiz |  |
 | `save` | Save | Saqlash |  |
