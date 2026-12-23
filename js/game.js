@@ -21,19 +21,19 @@ let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647, jit=a=>(rnd(
 /* ---------- Renderer ---------- */
 const phone=matchMedia('(pointer:coarse)').matches;
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
-// Built-in graphics (Intel UHD, basic Radeon, phones) slow down badly with four soft shadow-casting lights:
-// there they get two lights with simple shadows and no extra sharpness. Decide once, before anything is drawn:
-// changing shadows later makes the browser rebuild every material, a freeze of several seconds.
+// Built-in graphics (Intel UHD, basic Radeon, phones) slow down badly when every pixel works out the light of
+// four shadow-casting lamps. There the light is baked instead (see "Baked light" below). Decide once, before
+// anything is drawn: changing it later makes the browser rebuild every material, a freeze of several seconds.
 const gpu=(()=>{try{const g=renderer.getContext(),e=g.getExtension('WEBGL_debug_renderer_info');return g.getParameter(e?e.UNMASKED_RENDERER_WEBGL:g.RENDERER)||''}catch{return''}})();
 const gfx=(()=>{try{return JSON.parse(localStorage.getItem('bell-gfx'))||'auto'}catch{return'auto'}})(); // Settings → Graphics
 const seen=phone||/intel|uhd|iris|hd graphics|radeon\(tm\) graphics|vega|mali|adreno|powervr|swiftshader|llvmpipe|basic render/i.test(gpu)&&!/nvidia|geforce|quadro|radeon rx|radeon pro|\barc\b/i.test(gpu);
 const weak=gfx==='low'||gfx!=='high'&&seen;
 renderer.setPixelRatio(Math.min(devicePixelRatio,phone?1.5:weak?1:2));
 renderer.toneMapping=THREE.NeutralToneMapping;
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=weak?THREE.BasicShadowMap:THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
 $('stage').append(renderer.domElement);
 const scene=new THREE.Scene();scene.background=new THREE.Color('#0f1513');
-const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+if(!weak)scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;
 const cam=new THREE.PerspectiveCamera(50,1,.03,120);
 const ANISO=Math.min(8,renderer.capabilities.getMaxAnisotropy());
 
@@ -62,6 +62,32 @@ function wallCanvas(len){return canvas(Math.round(len*170),Math.round(H*170),(g,
   const k=g.createLinearGradient(0,h-90,0,h);k.addColorStop(0,'rgba(110,100,76,0)');k.addColorStop(1,'rgba(110,100,76,.07)');g.fillStyle=k;g.fillRect(0,h-90,w,90)})}
 const stucco=canvas(512,512,(g,w)=>{g.fillStyle='#777';g.fillRect(0,0,w,w);for(let i=0;i<5200;i++){const v=90+rnd()*150|0,x=rnd()*w,y=rnd()*w,a=2+rnd()*7,b=1.5+rnd()*5,r=rnd()*3;g.fillStyle=`rgba(${v},${v},${v},.34)`;for(const dx of[0,-w,w])for(const dy of[0,-w,w]){if(x+dx<-9||x+dx>w+9||y+dy<-9||y+dy>w+9)continue;g.beginPath();g.ellipse(x+dx,y+dy,a,b,r,0,7);g.fill()}}});
 const tileC=canvas(256,256,(g,w)=>{g.fillStyle='#e4e4de';g.fillRect(0,0,w,w);for(let i=0;i<2600;i++){g.fillStyle=rnd()<.5?'rgba(255,255,255,.35)':'rgba(150,150,140,.16)';g.fillRect(rnd()*w,rnd()*w,1+rnd()*3,1+rnd()*2)}g.strokeStyle='#b3bbbe';g.lineWidth=9;g.strokeRect(0,0,w,w);g.strokeStyle='#9aa2a4';g.lineWidth=1.5;g.strokeRect(5,5,w-10,w-10)});
+
+/* ---------- Baked light (simple graphics) ----------
+   Every standard material is drawn with three.js's cheap unlit shader. Its light is worked out once per corner
+   (vertex), not per pixel: the room's soft light plus the lamps, without shadows. The floor and the walls have
+   the lamps' light and shadows baked into a texture while loading (bakeLight, below). */
+const BK={bP:{value:[]},bK:{value:0},gP:{value:[]},gC:{value:new THREE.Color()},gK:{value:0},rP:{value:new THREE.Vector3()},rK:{value:0},
+  sky:{value:new THREE.Color()},gnd:{value:new THREE.Color()},hK:{value:0},amb:{value:0}},
+  ENV=1; // the room's soft reflected light, measured off full graphics: white matte gets 1.6 facing up, 1.15 sideways, .7 down
+if(weak){const P=THREE.MeshStandardMaterial.prototype,B=THREE.ShaderLib.basic,U='uniform vec3 bP[4],gP[3],gC,rP,sky,gnd;uniform float bK,gK,rK,hK,amb;\nvarying vec3 vLit;\n';
+  const lamp=(p,k,r)=>`l=${p}-wp;d=length(l);vLit+=${k}*max(dot(n,l/d),0.)/max(d*d,.01)${r?`*pow2(saturate(1.-pow4(d/${r}.)))`:''};`;
+  const vs=U+B.vertexShader.replace('#include <fog_vertex>',`#include <fog_vertex>
+  {vec3 wp=(modelMatrix*vec4(transformed,1.)).xyz,n=normalize(mat3(modelMatrix)*normal),l;float d;
+   vLit=hK*mix(gnd,sky,.5*n.y+.5)+amb*PI*(1.15+.45*n.y);
+   #ifndef USE_LIGHTMAP
+   for(int i=0;i<4;i++){${lamp('bP[i]','bK')}}
+   for(int i=0;i<3;i++){${lamp('gP[i]','gK*gC',5)}}
+   ${lamp('rP','rK',6)}
+   #endif
+   vLit*=RECIPROCAL_PI;}`);
+  const fs=U+B.fragmentShader.replace(/#ifdef USE_LIGHTMAP[\s\S]*?#include <aomap_fragment>/,`reflectedLight.indirectDiffuse=vLit;
+  #include <aomap_fragment>
+  #ifdef USE_LIGHTMAP
+  reflectedLight.indirectDiffuse+=texture2D(lightMap,vLightMapUv).rgb*bK/3.;
+  #endif`);
+  if(vs===U+B.vertexShader||fs===U+B.fragmentShader)throw new Error('three.js shaders changed');
+  P.onBeforeCompile=s=>{Object.assign(s.uniforms,BK);s.vertexShader=vs;s.fragmentShader=fs};P.customProgramCacheKey=()=>'baked'}
 
 /* ---------- Materials ---------- */
 const std=(color,roughness=.6,metalness=0,x={})=>new THREE.MeshStandardMaterial({color,roughness,metalness,...x});
@@ -377,14 +403,16 @@ const lamps=[];M.halo.map=tex(canvas(128,128,g=>{const k=g.createRadialGradient(
 /* ---------- Light ---------- */
 await step(92,tr('loadLights'));
 const hemi=new THREE.HemisphereLight('#ffffff','#d6d2c4',1);scene.add(hemi);
-const bulbs=[[-1.3,1.42],[1.1,1.42],[-1.3,5.02],[1.1,5.02]].map(([x,z],i)=>{const l=new THREE.PointLight('#fffdf8',1,0,2);l.position.set(x,H-.06,z);l.castShadow=!weak||i===1||i===2;l.shadow.mapSize.set(phone?512:1024,phone?512:1024);l.shadow.radius=5;l.shadow.bias=-.004;l.shadow.normalBias=.012;l.shadow.camera.near=.1;l.shadow.camera.far=9;l.shadow.intensity=.8;scene.add(l);return l});
+const bulbs=[[-1.3,1.42],[1.1,1.42],[-1.3,5.02],[1.1,5.02]].map(([x,z],i)=>{const l=new THREE.PointLight('#fffdf8',1,0,2);l.position.set(x,H-.06,z);l.castShadow=true;l.shadow.mapSize.set(phone?512:1024,phone?512:1024);l.shadow.radius=5;l.shadow.bias=-.004;l.shadow.normalBias=.012;l.shadow.camera.near=.1;l.shadow.camera.far=9;l.shadow.intensity=.8;scene.add(l);return l});
 const glow=[[0,1.3,1],[-1.6,1.2,3.3],[1.5,1.2,3.6]].map(p=>{const l=new THREE.PointLight('#a9c8ff',0,5,2);l.position.set(...p);scene.add(l);return l});
 const ringL=new THREE.PointLight('#ffffff',0,6,2);ringL.position.set(-1.78,1.71,6.6);scene.add(ringL);
+Object.assign(BK,{bP:{value:bulbs.map(b=>b.position)},gP:{value:glow.map(g=>g.position)},rP:{value:ringL.position},sky:{value:hemi.color},gnd:{value:hemi.groundColor}});BK.gC.value=glow[0].color;
 const S={lights:true,screens:false,night:false,labels:false,measure:false};
 function relight(){const on=S.lights,day=!S.night,lit=pcs.filter(p=>p.userData.on).length/pcs.length;
   bulbs.forEach(b=>b.intensity=on?3.5:0);hemi.intensity=on?1:day?.55:.06;scene.environmentIntensity=on?.42:day?.24:.03;
   glow.forEach(g=>g.intensity=lit*(on?.15:day?.5:1.5));for(const l of lamps)l.material=on?M.lamp:M.lampOff;
-  M.ceil.color.set(on?'#d5d7d7':day?'#8f908f':'#0d1013');M.halo.opacity=on?.55:0;M.sky.color.set(day?'#fff4f1':'#0b1020');ring.userData.lamp.material=ring.userData.on?M.ringOn:M.ringOff;ringL.intensity=ring.userData.on?(on?.9:1.6):0;renderer.shadowMap.needsUpdate=true;dirty=2}
+  M.ceil.color.set(on?'#d5d7d7':day?'#8f908f':'#0d1013');M.halo.opacity=on?.55:0;M.sky.color.set(day?'#fff4f1':'#0b1020');ring.userData.lamp.material=ring.userData.on?M.ringOn:M.ringOff;ringL.intensity=ring.userData.on?(on?.9:1.6):0;renderer.shadowMap.needsUpdate=true;dirty=2;
+  BK.bK.value=bulbs[0].intensity;BK.gK.value=glow[0].intensity;BK.rK.value=ringL.intensity;BK.hK.value=hemi.intensity;BK.amb.value=scene.environmentIntensity*ENV}
 
 
 /* ==================== THE GAME ==================== */
@@ -408,6 +436,26 @@ function setAir(on){aircon.userData.on=on;aircon.userData.led.material=on?ledOn:
 {const keep=new Set([...chairs,...Object.values(shell)]),swap=new Set([...pcs.map(p=>p.userData.scr),ring.userData.lamp]),by=new Map(),gone=[];
  for(const g of [...room.children]){if(keep.has(g)||g.isMesh)continue;g.traverse(m=>{if(!m.isMesh||swap.has(m))return;const k=m.material.uuid+m.castShadow;by.has(k)||by.set(k,[m.material,m.castShadow,[]]);let q=m.geometry.index?m.geometry.toNonIndexed():m.geometry.clone();for(const a in q.attributes)if(!['position','normal','uv'].includes(a))q.deleteAttribute(a);by.get(k)[2].push(q.applyMatrix4(m.matrixWorld));gone.push(m)})}
  gone.forEach(m=>m.removeFromParent());for(const[mat,cast,l]of by.values()){const m=new THREE.Mesh(mergeGeometries(l),mat);m.castShadow=cast;m.receiveShadow=true;m.matrixAutoUpdate=false;room.add(m)}}
+
+/* Baked light: each of these surfaces is drawn flat into its own texture, laid out like its picture, lit by the
+   four lamps with their soft shadows. Done once while loading; afterwards there are no lamps for the GPU at all.
+   Things that move (chairs, the door, the windows) leave no baked shadow behind. */
+if(weak){await step(96,tr('loadLights'));
+ const surf=[room.getObjectByName('Floor'),...['Poster wall','Left wall','Right wall','Front wall'].map(n=>shell[n].getObjectByName(n+' surface'))],
+  off=[],cam1=new THREE.PerspectiveCamera(),uT={value:new THREE.Matrix3()},mat=new THREE.MeshLambertMaterial({side:THREE.DoubleSide}),bg=scene.background;
+ for(const o of[...chairs,doorG,...sashes])o.traverse(m=>{if(m.castShadow){m.castShadow=false;off.push(m)}});
+ mat.onBeforeCompile=s=>{s.uniforms.uT=uT;
+   s.vertexShader='uniform mat3 uT;\n'+s.vertexShader.replace('#include <fog_vertex>','#include <fog_vertex>\ngl_Position=vec4((uT*vec3(uv,1.)).xy*2.-1.,0.,1.);');
+   s.fragmentShader='#undef DOUBLE_SIDED\n'+s.fragmentShader.replace('#include <dithering_fragment>','gl_FragColor.rgb*=3.;')}; // stored ×3 for precision in the dark
+ cam1.layers.set(1);bulbs.forEach(b=>{b.intensity=1;b.layers.enable(1)});scene.background=null;scene.updateMatrixWorld(true);renderer.shadowMap.needsUpdate=true;
+ for(const s of surf){const m=s.material,b=(s.geometry.computeBoundingBox(),s.geometry.boundingBox),
+   rt=new THREE.WebGLRenderTarget(Math.ceil((b.max.x-b.min.x)*100),Math.ceil((b.max.y-b.min.y)*100),{colorSpace:THREE.SRGBColorSpace,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter});
+  m.map.updateMatrix();uT.value.copy(m.map.matrix);rt.texture.repeat.copy(m.map.repeat);rt.texture.offset.copy(m.map.offset);
+  s.material=mat;s.layers.enable(1);s.frustumCulled=false;renderer.setRenderTarget(rt);renderer.setClearColor('#5a5a5a',1);renderer.render(scene,cam1);
+  s.material=m;s.layers.disable(1);s.frustumCulled=true;m.lightMap=rt.texture}
+ renderer.setRenderTarget(null);renderer.setClearColor('#000000',1);scene.background=bg;off.forEach(m=>m.castShadow=true);mat.dispose();
+ for(const l of[...bulbs,...glow,ringL,hemi]){l.layers.disable(1);l.shadow?.dispose();scene.remove(l)}renderer.shadowMap.enabled=false;
+ const o=shell['Front wall'].getObjectByName('Front wall outside');o.material=o.material.clone();o.material.lightMap=null;relight()}
 
 /* ---------- Things to find ---------- */
 const loose=new THREE.Group();scene.add(loose);
@@ -807,7 +855,7 @@ function tick(n){const raw=(n-last)/1000,dt=Math.min(.12,Math.max(.001,raw));las
   if(G.mode==='play'){aim=look();const can=rubbish()>0&&!me.sit,lab=aim?.label||(can?tr('throwOne'):'');$('dot').className=aim?'on':'';if($('act').dataset.l!==lab){$('act').dataset.l=lab;$('act').innerHTML='<kbd>E</kbd>';$('act').append(lab);$('do').textContent=lab}$('act').hidden=!lab;$('do').hidden=!touch||!aim;$('throw').hidden=!touch||!can;$('throw').classList.toggle('on',showArc(can));mark.visible=!!aim&&aim.box!==boxes.posters&&aim.box!==boxes.news;if(aim)mark.box.copy(aim.box)}
   guide();if(G.mode!=='play')arc.visible=false;if(G.mode!=='end'||frames%2===0)renderer.render(scene,cam);hints();requestAnimationFrame(tick)}
 size();setup(false);cam.position.set(me.x,eye(),me.z);
-window.__game={openCode,closeCode,codeLine:()=>codeLine,getBoard,saveScore,posterList,posterAt,site,ask,closeAsk,sound:()=>({ctx:ac?.state,hall:hall?+hall.out.gain.value.toFixed(3):null,hum:hum?+hum.gain.value.toFixed(3):null,tickT:+tickT.toFixed(2)}),throwBall,fly,flying,showArc,G,me,cam,look,use,begin,menu,targets,push,free,items:()=>items,held:()=>held,boxes,chairs,greens,pcs,need,renderer,sitDown,keys,finish,move,block,THREE,scene};
+window.__game={BK,openCode,closeCode,codeLine:()=>codeLine,getBoard,saveScore,posterList,posterAt,site,ask,closeAsk,sound:()=>({ctx:ac?.state,hall:hall?+hall.out.gain.value.toFixed(3):null,hum:hum?+hum.gain.value.toFixed(3):null,tickT:+tickT.toFixed(2)}),throwBall,fly,flying,showArc,G,me,cam,look,use,begin,menu,targets,push,free,items:()=>items,held:()=>held,boxes,chairs,greens,pcs,need,renderer,sitDown,keys,finish,move,block,THREE,scene};
 S.lights=true;relight();
 await step(100,'Ready');requestAnimationFrame(tick);$('load').remove();menu('menu');
 

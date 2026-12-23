@@ -36,6 +36,14 @@ without internet. Each visit also fetches a fresh copy in the background, so a c
 push, including new poster links, shows on a player's next visit after that. The shared
 leaderboard needs internet; without it the game shows the device's own top 10.
 
+## Slow computers
+
+On built-in graphics (Intel, basic Radeon, phones) the game bakes the light while it loads:
+the four ceiling lamps and their shadows are drawn once into the floor and the walls, and
+everything else is lit by a cheap shader, so no light is worked out per pixel while playing.
+It looks nearly the same and draws a frame about twice as fast as before. Settings →
+Graphics: Low always bakes the light, High always uses live lights and soft shadows.
+
 ## Shared leaderboard
 
 Wins can be saved to a top 10 that every player sees, one for each level and one for
